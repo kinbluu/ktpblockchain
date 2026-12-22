@@ -1,7 +1,9 @@
 FROM oven/bun:1 AS deps
 WORKDIR /app
 
+# Workspace install: root lockfile + workspace manifests
 COPY package.json bun.lock ./
+COPY frontend/package.json ./frontend/package.json
 
 RUN bun install --frozen-lockfile
 
@@ -14,29 +16,27 @@ COPY . .
 ENV NODE_ENV=production
 
 # Load contract addresses and build
-RUN node load-contracts.js && bun run build
+RUN cd frontend && bun load-contracts.js && bun --bun run build
 
 FROM oven/bun:1 AS runner
-WORKDIR /app
+WORKDIR /app/frontend
 
 ENV NODE_ENV=production
 
+# Workspace deps are hoisted to /app/node_modules; resolved upward from /app/frontend
+COPY --from=builder /app/node_modules /app/node_modules
+
 # Copy built files
-COPY --from=builder /app/dist ./dist
-COPY --from=builder /app/package.json ./package.json
-COPY --from=builder /app/bun.lock* ./
-COPY --from=builder /app/server.ts ./server.ts
+COPY --from=builder /app/frontend/dist ./dist
+COPY --from=builder /app/frontend/package.json ./package.json
+COPY --from=builder /app/frontend/server.ts ./server.ts
 
 # Copy public directory if exists
-COPY --from=builder /app/public ./public
+COPY --from=builder /app/frontend/public ./public
 
 # Copy database-related files for migrations and seeding
-COPY --from=builder /app/drizzle.config.ts ./drizzle.config.ts
-COPY --from=builder /app/src ./src
-COPY --from=builder /app/.env* ./
-
-# Copy node_modules from builder (includes all dependencies needed by the build)
-COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/frontend/drizzle.config.ts ./drizzle.config.ts
+COPY --from=builder /app/frontend/src ./src
 
 EXPOSE 3000
 
