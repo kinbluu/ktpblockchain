@@ -1,6 +1,6 @@
 import { MutationCache, QueryClient } from "@tanstack/react-query";
 import { createRouter } from "@tanstack/react-router";
-import { routerWithQueryClient } from "@tanstack/react-router-with-query";
+import { setupRouterSsrQueryIntegration } from "@tanstack/react-router-ssr-query";
 import { routeTree } from "./routeTree.gen";
 import { DefaultCatchBoundry } from "./components/DefaultCatchBoundry";
 import { NotFound } from "./components/not-found";
@@ -49,19 +49,18 @@ export function getRouter() {
     }),
   });
 
-  const router = routerWithQueryClient(
-    createRouter({
-      routeTree,
-      defaultPreload: "intent",
-      defaultPreloadStaleTime: 0,
-      defaultStructuralSharing: true,
-      scrollRestoration: true,
-      defaultErrorComponent: DefaultCatchBoundry,
-      defaultNotFoundComponent: () => <NotFound />,
-      context: { queryClient },
-    }),
-    queryClient
-  );
+  const router = createRouter({
+    routeTree,
+    defaultPreload: "intent",
+    defaultPreloadStaleTime: 0,
+    defaultStructuralSharing: true,
+    scrollRestoration: true,
+    defaultErrorComponent: DefaultCatchBoundry,
+    defaultNotFoundComponent: () => <NotFound />,
+    context: { queryClient },
+  });
+
+  setupRouterSsrQueryIntegration({ router, queryClient });
 
   if (process.env.LOG_DEBUG) {
     router.subscribe("onBeforeLoad", console.log);

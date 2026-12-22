@@ -11,6 +11,7 @@ import { AgreementInfoFields } from "./steps/AgreementInfo";
 import { toast } from "sonner";
 import { Link } from "@tanstack/react-router";
 import { AllFormSchema } from "../types/auth-schema";
+import type { StandardSchemaV1 } from "@standard-schema/spec";
 
 const STEP_COMPONENTS = [
   AccountInfoFields,
@@ -71,7 +72,11 @@ export function RegisterForm() {
   const form = useAppForm({
     defaultValues: formData as Partial<AllFormSchema>,
     validators: {
-      onChange: currentStepValidator,
+      // Each step schema covers only its own fields; react-form types onChange against the whole form.
+      onChange: currentStepValidator as StandardSchemaV1<
+        Partial<AllFormSchema>,
+        unknown
+      >,
     },
     onSubmit: handleSubmit,
   });

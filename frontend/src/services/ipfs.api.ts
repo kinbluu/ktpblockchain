@@ -3,7 +3,7 @@ import { pinata } from "@/lib/pinata";
 import { createServerFn } from "@tanstack/react-start";
 
 export const $uploadData = createServerFn({ method: "POST" })
-  .inputValidator(PersonalInfoSchema)
+  .validator(PersonalInfoSchema)
   .handler(async ({ data }) => {
     const result = await pinata.upload.private.json(data, {
       metadata: { name: "metadata-ktp" },

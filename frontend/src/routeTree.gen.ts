@@ -9,45 +9,50 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
-import { Route as authRouteRouteImport } from './routes/(auth)/route'
 import { Route as IndexRouteImport } from './routes/index'
-import { Route as authRegisterRouteImport } from './routes/(auth)/register'
+import { Route as authRouteRouteImport } from './routes/(auth)/route'
+import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
 import { Route as authLoginRouteImport } from './routes/(auth)/login'
-import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
+import { Route as authRegisterRouteImport } from './routes/(auth)/register'
 import { Route as authenticatedAdminRouteRouteImport } from './routes/(authenticated)/admin/route'
-import { Route as authenticatedDashboardIndexRouteImport } from './routes/(authenticated)/dashboard/index'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as authenticatedDashboardSettingsRouteImport } from './routes/(authenticated)/dashboard/settings'
-import { Route as authenticatedDashboardProfileRouteImport } from './routes/(authenticated)/dashboard/profile'
-import { Route as authenticatedDashboardEditProfileRouteImport } from './routes/(authenticated)/dashboard/edit-profile'
-import { Route as authenticatedDashboardDokumentWalletRouteImport } from './routes/(authenticated)/dashboard/dokument-wallet'
-import { Route as authenticatedDashboardActivityMonitoringRouteImport } from './routes/(authenticated)/dashboard/activity-monitoring'
+import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
 import { Route as authenticatedAdminDashboardRouteRouteImport } from './routes/(authenticated)/admin/dashboard/route'
+import { Route as authenticatedDashboardIndexRouteImport } from './routes/(authenticated)/dashboard/index'
+import { Route as authenticatedDashboardActivityMonitoringRouteImport } from './routes/(authenticated)/dashboard/activity-monitoring'
+import { Route as authenticatedDashboardDokumentWalletRouteImport } from './routes/(authenticated)/dashboard/dokument-wallet'
+import { Route as authenticatedDashboardEditProfileRouteImport } from './routes/(authenticated)/dashboard/edit-profile'
+import { Route as authenticatedDashboardProfileRouteImport } from './routes/(authenticated)/dashboard/profile'
+import { Route as authenticatedDashboardSettingsRouteImport } from './routes/(authenticated)/dashboard/settings'
+import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
 import { Route as authenticatedAdminDashboardIndexRouteImport } from './routes/(authenticated)/admin/dashboard/index'
 
-const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
-  id: '/(authenticated)',
+const IndexRoute = IndexRouteImport.update({
+  id: '/',
+  path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
 const authRouteRoute = authRouteRouteImport.update({
   id: '/(auth)',
   getParentRoute: () => rootRouteImport,
 } as any)
-const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
+  id: '/(authenticated)',
   getParentRoute: () => rootRouteImport,
+} as any)
+const authLoginRoute = authLoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => authRouteRoute,
 } as any)
 const authRegisterRoute = authRegisterRouteImport.update({
   id: '/register',
   path: '/register',
   getParentRoute: () => authRouteRoute,
 } as any)
-const authLoginRoute = authLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => authRouteRoute,
+const authenticatedAdminRouteRoute = authenticatedAdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => authenticatedRouteRoute,
 } as any)
 const authenticatedDashboardRouteRoute =
   authenticatedDashboardRouteRouteImport.update({
@@ -55,44 +60,16 @@ const authenticatedDashboardRouteRoute =
     path: '/dashboard',
     getParentRoute: () => authenticatedRouteRoute,
   } as any)
-const authenticatedAdminRouteRoute = authenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
-  getParentRoute: () => authenticatedRouteRoute,
-} as any)
+const authenticatedAdminDashboardRouteRoute =
+  authenticatedAdminDashboardRouteRouteImport.update({
+    id: '/dashboard',
+    path: '/dashboard',
+    getParentRoute: () => authenticatedAdminRouteRoute,
+  } as any)
 const authenticatedDashboardIndexRoute =
   authenticatedDashboardIndexRouteImport.update({
     id: '/',
     path: '/',
-    getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
-const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const authenticatedDashboardSettingsRoute =
-  authenticatedDashboardSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
-    getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
-const authenticatedDashboardProfileRoute =
-  authenticatedDashboardProfileRouteImport.update({
-    id: '/profile',
-    path: '/profile',
-    getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
-const authenticatedDashboardEditProfileRoute =
-  authenticatedDashboardEditProfileRouteImport.update({
-    id: '/edit-profile',
-    path: '/edit-profile',
-    getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
-const authenticatedDashboardDokumentWalletRoute =
-  authenticatedDashboardDokumentWalletRouteImport.update({
-    id: '/dokument-wallet',
-    path: '/dokument-wallet',
     getParentRoute: () => authenticatedDashboardRouteRoute,
   } as any)
 const authenticatedDashboardActivityMonitoringRoute =
@@ -101,12 +78,35 @@ const authenticatedDashboardActivityMonitoringRoute =
     path: '/activity-monitoring',
     getParentRoute: () => authenticatedDashboardRouteRoute,
   } as any)
-const authenticatedAdminDashboardRouteRoute =
-  authenticatedAdminDashboardRouteRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
-    getParentRoute: () => authenticatedAdminRouteRoute,
+const authenticatedDashboardDokumentWalletRoute =
+  authenticatedDashboardDokumentWalletRouteImport.update({
+    id: '/dokument-wallet',
+    path: '/dokument-wallet',
+    getParentRoute: () => authenticatedDashboardRouteRoute,
   } as any)
+const authenticatedDashboardEditProfileRoute =
+  authenticatedDashboardEditProfileRouteImport.update({
+    id: '/edit-profile',
+    path: '/edit-profile',
+    getParentRoute: () => authenticatedDashboardRouteRoute,
+  } as any)
+const authenticatedDashboardProfileRoute =
+  authenticatedDashboardProfileRouteImport.update({
+    id: '/profile',
+    path: '/profile',
+    getParentRoute: () => authenticatedDashboardRouteRoute,
+  } as any)
+const authenticatedDashboardSettingsRoute =
+  authenticatedDashboardSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
+    getParentRoute: () => authenticatedDashboardRouteRoute,
+  } as any)
+const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
+  id: '/api/auth/$',
+  path: '/api/auth/$',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const authenticatedAdminDashboardIndexRoute =
   authenticatedAdminDashboardIndexRouteImport.update({
     id: '/',
@@ -223,20 +223,6 @@ export interface RootRouteChildren {
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/(authenticated)': {
-      id: '/(authenticated)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)': {
-      id: '/(auth)'
-      path: ''
-      fullPath: ''
-      preLoaderRoute: typeof authRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/': {
       id: '/'
       path: '/'
@@ -244,12 +230,19 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
-    '/(auth)/register': {
-      id: '/(auth)/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof authRegisterRouteImport
-      parentRoute: typeof authRouteRoute
+    '/(auth)': {
+      id: '/(auth)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/(authenticated)': {
+      id: '/(authenticated)'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof authenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(auth)/login': {
       id: '/(auth)/login'
@@ -258,12 +251,12 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authLoginRouteImport
       parentRoute: typeof authRouteRoute
     }
-    '/(authenticated)/dashboard': {
-      id: '/(authenticated)/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof authenticatedDashboardRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
+    '/(auth)/register': {
+      id: '/(auth)/register'
+      path: '/register'
+      fullPath: '/register'
+      preLoaderRoute: typeof authRegisterRouteImport
+      parentRoute: typeof authRouteRoute
     }
     '/(authenticated)/admin': {
       id: '/(authenticated)/admin'
@@ -272,46 +265,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedAdminRouteRouteImport
       parentRoute: typeof authenticatedRouteRoute
     }
+    '/(authenticated)/dashboard': {
+      id: '/(authenticated)/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof authenticatedDashboardRouteRouteImport
+      parentRoute: typeof authenticatedRouteRoute
+    }
+    '/(authenticated)/admin/dashboard': {
+      id: '/(authenticated)/admin/dashboard'
+      path: '/dashboard'
+      fullPath: '/admin/dashboard'
+      preLoaderRoute: typeof authenticatedAdminDashboardRouteRouteImport
+      parentRoute: typeof authenticatedAdminRouteRoute
+    }
     '/(authenticated)/dashboard/': {
       id: '/(authenticated)/dashboard/'
       path: '/'
       fullPath: '/dashboard/'
       preLoaderRoute: typeof authenticatedDashboardIndexRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(authenticated)/dashboard/settings': {
-      id: '/(authenticated)/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof authenticatedDashboardSettingsRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/profile': {
-      id: '/(authenticated)/dashboard/profile'
-      path: '/profile'
-      fullPath: '/dashboard/profile'
-      preLoaderRoute: typeof authenticatedDashboardProfileRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/edit-profile': {
-      id: '/(authenticated)/dashboard/edit-profile'
-      path: '/edit-profile'
-      fullPath: '/dashboard/edit-profile'
-      preLoaderRoute: typeof authenticatedDashboardEditProfileRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/dokument-wallet': {
-      id: '/(authenticated)/dashboard/dokument-wallet'
-      path: '/dokument-wallet'
-      fullPath: '/dashboard/dokument-wallet'
-      preLoaderRoute: typeof authenticatedDashboardDokumentWalletRouteImport
       parentRoute: typeof authenticatedDashboardRouteRoute
     }
     '/(authenticated)/dashboard/activity-monitoring': {
@@ -321,12 +293,40 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof authenticatedDashboardActivityMonitoringRouteImport
       parentRoute: typeof authenticatedDashboardRouteRoute
     }
-    '/(authenticated)/admin/dashboard': {
-      id: '/(authenticated)/admin/dashboard'
-      path: '/dashboard'
-      fullPath: '/admin/dashboard'
-      preLoaderRoute: typeof authenticatedAdminDashboardRouteRouteImport
-      parentRoute: typeof authenticatedAdminRouteRoute
+    '/(authenticated)/dashboard/dokument-wallet': {
+      id: '/(authenticated)/dashboard/dokument-wallet'
+      path: '/dokument-wallet'
+      fullPath: '/dashboard/dokument-wallet'
+      preLoaderRoute: typeof authenticatedDashboardDokumentWalletRouteImport
+      parentRoute: typeof authenticatedDashboardRouteRoute
+    }
+    '/(authenticated)/dashboard/edit-profile': {
+      id: '/(authenticated)/dashboard/edit-profile'
+      path: '/edit-profile'
+      fullPath: '/dashboard/edit-profile'
+      preLoaderRoute: typeof authenticatedDashboardEditProfileRouteImport
+      parentRoute: typeof authenticatedDashboardRouteRoute
+    }
+    '/(authenticated)/dashboard/profile': {
+      id: '/(authenticated)/dashboard/profile'
+      path: '/profile'
+      fullPath: '/dashboard/profile'
+      preLoaderRoute: typeof authenticatedDashboardProfileRouteImport
+      parentRoute: typeof authenticatedDashboardRouteRoute
+    }
+    '/(authenticated)/dashboard/settings': {
+      id: '/(authenticated)/dashboard/settings'
+      path: '/settings'
+      fullPath: '/dashboard/settings'
+      preLoaderRoute: typeof authenticatedDashboardSettingsRouteImport
+      parentRoute: typeof authenticatedDashboardRouteRoute
+    }
+    '/api/auth/$': {
+      id: '/api/auth/$'
+      path: '/api/auth/$'
+      fullPath: '/api/auth/$'
+      preLoaderRoute: typeof ApiAuthSplatRouteImport
+      parentRoute: typeof rootRouteImport
     }
     '/(authenticated)/admin/dashboard/': {
       id: '/(authenticated)/admin/dashboard/'

@@ -18,7 +18,7 @@ import { pinata } from "@/lib/pinata";
 import { MetadataSchema } from "@/features/dashboard/user/types/blockchain-user";
 
 export const createKtpRecord = createServerFn()
-  .inputValidator(
+  .validator(
     z.object({
       userId: z.string(),
       ...PersonalInfoSchema.shape,
@@ -76,7 +76,7 @@ export const createKtpRecord = createServerFn()
   });
 
 export const createBlockchainKtpRecord = createServerFn()
-  .inputValidator(PersonalInfoSchema)
+  .validator(PersonalInfoSchema)
   .handler(async ({ data }) => {
     const { cid, url } = await $uploadData({ data });
     const generateHash = generateHashBlockchain(cid);
@@ -152,7 +152,7 @@ export const createBlockchainKtpRecord = createServerFn()
     };
   });
 export const createBlockchainRecord = createServerFn()
-  .inputValidator(
+  .validator(
     z.object({
       personalId: z.string(),
       contractRecordId: z.string(),
@@ -205,7 +205,7 @@ export const createBlockchainRecord = createServerFn()
     return insertBlockchainRecord;
   });
 export const getKtpRecord = createServerFn()
-  .inputValidator(z.object({ userId: z.string() }))
+  .validator(z.object({ userId: z.string() }))
   .handler(async ({ data }) => {
     const { userId } = data;
 
@@ -223,7 +223,7 @@ export const getKtpRecord = createServerFn()
   });
 
 export const getCidData = createServerFn()
-  .inputValidator(z.object({ ipfsCid: z.string() }))
+  .validator(z.object({ ipfsCid: z.string() }))
   .handler(async ({ data }) => {
     const { ipfsCid } = data;
     console.log(ipfsCid);

@@ -1,7 +1,7 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 
-export const updateUserKtp = createServerFn().inputValidator(
+export const updateUserKtp = createServerFn().validator(
   z.object({
     userId: z.string(),
     payload: z.object({
