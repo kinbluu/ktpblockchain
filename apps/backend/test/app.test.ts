@@ -344,4 +344,29 @@ describe("GET /api/ktp/cid/:cid", () => {
     expect(await res.json()).toEqual({ id: "E-KTP", nik: validPersonal.nik })
     expect(calls.find((call) => call.name === "getCidData")?.args[0]).toBe("bafy")
   })
+
+  test("maps a missing CID to the typed Effect 404 error", async () => {
+    const { app } = buildApp({
+      session: sessionFor("user-1"),
+      service: (calls) => ({
+        ...fakeService(calls),
+        async getCidData() {
+          throw createError({
+            status: 404,
+            code: "cid_not_found",
+            message: "Data tidak ditemukan!",
+          })
+        },
+      }),
+    })
+    const res = await app.fetch(new Request("http://localhost/api/ktp/cid/missing"))
+    expect(res.status).toBe(404)
+    expect(await res.json()).toMatchObject({
+      error: {
+        status: 404,
+        code: "cid_not_found",
+        message: "Data tidak ditemukan!",
+      },
+    })
+  })
 })

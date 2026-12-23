@@ -1,5 +1,8 @@
 import { createError, created, ok, route, type AppContext } from "@hyper/core"
-import * as v from "valibot"
+import { effectRoute } from "@hyper/effect"
+import { Schema } from "effect"
+import { requireSession } from "../effect/auth.ts"
+import { KtpEffect } from "../effect/ktp.ts"
 import { isAdminRole } from "../lib/roles.ts"
 import {
   BlockchainRecordSchema,
@@ -66,10 +69,12 @@ export const getAllDataKtp = route
     return ok(await ctx.ktpService.getAll())
   })
 
-export const getCidData = route
+export const getCidData = effectRoute
   .get("/api/ktp/cid/:cid")
-  .params(v.object({ cid: v.pipe(v.string(), v.minLength(1)) }))
-  .handle(async ({ params, ctx }) => {
-    await ctx.auth.require()
-    return ok(await ctx.ktpService.getCidData(params.cid))
+  .params(Schema.Struct({ cid: Schema.NonEmptyString }))
+  .use(requireSession)
+  .require<KtpEffect>()
+  .handle(function* ({ params }) {
+    const ktp = yield* KtpEffect
+    return ok(yield* ktp.getCidData(params.cid))
   })

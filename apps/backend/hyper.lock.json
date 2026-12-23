@@ -56,7 +56,7 @@
     },
     "core": {
       "version": "1.4.1",
-      "installedAt": "2026-12-23T17:42:31.004Z",
+      "installedAt": "2026-12-23T18:00:25.101Z",
       "alias": "@hyper",
       "files": [
         {
@@ -201,6 +201,49 @@
         {
           "path": "src/hyper/cors/index.ts",
           "sha256": "0d8367832b21606a4503e728139b5d4c253ef361c6405f850cf63c377dede153"
+        }
+      ]
+    },
+    "effect": {
+      "version": "1.1.1",
+      "installedAt": "2026-12-23T18:00:25.112Z",
+      "alias": "@hyper",
+      "files": [
+        {
+          "path": "src/hyper/effect/errors.ts",
+          "sha256": "2b925f13ac979c8c2b9a391ddca172f1bc67bbdddb21b97533cabb384070d581"
+        },
+        {
+          "path": "src/hyper/effect/index.ts",
+          "sha256": "02a0999c7f25c9e5f867c109bb34ed40a4012e9e78fe930f6de96a0986784381"
+        },
+        {
+          "path": "src/hyper/effect/middleware.ts",
+          "sha256": "f7b7f30e6750257ebaf7923feb58ef81333e941f94e23e51c0098f7dd4af0042"
+        },
+        {
+          "path": "src/hyper/effect/plugin.ts",
+          "sha256": "6e4f6b49fcb6951452b8d81fde32a955e801399ed86d55d54bdb4464b845d138"
+        },
+        {
+          "path": "src/hyper/effect/route.ts",
+          "sha256": "0b69f937ac51b103f70e9d71d3b0a62d5960615b23b27820294a3cf1a1236648"
+        },
+        {
+          "path": "src/hyper/effect/runtime.ts",
+          "sha256": "e07c989a7a1c1f76c8acfe09229275e1f4c8f47be46c1a0a84d765836964ad9f"
+        },
+        {
+          "path": "src/hyper/effect/schema.ts",
+          "sha256": "fbb26ea5599c29c8598485e6b567a3c35d35d98d8b2e8795c16b9ec22b7848f7"
+        },
+        {
+          "path": "src/hyper/effect/services.ts",
+          "sha256": "1d568a385661f55d9f653004455b8359ee38daac4d5c4f4f89b7fad532e4a7c9"
+        },
+        {
+          "path": "src/hyper/effect/stream.ts",
+          "sha256": "06043c826d5b15bb79dce57cb93d1f28ab04768f6bfb7d0e9fffbac326e20ec4"
         }
       ]
     },
