@@ -10,7 +10,7 @@ import { auth } from "./lib/auth.ts"
 import * as ktpRoutes from "./routes/ktp.ts"
 import { createServices } from "./services/index.ts"
 
-export default hyperEffect()
+export default hyperEffect({ port: env.PORT })
   .env(hyperEnv(env))
   .use(log({ service: "backend" }))
   .use(cors({ origin: env.CORS_ORIGIN, credentials: true }))

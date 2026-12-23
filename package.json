@@ -4,6 +4,7 @@
   "workspaces": ["apps/frontend"],
   "scripts": {
     "dev": "bun run --cwd apps/frontend dev",
+    "dev:all": "bash scripts/dev.sh",
     "build": "bun run --cwd apps/frontend build",
     "lint": "bun run --cwd apps/frontend lint",
     "fmt": "bun run --cwd apps/frontend fmt",

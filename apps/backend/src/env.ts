@@ -2,6 +2,7 @@ import { createEnv, e, secret } from "@hyper/env"
 
 export const env = createEnv({
   server: {
+    PORT: e.port({ default: 3001 }),
     DATABASE_URL: secret(e.url({ protocols: ["mysql"] })),
     BETTER_AUTH_SECRET: secret(e.string({ minLength: 32 })),
     BETTER_AUTH_URL: e.url({ protocols: ["http", "https"] }),

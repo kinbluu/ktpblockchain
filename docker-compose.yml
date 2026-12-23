@@ -54,6 +54,8 @@ services:
     volumes:
       - ./contracts:/app/contracts
     working_dir: /app/contracts
+    env_file:
+      - .env
     command: >
       sh -c "
         echo 'Waiting for blockchain to be ready...' &&
@@ -67,6 +69,35 @@ services:
     networks:
       - ktpblockchain-net
     restart: "no"
+
+  backend:
+    container_name: ktpblockchain-backend
+    build:
+      context: .
+      dockerfile: apps/backend/Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./contracts:/app/contracts:ro
+    env_file:
+      - .env
+    environment:
+      - PORT=3001
+      - DATABASE_URL=mysql://root:Root%401234@db:3306/ktpblockchain
+      - BETTER_AUTH_URL=http://localhost:3001
+      - RPC_URL=http://blockchain:8545
+      - CORS_ORIGIN=http://localhost:3000
+    depends_on:
+      db:
+        condition: service_healthy
+      blockchain:
+        condition: service_healthy
+      deploy-contracts:
+        condition: service_completed_successfully
+    command: >
+      sh -c "bun run db:migrate && bun run start"
+    networks:
+      - ktpblockchain-net
 
   app:
     container_name: ktpblockchain-frontend

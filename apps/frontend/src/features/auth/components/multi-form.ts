@@ -59,7 +59,7 @@ export const registerUser = async (data: AllFormSchema) => {
   const { user } = await authClient.signUp.email({ email, password, name: nama_lengkap, username });
   if (!user?.id) throw new Error('Berhasil membuat akun user namun user id tidak ada');
 
-  const userKtpId = await createKtpRecord({ userId: user.id, ...personalInfoData });
+  const userKtpId = await createKtpRecord(personalInfoData);
   return { user, personalInfo: personalInfoData, userKtpId };
 };
 

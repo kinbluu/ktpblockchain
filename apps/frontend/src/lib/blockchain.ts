@@ -9,10 +9,14 @@ export const publicClient = createPublicClient({
   transport: http(rpcUrl),
 });
 
-// The generated artifact has no exported type; viem needs the contract ABI shape.
-export const storageContractAbi = abi['contracts']['src/HashStorage.sol:HashStorage'][
-  'abi'
-] as unknown as Abi;
+// Generated from contracts/sync-abi.sh; the JSON file is a plain ABI array.
+export const storageContractAbi = abi as Abi;
 
-export const STORAGE_CONTRACT_ADDRESS = ((import.meta.env.VITE_HASH_STORAGE_ADDRESS as
-  string | undefined) ?? '0x8464135c8F25Da09e49BC8782676a84730C318bC') as Hex;
+const contractAddress = import.meta.env.VITE_HASH_STORAGE_ADDRESS as string | undefined;
+if (!contractAddress) {
+  throw new Error(
+    'VITE_HASH_STORAGE_ADDRESS belum di-set. Isi dari contracts/deployed-addresses.json (field HashStorage).',
+  );
+}
+
+export const STORAGE_CONTRACT_ADDRESS = contractAddress as Hex;

@@ -47,7 +47,7 @@ export async function createBlockchainKtpRecord(data: unknown) {
 }
 
 export async function createBlockchainRecord(data: Record<string, unknown>) {
-  return z.array(IdSchema).parse(
+  return IdSchema.parse(
     await apiFetch<unknown>('/api/ktp/blockchain/records', {
       method: 'POST',
       body: JSON.stringify(data),

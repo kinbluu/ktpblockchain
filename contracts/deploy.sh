@@ -1,23 +1,31 @@
 #!/bin/bash
-set -e
+set -euo pipefail
+
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
+cd "$SCRIPT_DIR"
+
+RPC_URL="${RPC_URL:-http://blockchain:8545}"
+
+if [ -z "${DEPLOYER_PRIVATE_KEY:-}" ]; then
+  echo "❌ Error: DEPLOYER_PRIVATE_KEY is not set!" >&2
+  echo "Set DEPLOYER_PRIVATE_KEY in the environment (see .env.example at the repo root)." >&2
+  exit 1
+fi
 
 echo "🔨 Building contracts..."
 forge build
 
 echo "🚀 Deploying contracts..."
-# Capture the output
 DEPLOY_OUTPUT=$(forge script script/HashStorage.s.sol \
-  --rpc-url http://blockchain:8545 \
+  --rpc-url "$RPC_URL" \
   --broadcast \
-  --private-key 0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d \
+  --private-key "$DEPLOYER_PRIVATE_KEY" \
   --legacy 2>&1)
 
 echo "$DEPLOY_OUTPUT"
 
 echo "📝 Extracting contract addresses..."
 
-# Extract contract address from the forge script output
-# Looking for pattern: "contract HashStorage 0x..."
 CONTRACT_ADDRESS=$(echo "$DEPLOY_OUTPUT" | grep -o 'contract HashStorage 0x[a-fA-F0-9]*' | grep -o '0x[a-fA-F0-9]*')
 
 if [ -z "$CONTRACT_ADDRESS" ]; then
@@ -29,9 +37,8 @@ fi
 
 echo "✅ HashStorage deployed at: $CONTRACT_ADDRESS"
 
-# Create deployed-addresses.json in contracts directory
 TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)
-cat > /app/contracts/deployed-addresses.json << EOF
+cat > "$SCRIPT_DIR/deployed-addresses.json" << EOF
 {
   "HashStorage": "$CONTRACT_ADDRESS",
   "deployedAt": "$TIMESTAMP",
@@ -39,6 +46,5 @@ cat > /app/contracts/deployed-addresses.json << EOF
 }
 EOF
 
-echo "✅ Contract addresses exported to /app/contracts/deployed-addresses.json"
-cat /app/contracts/deployed-addresses.json
-
+echo "✅ Contract addresses exported to $SCRIPT_DIR/deployed-addresses.json"
+cat "$SCRIPT_DIR/deployed-addresses.json"

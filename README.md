@@ -86,11 +86,22 @@ cd ktpblockchain
 
 ### 2️⃣ Setup Environment Variables
 
-Buat file `.env` di root project:
+Buat file `.env` di root project (lihat `.env.example`):
 
 ```bash
-# Pinata JWT untuk IPFS storage
-VITE_PINATA_JWT=your_pinata_jwt_token_here
+# Key wallet Anvil untuk deploy kontrak dan menulis ke blockchain
+DEPLOYER_PRIVATE_KEY=0x...
+PRIVATE_KEY=0x...
+
+# Auth backend + CORS
+BETTER_AUTH_SECRET=your-secret-at-least-32-chars
+BETTER_AUTH_URL=http://localhost:3001
+CORS_ORIGIN=http://localhost:3000
+
+# Pinata (IPFS privat)
+PINATA_JWT=your_pinata_jwt_token_here
+PINATA_GATEWAY=your-gateway.mypinata.cloud
+NIK_HASH_SALT=your-random-salt
 
 # (Optional) Untuk deployment ke testnet
 SEPOLIA_RPC_URL=your_sepolia_rpc_url
@@ -99,7 +110,16 @@ ETHERSCAN_API_KEY=your_etherscan_api_key
 
 > 💡 **Cara mendapatkan Pinata JWT**: Daftar di [Pinata](https://app.pinata.cloud/), buat API Key baru, dan copy JWT token.
 
-### 3️⃣ Jalankan dengan Docker Compose
+### 3️⃣ Jalankan Semua Service (Development)
+
+```bash
+./scripts/dev.sh            # atau: bun run dev:all
+./scripts/dev.sh --redeploy # paksa deploy ulang HashStorage
+```
+
+Script menyalakan Anvil, deploy kontrak, migrasi/seed database, backend (`:3001`), dan frontend (`:3000`). Tekan `Ctrl+C` untuk menghentikan semuanya. Log ada di `.dev/logs/`.
+
+### 4️⃣ Jalankan dengan Docker Compose
 
 ```bash
 # Build dan jalankan semua services
@@ -109,11 +129,12 @@ docker-compose up --build -d
 docker-compose up --build
 ```
 
-### 4️⃣ Akses Aplikasi
+### 5️⃣ Akses Aplikasi
 
 Tunggu hingga semua container selesai starting (±2-3 menit untuk pertama kali), kemudian akses:
 
 - **Frontend**: http://localhost:3000
+- **Backend API**: http://localhost:3001
 - **Blockchain RPC**: http://localhost:8545
 - **MySQL**: localhost:3306
 
@@ -202,6 +223,7 @@ Project ini menggunakan 4 services Docker:
 | `db`               | ktpblockchain-mysql    | 3306 | MySQL database untuk user data |
 | `blockchain`       | ktpblockchain-anvil    | 8545 | Local Ethereum node (Anvil)    |
 | `deploy-contracts` | ktpblockchain-deploy   | -    | One-time contract deployment   |
+| `backend`          | ktpblockchain-backend  | 3001 | Backend API (Hyper)            |
 | `app`              | ktpblockchain-frontend | 3000 | Frontend application           |
 
 ### Service Dependencies

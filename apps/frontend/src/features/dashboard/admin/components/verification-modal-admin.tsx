@@ -14,6 +14,7 @@ import { Loader2, CircleCheck as CheckCircle, ShieldAlert } from 'lucide';
 import { Icon } from '@/lib/icon';
 import type { KtpRecord } from '@/lib/services';
 import { createBlockchainKtpRecord, createBlockchainRecord } from '@/lib/services';
+import { toast } from '@/lib/toast';
 
 export function VerificationModal(props: {
   isOpen: boolean;
@@ -49,10 +50,11 @@ export function VerificationModal(props: {
         blockchainDate,
         metadata,
       });
-      props.onComplete(inserted[0].id, 'VERIFIED', txHash);
+      props.onComplete(inserted.id, 'VERIFIED', txHash);
+      toast.success('KTP berhasil diverifikasi dan dicatat di blockchain');
     } catch (error) {
       console.error('Gagal verifikasi:', error);
-      alert('Gagal menulis ke blockchain!');
+      toast.error(error instanceof Error ? error.message : 'Gagal menulis ke blockchain!');
     } finally {
       setIsProcessing(false);
     }

@@ -4,11 +4,9 @@ import { createPublicClient, createWalletClient, http, type Abi, type Hex } from
 import { privateKeyToAccount } from "viem/accounts"
 import { foundry } from "viem/chains"
 import { env } from "../env.ts"
-import abiArtifact from "./abi/HashStorage.json"
+import abiJson from "./abi/HashStorage.json"
 
-export const storageContractAbi = abiArtifact.contracts[
-  "src/HashStorage.sol:HashStorage"
-].abi as Abi
+export const storageContractAbi = abiJson as Abi
 
 function resolveHashStorageAddress(): Hex {
   if (env.HASH_STORAGE_ADDRESS) return env.HASH_STORAGE_ADDRESS as Hex
