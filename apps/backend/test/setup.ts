@@ -1,0 +1,10 @@
+process.env.DATABASE_URL = "mysql://root:testing@127.0.0.1:3306/ktpblockchain_test"
+process.env.BETTER_AUTH_SECRET = "test-change-me-at-least-32-characters-long"
+process.env.BETTER_AUTH_URL = "http://localhost:4000"
+process.env.PINATA_JWT = "test-pinata-jwt"
+process.env.PINATA_GATEWAY = "gateway.example.test"
+process.env.RPC_URL = "http://127.0.0.1:8545"
+process.env.PRIVATE_KEY = `0x${"11".repeat(32)}`
+process.env.HASH_STORAGE_ADDRESS = "0x8464135c8F25Da09e49BC8782676a84730C318bC"
+process.env.NIK_HASH_SALT = "test-salt"
+process.env.CORS_ORIGIN = "http://localhost:3000"

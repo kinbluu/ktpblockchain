@@ -8,10 +8,23 @@
     "build": "hyper build src/app.ts",
     "test": "bun test",
     "typecheck": "bun check",
-    "lint": "bun lint --no-script"
+    "lint": "bun lint --no-script",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:seed": "bun src/db/seed.ts"
   },
   "devDependencies": {
     "@types/bun": "^1.5.0",
-    "@usehyper/cli": "^1.4.0"
+    "@usehyper/cli": "^1.4.0",
+    "drizzle-kit": "^0.31.11"
+  },
+  "dependencies": {
+    "@paralleldrive/cuid2": "^3.3.0",
+    "better-auth": "^1.7.31",
+    "drizzle-orm": "^0.45.4",
+    "mysql2": "^3.27.0",
+    "pinata": "^2.8.0",
+    "valibot": "^1.6.0",
+    "viem": "^2.58.15"
   }
 }

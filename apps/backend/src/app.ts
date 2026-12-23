@@ -1,12 +1,18 @@
-import { Hyper, ok, route } from "@hyper/core"
+import { Hyper, ok } from "@hyper/core"
+import { betterAuth } from "@hyper/better-auth"
+import { cors } from "@hyper/cors"
+import { hyperEnv } from "@hyper/env"
 import { log } from "@hyper/log"
-
-const status = route.get("/health").handle(() => ok({ ok: true }))
-const listUsers = route.get("/users").handle(() => ok([{ id: "u1", name: "Ada" }]))
-const getUser = route
-  .get("/users/:id")
-  .handle(({ params }) => ok({ id: params.id, name: "Ada" }))
+import { env } from "./env.ts"
+import { auth } from "./lib/auth.ts"
+import * as ktpRoutes from "./routes/ktp.ts"
+import { createServices } from "./services/index.ts"
 
 export default new Hyper()
+  .env(hyperEnv(env))
   .use(log({ service: "backend" }))
-  .use([status, listUsers, getUser])
+  .use(cors({ origin: env.CORS_ORIGIN, credentials: true }))
+  .decorate(() => createServices())
+  .use(betterAuth(auth))
+  .get("/health", () => ok({ ok: true }))
+  .use(ktpRoutes)

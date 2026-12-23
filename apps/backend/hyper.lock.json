@@ -13,6 +13,17 @@
         }
       ]
     },
+    "auth": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-23T17:42:31.017Z",
+      "alias": "@hyper",
+      "files": [
+        {
+          "path": "src/hyper/auth/index.ts",
+          "sha256": "7e702f4382bddb4b41acad8ae4a9e954f544e467c5b8319e1f558ad833caa634"
+        }
+      ]
+    },
     "auth-jwt": {
       "version": "1.2.1",
       "installedAt": "2026-12-23T16:55:15.832Z",
@@ -32,9 +43,20 @@
         }
       ]
     },
+    "better-auth": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-23T17:42:31.017Z",
+      "alias": "@hyper",
+      "files": [
+        {
+          "path": "src/hyper/better-auth/index.ts",
+          "sha256": "60661c000fb576a80f26fe18984f2f31b83e05ce14da69cf2175fe0706c84c43"
+        }
+      ]
+    },
     "core": {
       "version": "1.4.1",
-      "installedAt": "2026-12-23T16:55:15.822Z",
+      "installedAt": "2026-12-23T17:42:31.004Z",
       "alias": "@hyper",
       "files": [
         {
@@ -179,6 +201,29 @@
         {
           "path": "src/hyper/cors/index.ts",
           "sha256": "0d8367832b21606a4503e728139b5d4c253ef361c6405f850cf63c377dede153"
+        }
+      ]
+    },
+    "env": {
+      "version": "1.0.0",
+      "installedAt": "2026-12-23T17:42:31.018Z",
+      "alias": "@hyper",
+      "files": [
+        {
+          "path": "src/hyper/env/create-env.ts",
+          "sha256": "42d6b25a14fcf5e3242497bd9386dce14f813d842ab8d95caae654e265a1a242"
+        },
+        {
+          "path": "src/hyper/env/index.ts",
+          "sha256": "275f85cfe77ffe017aecc379af3ea2203bcf1bff126f1af3e58e147ae7052701"
+        },
+        {
+          "path": "src/hyper/env/presets.ts",
+          "sha256": "2d965df0d7cbf8bbe6f6bd03396ee3ce82d75173a30e1297ece3193d84136d04"
+        },
+        {
+          "path": "src/hyper/env/schemas.ts",
+          "sha256": "9fc873b518466d0257d747ec87864b9a1abb47212f9a999853e8c2791d3132f2"
         }
       ]
     },
