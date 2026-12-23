@@ -1,0 +1,17 @@
+{
+  "name": "backend",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "dev": "bun --hot --check src/app.ts",
+    "start": "bun src/app.ts",
+    "build": "hyper build src/app.ts",
+    "test": "bun test",
+    "typecheck": "bun check",
+    "lint": "bun lint --no-script"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.5.0",
+    "@usehyper/cli": "^1.4.0"
+  }
+}
