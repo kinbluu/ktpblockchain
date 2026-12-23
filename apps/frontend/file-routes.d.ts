@@ -41,27 +41,75 @@ declare module "virtual:file-routes" {
       $$route: FileRouteEagerRef<Pick<typeof import("./src/routes/[...404]"), Extract<"route", keyof typeof import("./src/routes/[...404]")>>>;
     },
     {
+      path: "/admin/dashboard";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/admin/dashboard"), Extract<"default", keyof typeof import("./src/routes/admin/dashboard")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/admin/dashboard/";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/admin/dashboard/index"), Extract<"default", keyof typeof import("./src/routes/admin/dashboard/index")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard"), Extract<"default", keyof typeof import("./src/routes/dashboard")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/activity-monitoring";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/activity-monitoring"), Extract<"default", keyof typeof import("./src/routes/dashboard/activity-monitoring")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/dokument-wallet";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/dokument-wallet"), Extract<"default", keyof typeof import("./src/routes/dashboard/dokument-wallet")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/edit-profile";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/edit-profile"), Extract<"default", keyof typeof import("./src/routes/dashboard/edit-profile")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/index"), Extract<"default", keyof typeof import("./src/routes/dashboard/index")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/profile";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/profile"), Extract<"default", keyof typeof import("./src/routes/dashboard/profile")>>>;
+      $$route?: undefined;
+    },
+    {
+      path: "/dashboard/settings";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/settings"), Extract<"default", keyof typeof import("./src/routes/dashboard/settings")>>>;
+      $$route?: undefined;
+    },
+    {
       path: "/";
       page: true;
       $component: FileRouteLazyRef<Pick<typeof import("./src/routes/index"), Extract<"default", keyof typeof import("./src/routes/index")>>>;
       $$route?: undefined;
     },
     {
-      path: "/users";
+      path: "/login";
       page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users"), Extract<"default", keyof typeof import("./src/routes/users")>>>;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/login"), Extract<"default", keyof typeof import("./src/routes/login")>>>;
       $$route?: undefined;
     },
     {
-      path: "/users/:id";
+      path: "/register";
       page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users/[id]"), Extract<"default", keyof typeof import("./src/routes/users/[id]")>>>;
-      $$route: FileRouteEagerRef<Pick<typeof import("./src/routes/users/[id]"), Extract<"route", keyof typeof import("./src/routes/users/[id]")>>>;
-    },
-    {
-      path: "/users/";
-      page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users/index"), Extract<"default", keyof typeof import("./src/routes/users/index")>>>;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/register"), Extract<"default", keyof typeof import("./src/routes/register")>>>;
       $$route?: undefined;
     }
   ];
@@ -86,26 +134,91 @@ declare module "virtual:file-routes" {
       children?: undefined;
     },
     {
-      path: "/users";
-      id: "/users";
+      path: "/login";
+      id: "/login";
       page: true;
-      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users"), Extract<"default", keyof typeof import("./src/routes/users")>>>;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/login"), Extract<"default", keyof typeof import("./src/routes/login")>>>;
+      $$route?: undefined;
+      children?: undefined;
+    },
+    {
+      path: "/register";
+      id: "/register";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/register"), Extract<"default", keyof typeof import("./src/routes/register")>>>;
+      $$route?: undefined;
+      children?: undefined;
+    },
+    {
+      path: "/dashboard";
+      id: "/dashboard";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard"), Extract<"default", keyof typeof import("./src/routes/dashboard")>>>;
       $$route?: undefined;
       children: readonly [
         {
           path: "/";
           id: "/";
           page: true;
-          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users/index"), Extract<"default", keyof typeof import("./src/routes/users/index")>>>;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/index"), Extract<"default", keyof typeof import("./src/routes/dashboard/index")>>>;
           $$route?: undefined;
           children?: undefined;
         },
         {
-          path: "/:id";
-          id: "/:id";
+          path: "/profile";
+          id: "/profile";
           page: true;
-          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/users/[id]"), Extract<"default", keyof typeof import("./src/routes/users/[id]")>>>;
-          $$route: FileRouteEagerRef<Pick<typeof import("./src/routes/users/[id]"), Extract<"route", keyof typeof import("./src/routes/users/[id]")>>>;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/profile"), Extract<"default", keyof typeof import("./src/routes/dashboard/profile")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/settings";
+          id: "/settings";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/settings"), Extract<"default", keyof typeof import("./src/routes/dashboard/settings")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/edit-profile";
+          id: "/edit-profile";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/edit-profile"), Extract<"default", keyof typeof import("./src/routes/dashboard/edit-profile")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/dokument-wallet";
+          id: "/dokument-wallet";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/dokument-wallet"), Extract<"default", keyof typeof import("./src/routes/dashboard/dokument-wallet")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        },
+        {
+          path: "/activity-monitoring";
+          id: "/activity-monitoring";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/dashboard/activity-monitoring"), Extract<"default", keyof typeof import("./src/routes/dashboard/activity-monitoring")>>>;
+          $$route?: undefined;
+          children?: undefined;
+        }
+      ];
+    },
+    {
+      path: "/admin/dashboard";
+      id: "/admin/dashboard";
+      page: true;
+      $component: FileRouteLazyRef<Pick<typeof import("./src/routes/admin/dashboard"), Extract<"default", keyof typeof import("./src/routes/admin/dashboard")>>>;
+      $$route?: undefined;
+      children: readonly [
+        {
+          path: "/";
+          id: "/";
+          page: true;
+          $component: FileRouteLazyRef<Pick<typeof import("./src/routes/admin/dashboard/index"), Extract<"default", keyof typeof import("./src/routes/admin/dashboard/index")>>>;
+          $$route?: undefined;
           children?: undefined;
         }
       ];
