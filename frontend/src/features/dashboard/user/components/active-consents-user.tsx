@@ -143,7 +143,7 @@ export function ActiveConsentsUser({
                             <div
                               className={cn(
                                 "text-xs font-semibold",
-                                expiryStatus.color
+                                expiryStatus.color,
                               )}
                             >
                               Berakhir: {expiryStatus.text}

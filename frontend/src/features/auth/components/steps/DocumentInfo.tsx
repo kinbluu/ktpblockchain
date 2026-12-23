@@ -10,7 +10,7 @@ import { toast } from "sonner";
 
 export const DocumentInfoFields = withForm({
   defaultValues: {} as Partial<AllFormSchema>,
-  render: ({ form }) => {
+  render: function DocumentInfoFieldsRender({ form }) {
     const [uploadProgress, setUploadProgress] = useState<{
       ktp_front: number;
       ktp_back: number;
@@ -64,7 +64,7 @@ export const DocumentInfoFields = withForm({
 
     const handleFileChange = async (
       field: keyof DocumentUploadSchema,
-      file: File
+      file: File,
     ) => {
       if (!file.type.startsWith("image/")) {
         setUploadStatus((prev) => ({
@@ -126,7 +126,7 @@ export const DocumentInfoFields = withForm({
     };
     const simulateUploadProcess = async (
       field: keyof DocumentUploadSchema,
-      file: File
+      file: File,
     ) => {
       for (let progress = 0; progress <= 100; progress += 10) {
         setUploadProgress((prev) => ({ ...prev, [field]: progress }));

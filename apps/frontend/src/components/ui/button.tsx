@@ -43,7 +43,13 @@ export type ButtonProps = Omit<JSX.ButtonHTMLAttributes<HTMLButtonElement>, 'typ
 
 export function Button(props: ButtonProps) {
   const classes = () =>
-    cn(buttonVariants({ variant: props.variant, size: props.size, class: props.class ?? props.className }));
+    cn(
+      buttonVariants({
+        variant: props.variant,
+        size: props.size,
+        class: props.class ?? props.className,
+      }),
+    );
   const rest = omit(props, 'variant', 'size', 'class', 'className', 'href', 'ref');
   // Polymorphic: when `href` is set the same props render as an anchor.
   const anchorAttrs = rest as JSX.AnchorHTMLAttributes<HTMLAnchorElement>;
@@ -61,7 +67,11 @@ export function Button(props: ButtonProps) {
 export function RippleButton(props: ButtonProps) {
   const classes = () =>
     cn(
-      buttonVariants({ variant: props.variant, size: props.size, class: props.class ?? props.className }),
+      buttonVariants({
+        variant: props.variant,
+        size: props.size,
+        class: props.class ?? props.className,
+      }),
       'relative overflow-hidden transition-transform hover:scale-105 active:scale-95',
     );
   const [ripples, setRipples] = createSignal<{ id: number; x: number; y: number }[]>([]);

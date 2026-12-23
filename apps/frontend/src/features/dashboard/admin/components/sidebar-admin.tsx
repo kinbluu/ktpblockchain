@@ -1,4 +1,4 @@
-import { For, } from 'solid-js';
+import { For } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { Home, Shield } from 'lucide';
 import {

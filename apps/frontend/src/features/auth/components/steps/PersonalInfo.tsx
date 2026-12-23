@@ -18,10 +18,20 @@ export function PersonalInfoFields(props: { form: FormApi }) {
         />
       </div>
       <div class="md:col-span-2">
-        <TextField form={props.form} name="nama_lengkap" label="Nama Lengkap" placeholder="Nama Lengkap sesuai KTP" />
+        <TextField
+          form={props.form}
+          name="nama_lengkap"
+          label="Nama Lengkap"
+          placeholder="Nama Lengkap sesuai KTP"
+        />
       </div>
       <div>
-        <TextField form={props.form} name="tempat_lahir" label="Tempat Lahir" placeholder="Kota Tempat Lahir" />
+        <TextField
+          form={props.form}
+          name="tempat_lahir"
+          label="Tempat Lahir"
+          placeholder="Kota Tempat Lahir"
+        />
       </div>
       <div>
         <DatePickerField form={props.form} name="tanggal_lahir" label="Tanggal Lahir" />
@@ -39,16 +49,31 @@ export function PersonalInfoFields(props: { form: FormApi }) {
         />
       </div>
       <div class="md:col-span-2">
-        <TextareaField form={props.form} name="alamat" label="Alamat" placeholder="Jl. Nama Jalan No. 123" />
+        <TextareaField
+          form={props.form}
+          name="alamat"
+          label="Alamat"
+          placeholder="Jl. Nama Jalan No. 123"
+        />
       </div>
       <div>
         <TextField form={props.form} name="rt_rw" label="RT/RW" placeholder="001/002" />
       </div>
       <div>
-        <TextField form={props.form} name="kelurahan" label="Kelurahan" placeholder="Nama Kelurahan" />
+        <TextField
+          form={props.form}
+          name="kelurahan"
+          label="Kelurahan"
+          placeholder="Nama Kelurahan"
+        />
       </div>
       <div>
-        <TextField form={props.form} name="kecamatan" label="Kecamatan" placeholder="Nama Kecamatan" />
+        <TextField
+          form={props.form}
+          name="kecamatan"
+          label="Kecamatan"
+          placeholder="Nama Kecamatan"
+        />
       </div>
       <div>
         <TextField form={props.form} name="kota" label="Kota" placeholder="Nama Kota" />
@@ -57,10 +82,23 @@ export function PersonalInfoFields(props: { form: FormApi }) {
         <TextField form={props.form} name="provinsi" label="Provinsi" placeholder="Nama Provinsi" />
       </div>
       <div>
-        <TextField form={props.form} name="kode_pos" label="Kode Pos" placeholder="Kode Pos" type="number" />
+        <TextField
+          form={props.form}
+          name="kode_pos"
+          label="Kode Pos"
+          placeholder="Kode Pos"
+          type="number"
+        />
       </div>
       <div class="md:col-span-2">
-        <TextField form={props.form} name="phone" label="No Telp" placeholder="+6285112331234" maxLength={12} type="tel" />
+        <TextField
+          form={props.form}
+          name="phone"
+          label="No Telp"
+          placeholder="+6285112331234"
+          maxLength={12}
+          type="tel"
+        />
       </div>
     </div>
   );

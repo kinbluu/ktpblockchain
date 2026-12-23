@@ -8,7 +8,10 @@ export function SecurityStatusCard(props: { security: UserSecurity }) {
     { label: 'Password updated recently', checked: props.security.password_updated_at },
     { label: 'Two-factor authentication enabled', checked: props.security.two_factor_enabled },
     { label: 'Biometric login active', checked: props.security.biometric_enabled },
-    { label: 'Suspicious activity monitoring', checked: props.security.suspicious_activity_monitoring },
+    {
+      label: 'Suspicious activity monitoring',
+      checked: props.security.suspicious_activity_monitoring,
+    },
   ];
 
   const activeChecks = () => securityChecks().filter((check) => check.checked).length;
@@ -73,7 +76,9 @@ export function SecurityStatusCard(props: { security: UserSecurity }) {
                   <Icon icon={Check} class="w-3 h-3 text-emerald-600" />
                 </Show>
               </div>
-              <p class={`text-sm ${check.checked ? 'text-gray-900' : 'text-gray-500'}`}>{check.label}</p>
+              <p class={`text-sm ${check.checked ? 'text-gray-900' : 'text-gray-500'}`}>
+                {check.label}
+              </p>
             </div>
           )}
         </For>

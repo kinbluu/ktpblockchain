@@ -27,7 +27,14 @@ export function UserMenu() {
     <div class="relative">
       <SidebarMenuButton size="lg" onClick={() => setOpen(!open())}>
         <Avatar class="h-8 w-8">
-          <Show when={user()?.image} fallback={<AvatarFallback><Icon icon={User} class="h-4 w-4" /></AvatarFallback>}>
+          <Show
+            when={user()?.image}
+            fallback={
+              <AvatarFallback>
+                <Icon icon={User} class="h-4 w-4" />
+              </AvatarFallback>
+            }
+          >
             <AvatarImage alt="User avatar" src={user()!.image!} />
           </Show>
         </Avatar>

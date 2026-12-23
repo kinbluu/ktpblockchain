@@ -29,7 +29,7 @@ export default function CheckboxField({
 
   const isInvalid = useMemo(
     () => field.state.meta.isTouched && !field.state.meta.isValid,
-    [field.state.meta.isTouched, field.state.meta.isValid]
+    [field.state.meta.isTouched, field.state.meta.isValid],
   );
 
   const errorMessage = error || field.state.meta.errors?.[0]?.message;
@@ -59,7 +59,7 @@ export default function CheckboxField({
           aria-required={required}
           aria-describedby={cn(
             description && `${field.name}-description`,
-            (isInvalid || errorMessage) && `${field.name}-error`
+            (isInvalid || errorMessage) && `${field.name}-error`,
           )}
           className={cn(isInvalid && "border-destructive")}
         />

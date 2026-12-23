@@ -13,11 +13,8 @@ function push(kind: ToastKind, message: string) {
   setTimeout(() => setToasts((t) => t.filter((x) => x.id !== id)), 4000);
 }
 
-export const toast = Object.assign(
-  (message: string) => push('message', message),
-  {
-    success: (message: string) => push('success', message),
-    error: (message: string) => push('error', message),
-    info: (message: string) => push('info', message),
-  },
-);
+export const toast = Object.assign((message: string) => push('message', message), {
+  success: (message: string) => push('success', message),
+  error: (message: string) => push('error', message),
+  info: (message: string) => push('info', message),
+});

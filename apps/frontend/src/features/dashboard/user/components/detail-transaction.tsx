@@ -1,7 +1,13 @@
 import { Show } from 'solid-js';
 import { Badge } from '@/components/ui/badge';
 import type { TxItem } from '../types/blockchain-user';
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from '@/components/ui/dialog';
 
 export function DetailTransaction(props: { tx: TxItem | null; onClose: () => void }) {
   return (
@@ -33,7 +39,9 @@ export function DetailTransaction(props: { tx: TxItem | null; onClose: () => voi
               </div>
 
               <div class="mt-2 grid grid-cols-1 items-center">
-                <span class="font-medium text-muted-foreground mb-2 block">Raw Event Data (On-Chain)</span>
+                <span class="font-medium text-muted-foreground mb-2 block">
+                  Raw Event Data (On-Chain)
+                </span>
                 <pre class="bg-slate-950 text-slate-50 p-4 rounded-md text-sm overflow-x-auto w-full">
                   {JSON.stringify(
                     tx().rawEvent,

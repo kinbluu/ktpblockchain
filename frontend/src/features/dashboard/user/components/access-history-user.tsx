@@ -130,7 +130,7 @@ export function AccessHistoryUser({ logs }: AccessHistoryProps) {
                       <span
                         className={cn(
                           "text-xs font-medium px-2 py-1 rounded-full",
-                          getStatusColor(log.status)
+                          getStatusColor(log.status),
                         )}
                       >
                         {getStatusLabel(log.status)}

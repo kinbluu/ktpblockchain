@@ -11,5 +11,5 @@ export const updateUserKtp = createServerFn().validator(
       contractRecordId: z.string(),
       blockchainHash: z.string(),
     }),
-  })
+  }),
 );

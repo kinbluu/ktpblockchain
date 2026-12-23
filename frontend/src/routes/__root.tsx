@@ -17,7 +17,7 @@ import { authQueryOptions } from "@/services/queries";
 const TanStackDevtools = lazy(() =>
   import("@tanstack/react-devtools").then((mod) => ({
     default: mod.TanStackDevtools,
-  }))
+  })),
 );
 
 let FormDevtoolsPlugin:

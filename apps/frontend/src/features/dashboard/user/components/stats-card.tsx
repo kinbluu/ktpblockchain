@@ -26,7 +26,12 @@ export default function StatsCard(props: {
             <p class="text-sm text-slate-500 mb-1 font-medium">{props.title}</p>
             <p class="text-3xl font-bold text-slate-900">{props.value}</p>
             {props.trend && (
-              <p class={cn('text-sm mt-2 font-semibold', props.trendUp ? 'text-green-600' : 'text-red-600')}>
+              <p
+                class={cn(
+                  'text-sm mt-2 font-semibold',
+                  props.trendUp ? 'text-green-600' : 'text-red-600',
+                )}
+              >
                 {props.trendUp ? '↑' : '↓'} {props.trend}
               </p>
             )}

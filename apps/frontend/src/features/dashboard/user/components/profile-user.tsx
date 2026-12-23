@@ -17,7 +17,12 @@ export function ProfileCardUser(props: ProfileCardProps) {
       <CardHeader class="pb-4">
         <div class="flex items-start justify-between">
           <CardTitle class="text-lg">Profil Pengguna</CardTitle>
-          <Button variant="ghost" size="sm" class="text-primary hover:text-primary hover:bg-blue-50" href="/dashboard/edit-profile">
+          <Button
+            variant="ghost"
+            size="sm"
+            class="text-primary hover:text-primary hover:bg-blue-50"
+            href="/dashboard/edit-profile"
+          >
             Edit Profile
           </Button>
         </div>
@@ -26,8 +31,15 @@ export function ProfileCardUser(props: ProfileCardProps) {
       <CardContent>
         <div class="flex items-center space-x-4 mb-6 pb-6">
           <div class="shrink-0 w-20 h-20 bg-primary rounded-full flex items-center justify-center overflow-hidden shadow-md">
-            <Show when={props.user?.image} fallback={<Icon icon={UserIcon} class="w-10 h-10 text-white" />}>
-              <img src={props.user?.image ?? ''} alt={props.user?.name || 'User Avatar'} class="w-full h-full object-cover" />
+            <Show
+              when={props.user?.image}
+              fallback={<Icon icon={UserIcon} class="w-10 h-10 text-white" />}
+            >
+              <img
+                src={props.user?.image ?? ''}
+                alt={props.user?.name || 'User Avatar'}
+                class="w-full h-full object-cover"
+              />
             </Show>
           </div>
           <div class="flex-1 min-w-0">
@@ -61,14 +73,18 @@ export function ProfileCardUser(props: ProfileCardProps) {
             <Icon icon={MapPin} class="shrink-0 w-5 h-5 text-slate-400 mt-0.5" />
             <div class="flex-1 min-w-0">
               <p class="text-xs text-slate-500 mb-1">Kota</p>
-              <p class="text-sm font-medium text-slate-900">{info()?.kota ?? 'Kota Tidak Diketahui'}</p>
+              <p class="text-sm font-medium text-slate-900">
+                {info()?.kota ?? 'Kota Tidak Diketahui'}
+              </p>
             </div>
           </div>
           <div class="flex items-start space-x-3">
             <Icon icon={Phone} class="shrink-0 w-5 h-5 text-slate-400 mt-0.5" />
             <div class="flex-1 min-w-0">
               <p class="text-xs text-slate-500 mb-1">Provinsi</p>
-              <p class="text-sm font-medium text-slate-900">{info()?.provinsi ?? 'Provinsi Tidak Diketahui'}</p>
+              <p class="text-sm font-medium text-slate-900">
+                {info()?.provinsi ?? 'Provinsi Tidak Diketahui'}
+              </p>
             </div>
           </div>
           <Show when={props.user?.email}>

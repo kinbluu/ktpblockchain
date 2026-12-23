@@ -37,7 +37,7 @@ export default function StatsCard({
               <p
                 className={cn(
                   "text-sm mt-2 font-semibold",
-                  trendUp ? "text-green-600" : "text-red-600"
+                  trendUp ? "text-green-600" : "text-red-600",
                 )}
               >
                 {trendUp ? "↑" : "↓"} {trend}

@@ -67,9 +67,15 @@ export function AccessHistoryUser(props: { logs: AccessLog[] }) {
         <div class="flex items-start justify-between">
           <div>
             <CardTitle class="text-lg">Riwayat Akses</CardTitle>
-            <p class="text-sm text-slate-500 mt-1">Aktivitas akses data terbaru oleh pihak ketiga</p>
+            <p class="text-sm text-slate-500 mt-1">
+              Aktivitas akses data terbaru oleh pihak ketiga
+            </p>
           </div>
-          <Button variant="ghost" size="sm" class="text-blue-600 hover:text-blue-700 hover:bg-blue-50">
+          <Button
+            variant="ghost"
+            size="sm"
+            class="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+          >
             Lihat Semua
           </Button>
         </div>
@@ -96,13 +102,20 @@ export function AccessHistoryUser(props: { logs: AccessLog[] }) {
                           <Icon icon={Building2} class="w-5 h-5 text-slate-600" />
                         </div>
                         <div class="flex-1 min-w-0">
-                          <h4 class="text-sm font-semibold text-slate-900 truncate">{log.accessor_name}</h4>
+                          <h4 class="text-sm font-semibold text-slate-900 truncate">
+                            {log.accessor_name}
+                          </h4>
                           <p class="text-xs text-slate-500">{log.accessor_type}</p>
                         </div>
                       </div>
                       <div class="flex items-center space-x-2 shrink-0">
                         {getStatusIcon(log.status)}
-                        <span class={cn('text-xs font-medium px-2 py-1 rounded-full', getStatusColor(log.status))}>
+                        <span
+                          class={cn(
+                            'text-xs font-medium px-2 py-1 rounded-full',
+                            getStatusColor(log.status),
+                          )}
+                        >
                           {getStatusLabel(log.status)}
                         </span>
                       </div>

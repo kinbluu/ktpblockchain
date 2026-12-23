@@ -106,7 +106,7 @@ export const useMultiForm = () => {
   const getCurrentStepSchema = () => stepSchemas[currentStep];
 
   const isCompleteFormData = (
-    data: Partial<AllFormSchema>
+    data: Partial<AllFormSchema>,
   ): data is AllFormSchema => {
     try {
       stepSchemas.forEach((schema) => schema.parse(data));

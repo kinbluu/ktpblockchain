@@ -8,387 +8,387 @@
 // You should NOT make any changes in this file as it will be overwritten.
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
-import { Route as rootRouteImport } from './routes/__root'
-import { Route as IndexRouteImport } from './routes/index'
-import { Route as authRouteRouteImport } from './routes/(auth)/route'
-import { Route as authenticatedRouteRouteImport } from './routes/(authenticated)/route'
-import { Route as authLoginRouteImport } from './routes/(auth)/login'
-import { Route as authRegisterRouteImport } from './routes/(auth)/register'
-import { Route as authenticatedAdminRouteRouteImport } from './routes/(authenticated)/admin/route'
-import { Route as authenticatedDashboardRouteRouteImport } from './routes/(authenticated)/dashboard/route'
-import { Route as authenticatedAdminDashboardRouteRouteImport } from './routes/(authenticated)/admin/dashboard/route'
-import { Route as authenticatedDashboardIndexRouteImport } from './routes/(authenticated)/dashboard/index'
-import { Route as authenticatedDashboardActivityMonitoringRouteImport } from './routes/(authenticated)/dashboard/activity-monitoring'
-import { Route as authenticatedDashboardDokumentWalletRouteImport } from './routes/(authenticated)/dashboard/dokument-wallet'
-import { Route as authenticatedDashboardEditProfileRouteImport } from './routes/(authenticated)/dashboard/edit-profile'
-import { Route as authenticatedDashboardProfileRouteImport } from './routes/(authenticated)/dashboard/profile'
-import { Route as authenticatedDashboardSettingsRouteImport } from './routes/(authenticated)/dashboard/settings'
-import { Route as ApiAuthSplatRouteImport } from './routes/api/auth/$'
-import { Route as authenticatedAdminDashboardIndexRouteImport } from './routes/(authenticated)/admin/dashboard/index'
+import { Route as rootRouteImport } from "./routes/__root";
+import { Route as IndexRouteImport } from "./routes/index";
+import { Route as authRouteRouteImport } from "./routes/(auth)/route";
+import { Route as authenticatedRouteRouteImport } from "./routes/(authenticated)/route";
+import { Route as authLoginRouteImport } from "./routes/(auth)/login";
+import { Route as authRegisterRouteImport } from "./routes/(auth)/register";
+import { Route as authenticatedAdminRouteRouteImport } from "./routes/(authenticated)/admin/route";
+import { Route as authenticatedDashboardRouteRouteImport } from "./routes/(authenticated)/dashboard/route";
+import { Route as authenticatedAdminDashboardRouteRouteImport } from "./routes/(authenticated)/admin/dashboard/route";
+import { Route as authenticatedDashboardIndexRouteImport } from "./routes/(authenticated)/dashboard/index";
+import { Route as authenticatedDashboardActivityMonitoringRouteImport } from "./routes/(authenticated)/dashboard/activity-monitoring";
+import { Route as authenticatedDashboardDokumentWalletRouteImport } from "./routes/(authenticated)/dashboard/dokument-wallet";
+import { Route as authenticatedDashboardEditProfileRouteImport } from "./routes/(authenticated)/dashboard/edit-profile";
+import { Route as authenticatedDashboardProfileRouteImport } from "./routes/(authenticated)/dashboard/profile";
+import { Route as authenticatedDashboardSettingsRouteImport } from "./routes/(authenticated)/dashboard/settings";
+import { Route as ApiAuthSplatRouteImport } from "./routes/api/auth/$";
+import { Route as authenticatedAdminDashboardIndexRouteImport } from "./routes/(authenticated)/admin/dashboard/index";
 
 const IndexRoute = IndexRouteImport.update({
-  id: '/',
-  path: '/',
+  id: "/",
+  path: "/",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const authRouteRoute = authRouteRouteImport.update({
-  id: '/(auth)',
+  id: "/(auth)",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const authenticatedRouteRoute = authenticatedRouteRouteImport.update({
-  id: '/(authenticated)',
+  id: "/(authenticated)",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const authLoginRoute = authLoginRouteImport.update({
-  id: '/login',
-  path: '/login',
+  id: "/login",
+  path: "/login",
   getParentRoute: () => authRouteRoute,
-} as any)
+} as any);
 const authRegisterRoute = authRegisterRouteImport.update({
-  id: '/register',
-  path: '/register',
+  id: "/register",
+  path: "/register",
   getParentRoute: () => authRouteRoute,
-} as any)
+} as any);
 const authenticatedAdminRouteRoute = authenticatedAdminRouteRouteImport.update({
-  id: '/admin',
-  path: '/admin',
+  id: "/admin",
+  path: "/admin",
   getParentRoute: () => authenticatedRouteRoute,
-} as any)
+} as any);
 const authenticatedDashboardRouteRoute =
   authenticatedDashboardRouteRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
+    id: "/dashboard",
+    path: "/dashboard",
     getParentRoute: () => authenticatedRouteRoute,
-  } as any)
+  } as any);
 const authenticatedAdminDashboardRouteRoute =
   authenticatedAdminDashboardRouteRouteImport.update({
-    id: '/dashboard',
-    path: '/dashboard',
+    id: "/dashboard",
+    path: "/dashboard",
     getParentRoute: () => authenticatedAdminRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardIndexRoute =
   authenticatedDashboardIndexRouteImport.update({
-    id: '/',
-    path: '/',
+    id: "/",
+    path: "/",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardActivityMonitoringRoute =
   authenticatedDashboardActivityMonitoringRouteImport.update({
-    id: '/activity-monitoring',
-    path: '/activity-monitoring',
+    id: "/activity-monitoring",
+    path: "/activity-monitoring",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardDokumentWalletRoute =
   authenticatedDashboardDokumentWalletRouteImport.update({
-    id: '/dokument-wallet',
-    path: '/dokument-wallet',
+    id: "/dokument-wallet",
+    path: "/dokument-wallet",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardEditProfileRoute =
   authenticatedDashboardEditProfileRouteImport.update({
-    id: '/edit-profile',
-    path: '/edit-profile',
+    id: "/edit-profile",
+    path: "/edit-profile",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardProfileRoute =
   authenticatedDashboardProfileRouteImport.update({
-    id: '/profile',
-    path: '/profile',
+    id: "/profile",
+    path: "/profile",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const authenticatedDashboardSettingsRoute =
   authenticatedDashboardSettingsRouteImport.update({
-    id: '/settings',
-    path: '/settings',
+    id: "/settings",
+    path: "/settings",
     getParentRoute: () => authenticatedDashboardRouteRoute,
-  } as any)
+  } as any);
 const ApiAuthSplatRoute = ApiAuthSplatRouteImport.update({
-  id: '/api/auth/$',
-  path: '/api/auth/$',
+  id: "/api/auth/$",
+  path: "/api/auth/$",
   getParentRoute: () => rootRouteImport,
-} as any)
+} as any);
 const authenticatedAdminDashboardIndexRoute =
   authenticatedAdminDashboardIndexRouteImport.update({
-    id: '/',
-    path: '/',
+    id: "/",
+    path: "/",
     getParentRoute: () => authenticatedAdminDashboardRouteRoute,
-  } as any)
+  } as any);
 
 export interface FileRoutesByFullPath {
-  '/': typeof IndexRoute
-  '/admin': typeof authenticatedAdminRouteRouteWithChildren
-  '/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
-  '/login': typeof authLoginRoute
-  '/register': typeof authRegisterRoute
-  '/admin/dashboard': typeof authenticatedAdminDashboardRouteRouteWithChildren
-  '/dashboard/activity-monitoring': typeof authenticatedDashboardActivityMonitoringRoute
-  '/dashboard/dokument-wallet': typeof authenticatedDashboardDokumentWalletRoute
-  '/dashboard/edit-profile': typeof authenticatedDashboardEditProfileRoute
-  '/dashboard/profile': typeof authenticatedDashboardProfileRoute
-  '/dashboard/settings': typeof authenticatedDashboardSettingsRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/dashboard/': typeof authenticatedDashboardIndexRoute
-  '/admin/dashboard/': typeof authenticatedAdminDashboardIndexRoute
+  "/": typeof IndexRoute;
+  "/admin": typeof authenticatedAdminRouteRouteWithChildren;
+  "/dashboard": typeof authenticatedDashboardRouteRouteWithChildren;
+  "/login": typeof authLoginRoute;
+  "/register": typeof authRegisterRoute;
+  "/admin/dashboard": typeof authenticatedAdminDashboardRouteRouteWithChildren;
+  "/dashboard/activity-monitoring": typeof authenticatedDashboardActivityMonitoringRoute;
+  "/dashboard/dokument-wallet": typeof authenticatedDashboardDokumentWalletRoute;
+  "/dashboard/edit-profile": typeof authenticatedDashboardEditProfileRoute;
+  "/dashboard/profile": typeof authenticatedDashboardProfileRoute;
+  "/dashboard/settings": typeof authenticatedDashboardSettingsRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/dashboard/": typeof authenticatedDashboardIndexRoute;
+  "/admin/dashboard/": typeof authenticatedAdminDashboardIndexRoute;
 }
 export interface FileRoutesByTo {
-  '/': typeof IndexRoute
-  '/admin': typeof authenticatedAdminRouteRouteWithChildren
-  '/login': typeof authLoginRoute
-  '/register': typeof authRegisterRoute
-  '/dashboard/activity-monitoring': typeof authenticatedDashboardActivityMonitoringRoute
-  '/dashboard/dokument-wallet': typeof authenticatedDashboardDokumentWalletRoute
-  '/dashboard/edit-profile': typeof authenticatedDashboardEditProfileRoute
-  '/dashboard/profile': typeof authenticatedDashboardProfileRoute
-  '/dashboard/settings': typeof authenticatedDashboardSettingsRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/dashboard': typeof authenticatedDashboardIndexRoute
-  '/admin/dashboard': typeof authenticatedAdminDashboardIndexRoute
+  "/": typeof IndexRoute;
+  "/admin": typeof authenticatedAdminRouteRouteWithChildren;
+  "/login": typeof authLoginRoute;
+  "/register": typeof authRegisterRoute;
+  "/dashboard/activity-monitoring": typeof authenticatedDashboardActivityMonitoringRoute;
+  "/dashboard/dokument-wallet": typeof authenticatedDashboardDokumentWalletRoute;
+  "/dashboard/edit-profile": typeof authenticatedDashboardEditProfileRoute;
+  "/dashboard/profile": typeof authenticatedDashboardProfileRoute;
+  "/dashboard/settings": typeof authenticatedDashboardSettingsRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/dashboard": typeof authenticatedDashboardIndexRoute;
+  "/admin/dashboard": typeof authenticatedAdminDashboardIndexRoute;
 }
 export interface FileRoutesById {
-  __root__: typeof rootRouteImport
-  '/': typeof IndexRoute
-  '/(auth)': typeof authRouteRouteWithChildren
-  '/(authenticated)': typeof authenticatedRouteRouteWithChildren
-  '/(authenticated)/admin': typeof authenticatedAdminRouteRouteWithChildren
-  '/(authenticated)/dashboard': typeof authenticatedDashboardRouteRouteWithChildren
-  '/(auth)/login': typeof authLoginRoute
-  '/(auth)/register': typeof authRegisterRoute
-  '/(authenticated)/admin/dashboard': typeof authenticatedAdminDashboardRouteRouteWithChildren
-  '/(authenticated)/dashboard/activity-monitoring': typeof authenticatedDashboardActivityMonitoringRoute
-  '/(authenticated)/dashboard/dokument-wallet': typeof authenticatedDashboardDokumentWalletRoute
-  '/(authenticated)/dashboard/edit-profile': typeof authenticatedDashboardEditProfileRoute
-  '/(authenticated)/dashboard/profile': typeof authenticatedDashboardProfileRoute
-  '/(authenticated)/dashboard/settings': typeof authenticatedDashboardSettingsRoute
-  '/api/auth/$': typeof ApiAuthSplatRoute
-  '/(authenticated)/dashboard/': typeof authenticatedDashboardIndexRoute
-  '/(authenticated)/admin/dashboard/': typeof authenticatedAdminDashboardIndexRoute
+  __root__: typeof rootRouteImport;
+  "/": typeof IndexRoute;
+  "/(auth)": typeof authRouteRouteWithChildren;
+  "/(authenticated)": typeof authenticatedRouteRouteWithChildren;
+  "/(authenticated)/admin": typeof authenticatedAdminRouteRouteWithChildren;
+  "/(authenticated)/dashboard": typeof authenticatedDashboardRouteRouteWithChildren;
+  "/(auth)/login": typeof authLoginRoute;
+  "/(auth)/register": typeof authRegisterRoute;
+  "/(authenticated)/admin/dashboard": typeof authenticatedAdminDashboardRouteRouteWithChildren;
+  "/(authenticated)/dashboard/activity-monitoring": typeof authenticatedDashboardActivityMonitoringRoute;
+  "/(authenticated)/dashboard/dokument-wallet": typeof authenticatedDashboardDokumentWalletRoute;
+  "/(authenticated)/dashboard/edit-profile": typeof authenticatedDashboardEditProfileRoute;
+  "/(authenticated)/dashboard/profile": typeof authenticatedDashboardProfileRoute;
+  "/(authenticated)/dashboard/settings": typeof authenticatedDashboardSettingsRoute;
+  "/api/auth/$": typeof ApiAuthSplatRoute;
+  "/(authenticated)/dashboard/": typeof authenticatedDashboardIndexRoute;
+  "/(authenticated)/admin/dashboard/": typeof authenticatedAdminDashboardIndexRoute;
 }
 export interface FileRouteTypes {
-  fileRoutesByFullPath: FileRoutesByFullPath
+  fileRoutesByFullPath: FileRoutesByFullPath;
   fullPaths:
-    | '/'
-    | '/admin'
-    | '/dashboard'
-    | '/login'
-    | '/register'
-    | '/admin/dashboard'
-    | '/dashboard/activity-monitoring'
-    | '/dashboard/dokument-wallet'
-    | '/dashboard/edit-profile'
-    | '/dashboard/profile'
-    | '/dashboard/settings'
-    | '/api/auth/$'
-    | '/dashboard/'
-    | '/admin/dashboard/'
-  fileRoutesByTo: FileRoutesByTo
+    | "/"
+    | "/admin"
+    | "/dashboard"
+    | "/login"
+    | "/register"
+    | "/admin/dashboard"
+    | "/dashboard/activity-monitoring"
+    | "/dashboard/dokument-wallet"
+    | "/dashboard/edit-profile"
+    | "/dashboard/profile"
+    | "/dashboard/settings"
+    | "/api/auth/$"
+    | "/dashboard/"
+    | "/admin/dashboard/";
+  fileRoutesByTo: FileRoutesByTo;
   to:
-    | '/'
-    | '/admin'
-    | '/login'
-    | '/register'
-    | '/dashboard/activity-monitoring'
-    | '/dashboard/dokument-wallet'
-    | '/dashboard/edit-profile'
-    | '/dashboard/profile'
-    | '/dashboard/settings'
-    | '/api/auth/$'
-    | '/dashboard'
-    | '/admin/dashboard'
+    | "/"
+    | "/admin"
+    | "/login"
+    | "/register"
+    | "/dashboard/activity-monitoring"
+    | "/dashboard/dokument-wallet"
+    | "/dashboard/edit-profile"
+    | "/dashboard/profile"
+    | "/dashboard/settings"
+    | "/api/auth/$"
+    | "/dashboard"
+    | "/admin/dashboard";
   id:
-    | '__root__'
-    | '/'
-    | '/(auth)'
-    | '/(authenticated)'
-    | '/(authenticated)/admin'
-    | '/(authenticated)/dashboard'
-    | '/(auth)/login'
-    | '/(auth)/register'
-    | '/(authenticated)/admin/dashboard'
-    | '/(authenticated)/dashboard/activity-monitoring'
-    | '/(authenticated)/dashboard/dokument-wallet'
-    | '/(authenticated)/dashboard/edit-profile'
-    | '/(authenticated)/dashboard/profile'
-    | '/(authenticated)/dashboard/settings'
-    | '/api/auth/$'
-    | '/(authenticated)/dashboard/'
-    | '/(authenticated)/admin/dashboard/'
-  fileRoutesById: FileRoutesById
+    | "__root__"
+    | "/"
+    | "/(auth)"
+    | "/(authenticated)"
+    | "/(authenticated)/admin"
+    | "/(authenticated)/dashboard"
+    | "/(auth)/login"
+    | "/(auth)/register"
+    | "/(authenticated)/admin/dashboard"
+    | "/(authenticated)/dashboard/activity-monitoring"
+    | "/(authenticated)/dashboard/dokument-wallet"
+    | "/(authenticated)/dashboard/edit-profile"
+    | "/(authenticated)/dashboard/profile"
+    | "/(authenticated)/dashboard/settings"
+    | "/api/auth/$"
+    | "/(authenticated)/dashboard/"
+    | "/(authenticated)/admin/dashboard/";
+  fileRoutesById: FileRoutesById;
 }
 export interface RootRouteChildren {
-  IndexRoute: typeof IndexRoute
-  authRouteRoute: typeof authRouteRouteWithChildren
-  authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren
-  ApiAuthSplatRoute: typeof ApiAuthSplatRoute
+  IndexRoute: typeof IndexRoute;
+  authRouteRoute: typeof authRouteRouteWithChildren;
+  authenticatedRouteRoute: typeof authenticatedRouteRouteWithChildren;
+  ApiAuthSplatRoute: typeof ApiAuthSplatRoute;
 }
 
-declare module '@tanstack/react-router' {
+declare module "@tanstack/react-router" {
   interface FileRoutesByPath {
-    '/': {
-      id: '/'
-      path: '/'
-      fullPath: '/'
-      preLoaderRoute: typeof IndexRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)': {
-      id: '/(auth)'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof authRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(authenticated)': {
-      id: '/(authenticated)'
-      path: ''
-      fullPath: '/'
-      preLoaderRoute: typeof authenticatedRouteRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(auth)/login': {
-      id: '/(auth)/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof authLoginRouteImport
-      parentRoute: typeof authRouteRoute
-    }
-    '/(auth)/register': {
-      id: '/(auth)/register'
-      path: '/register'
-      fullPath: '/register'
-      preLoaderRoute: typeof authRegisterRouteImport
-      parentRoute: typeof authRouteRoute
-    }
-    '/(authenticated)/admin': {
-      id: '/(authenticated)/admin'
-      path: '/admin'
-      fullPath: '/admin'
-      preLoaderRoute: typeof authenticatedAdminRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/dashboard': {
-      id: '/(authenticated)/dashboard'
-      path: '/dashboard'
-      fullPath: '/dashboard'
-      preLoaderRoute: typeof authenticatedDashboardRouteRouteImport
-      parentRoute: typeof authenticatedRouteRoute
-    }
-    '/(authenticated)/admin/dashboard': {
-      id: '/(authenticated)/admin/dashboard'
-      path: '/dashboard'
-      fullPath: '/admin/dashboard'
-      preLoaderRoute: typeof authenticatedAdminDashboardRouteRouteImport
-      parentRoute: typeof authenticatedAdminRouteRoute
-    }
-    '/(authenticated)/dashboard/': {
-      id: '/(authenticated)/dashboard/'
-      path: '/'
-      fullPath: '/dashboard/'
-      preLoaderRoute: typeof authenticatedDashboardIndexRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/activity-monitoring': {
-      id: '/(authenticated)/dashboard/activity-monitoring'
-      path: '/activity-monitoring'
-      fullPath: '/dashboard/activity-monitoring'
-      preLoaderRoute: typeof authenticatedDashboardActivityMonitoringRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/dokument-wallet': {
-      id: '/(authenticated)/dashboard/dokument-wallet'
-      path: '/dokument-wallet'
-      fullPath: '/dashboard/dokument-wallet'
-      preLoaderRoute: typeof authenticatedDashboardDokumentWalletRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/edit-profile': {
-      id: '/(authenticated)/dashboard/edit-profile'
-      path: '/edit-profile'
-      fullPath: '/dashboard/edit-profile'
-      preLoaderRoute: typeof authenticatedDashboardEditProfileRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/profile': {
-      id: '/(authenticated)/dashboard/profile'
-      path: '/profile'
-      fullPath: '/dashboard/profile'
-      preLoaderRoute: typeof authenticatedDashboardProfileRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/(authenticated)/dashboard/settings': {
-      id: '/(authenticated)/dashboard/settings'
-      path: '/settings'
-      fullPath: '/dashboard/settings'
-      preLoaderRoute: typeof authenticatedDashboardSettingsRouteImport
-      parentRoute: typeof authenticatedDashboardRouteRoute
-    }
-    '/api/auth/$': {
-      id: '/api/auth/$'
-      path: '/api/auth/$'
-      fullPath: '/api/auth/$'
-      preLoaderRoute: typeof ApiAuthSplatRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(authenticated)/admin/dashboard/': {
-      id: '/(authenticated)/admin/dashboard/'
-      path: '/'
-      fullPath: '/admin/dashboard/'
-      preLoaderRoute: typeof authenticatedAdminDashboardIndexRouteImport
-      parentRoute: typeof authenticatedAdminDashboardRouteRoute
-    }
+    "/": {
+      id: "/";
+      path: "/";
+      fullPath: "/";
+      preLoaderRoute: typeof IndexRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/(auth)": {
+      id: "/(auth)";
+      path: "";
+      fullPath: "/";
+      preLoaderRoute: typeof authRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/(authenticated)": {
+      id: "/(authenticated)";
+      path: "";
+      fullPath: "/";
+      preLoaderRoute: typeof authenticatedRouteRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/(auth)/login": {
+      id: "/(auth)/login";
+      path: "/login";
+      fullPath: "/login";
+      preLoaderRoute: typeof authLoginRouteImport;
+      parentRoute: typeof authRouteRoute;
+    };
+    "/(auth)/register": {
+      id: "/(auth)/register";
+      path: "/register";
+      fullPath: "/register";
+      preLoaderRoute: typeof authRegisterRouteImport;
+      parentRoute: typeof authRouteRoute;
+    };
+    "/(authenticated)/admin": {
+      id: "/(authenticated)/admin";
+      path: "/admin";
+      fullPath: "/admin";
+      preLoaderRoute: typeof authenticatedAdminRouteRouteImport;
+      parentRoute: typeof authenticatedRouteRoute;
+    };
+    "/(authenticated)/dashboard": {
+      id: "/(authenticated)/dashboard";
+      path: "/dashboard";
+      fullPath: "/dashboard";
+      preLoaderRoute: typeof authenticatedDashboardRouteRouteImport;
+      parentRoute: typeof authenticatedRouteRoute;
+    };
+    "/(authenticated)/admin/dashboard": {
+      id: "/(authenticated)/admin/dashboard";
+      path: "/dashboard";
+      fullPath: "/admin/dashboard";
+      preLoaderRoute: typeof authenticatedAdminDashboardRouteRouteImport;
+      parentRoute: typeof authenticatedAdminRouteRoute;
+    };
+    "/(authenticated)/dashboard/": {
+      id: "/(authenticated)/dashboard/";
+      path: "/";
+      fullPath: "/dashboard/";
+      preLoaderRoute: typeof authenticatedDashboardIndexRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/(authenticated)/dashboard/activity-monitoring": {
+      id: "/(authenticated)/dashboard/activity-monitoring";
+      path: "/activity-monitoring";
+      fullPath: "/dashboard/activity-monitoring";
+      preLoaderRoute: typeof authenticatedDashboardActivityMonitoringRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/(authenticated)/dashboard/dokument-wallet": {
+      id: "/(authenticated)/dashboard/dokument-wallet";
+      path: "/dokument-wallet";
+      fullPath: "/dashboard/dokument-wallet";
+      preLoaderRoute: typeof authenticatedDashboardDokumentWalletRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/(authenticated)/dashboard/edit-profile": {
+      id: "/(authenticated)/dashboard/edit-profile";
+      path: "/edit-profile";
+      fullPath: "/dashboard/edit-profile";
+      preLoaderRoute: typeof authenticatedDashboardEditProfileRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/(authenticated)/dashboard/profile": {
+      id: "/(authenticated)/dashboard/profile";
+      path: "/profile";
+      fullPath: "/dashboard/profile";
+      preLoaderRoute: typeof authenticatedDashboardProfileRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/(authenticated)/dashboard/settings": {
+      id: "/(authenticated)/dashboard/settings";
+      path: "/settings";
+      fullPath: "/dashboard/settings";
+      preLoaderRoute: typeof authenticatedDashboardSettingsRouteImport;
+      parentRoute: typeof authenticatedDashboardRouteRoute;
+    };
+    "/api/auth/$": {
+      id: "/api/auth/$";
+      path: "/api/auth/$";
+      fullPath: "/api/auth/$";
+      preLoaderRoute: typeof ApiAuthSplatRouteImport;
+      parentRoute: typeof rootRouteImport;
+    };
+    "/(authenticated)/admin/dashboard/": {
+      id: "/(authenticated)/admin/dashboard/";
+      path: "/";
+      fullPath: "/admin/dashboard/";
+      preLoaderRoute: typeof authenticatedAdminDashboardIndexRouteImport;
+      parentRoute: typeof authenticatedAdminDashboardRouteRoute;
+    };
   }
 }
 
 interface authRouteRouteChildren {
-  authLoginRoute: typeof authLoginRoute
-  authRegisterRoute: typeof authRegisterRoute
+  authLoginRoute: typeof authLoginRoute;
+  authRegisterRoute: typeof authRegisterRoute;
 }
 
 const authRouteRouteChildren: authRouteRouteChildren = {
   authLoginRoute: authLoginRoute,
   authRegisterRoute: authRegisterRoute,
-}
+};
 
 const authRouteRouteWithChildren = authRouteRoute._addFileChildren(
   authRouteRouteChildren,
-)
+);
 
 interface authenticatedAdminDashboardRouteRouteChildren {
-  authenticatedAdminDashboardIndexRoute: typeof authenticatedAdminDashboardIndexRoute
+  authenticatedAdminDashboardIndexRoute: typeof authenticatedAdminDashboardIndexRoute;
 }
 
 const authenticatedAdminDashboardRouteRouteChildren: authenticatedAdminDashboardRouteRouteChildren =
   {
     authenticatedAdminDashboardIndexRoute:
       authenticatedAdminDashboardIndexRoute,
-  }
+  };
 
 const authenticatedAdminDashboardRouteRouteWithChildren =
   authenticatedAdminDashboardRouteRoute._addFileChildren(
     authenticatedAdminDashboardRouteRouteChildren,
-  )
+  );
 
 interface authenticatedAdminRouteRouteChildren {
-  authenticatedAdminDashboardRouteRoute: typeof authenticatedAdminDashboardRouteRouteWithChildren
+  authenticatedAdminDashboardRouteRoute: typeof authenticatedAdminDashboardRouteRouteWithChildren;
 }
 
 const authenticatedAdminRouteRouteChildren: authenticatedAdminRouteRouteChildren =
   {
     authenticatedAdminDashboardRouteRoute:
       authenticatedAdminDashboardRouteRouteWithChildren,
-  }
+  };
 
 const authenticatedAdminRouteRouteWithChildren =
   authenticatedAdminRouteRoute._addFileChildren(
     authenticatedAdminRouteRouteChildren,
-  )
+  );
 
 interface authenticatedDashboardRouteRouteChildren {
-  authenticatedDashboardActivityMonitoringRoute: typeof authenticatedDashboardActivityMonitoringRoute
-  authenticatedDashboardDokumentWalletRoute: typeof authenticatedDashboardDokumentWalletRoute
-  authenticatedDashboardEditProfileRoute: typeof authenticatedDashboardEditProfileRoute
-  authenticatedDashboardProfileRoute: typeof authenticatedDashboardProfileRoute
-  authenticatedDashboardSettingsRoute: typeof authenticatedDashboardSettingsRoute
-  authenticatedDashboardIndexRoute: typeof authenticatedDashboardIndexRoute
+  authenticatedDashboardActivityMonitoringRoute: typeof authenticatedDashboardActivityMonitoringRoute;
+  authenticatedDashboardDokumentWalletRoute: typeof authenticatedDashboardDokumentWalletRoute;
+  authenticatedDashboardEditProfileRoute: typeof authenticatedDashboardEditProfileRoute;
+  authenticatedDashboardProfileRoute: typeof authenticatedDashboardProfileRoute;
+  authenticatedDashboardSettingsRoute: typeof authenticatedDashboardSettingsRoute;
+  authenticatedDashboardIndexRoute: typeof authenticatedDashboardIndexRoute;
 }
 
 const authenticatedDashboardRouteRouteChildren: authenticatedDashboardRouteRouteChildren =
@@ -402,42 +402,42 @@ const authenticatedDashboardRouteRouteChildren: authenticatedDashboardRouteRoute
     authenticatedDashboardProfileRoute: authenticatedDashboardProfileRoute,
     authenticatedDashboardSettingsRoute: authenticatedDashboardSettingsRoute,
     authenticatedDashboardIndexRoute: authenticatedDashboardIndexRoute,
-  }
+  };
 
 const authenticatedDashboardRouteRouteWithChildren =
   authenticatedDashboardRouteRoute._addFileChildren(
     authenticatedDashboardRouteRouteChildren,
-  )
+  );
 
 interface authenticatedRouteRouteChildren {
-  authenticatedAdminRouteRoute: typeof authenticatedAdminRouteRouteWithChildren
-  authenticatedDashboardRouteRoute: typeof authenticatedDashboardRouteRouteWithChildren
+  authenticatedAdminRouteRoute: typeof authenticatedAdminRouteRouteWithChildren;
+  authenticatedDashboardRouteRoute: typeof authenticatedDashboardRouteRouteWithChildren;
 }
 
 const authenticatedRouteRouteChildren: authenticatedRouteRouteChildren = {
   authenticatedAdminRouteRoute: authenticatedAdminRouteRouteWithChildren,
   authenticatedDashboardRouteRoute:
     authenticatedDashboardRouteRouteWithChildren,
-}
+};
 
 const authenticatedRouteRouteWithChildren =
-  authenticatedRouteRoute._addFileChildren(authenticatedRouteRouteChildren)
+  authenticatedRouteRoute._addFileChildren(authenticatedRouteRouteChildren);
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   authRouteRoute: authRouteRouteWithChildren,
   authenticatedRouteRoute: authenticatedRouteRouteWithChildren,
   ApiAuthSplatRoute: ApiAuthSplatRoute,
-}
+};
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
-  ._addFileTypes<FileRouteTypes>()
+  ._addFileTypes<FileRouteTypes>();
 
-import type { getRouter } from './router.tsx'
-import type { createStart } from '@tanstack/react-start'
-declare module '@tanstack/react-start' {
+import type { getRouter } from "./router.tsx";
+import type { createStart } from "@tanstack/react-start";
+declare module "@tanstack/react-start" {
   interface Register {
-    ssr: true
-    router: Awaited<ReturnType<typeof getRouter>>
+    ssr: true;
+    router: Awaited<ReturnType<typeof getRouter>>;
   }
 }

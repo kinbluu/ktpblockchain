@@ -17,10 +17,7 @@ export {
 } from './register-schema';
 
 export type StepFormData =
-  | AccountInfoSchema
-  | PersonalInfoSchema
-  | DocumentUploadSchema
-  | AgreementSchema;
+  AccountInfoSchema | PersonalInfoSchema | DocumentUploadSchema | AgreementSchema;
 
 export type AllFormFields = AccountInfoSchema &
   PersonalInfoSchema &

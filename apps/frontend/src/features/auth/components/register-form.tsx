@@ -11,12 +11,7 @@ import { AgreementInfoFields } from './steps/AgreementInfo';
 import { toast } from '@/lib/toast';
 import type { AllFormSchema } from '../types/auth-schema';
 import { createForm } from '@/components/form/form';
-import {
-  isCompleteFormData,
-  registerUser,
-  stepSchemas,
-  steps,
-} from './multi-form';
+import { isCompleteFormData, registerUser, stepSchemas, steps } from './multi-form';
 
 export function RegisterForm() {
   const navigate = useNavigate();
@@ -58,7 +53,6 @@ export function RegisterForm() {
     if (!isFirstStep()) setCurrentStep(currentStep() - 1);
   };
 
-
   return (
     <div class="min-h-screen flex items-center justify-center bg-background p-4">
       <div class="w-full max-w-lg">
@@ -80,9 +74,16 @@ export function RegisterForm() {
                 </Match>
               </Switch>
 
-              <div class={`flex mt-5 pt-4 gap-2 ${isFirstStep() ? 'justify-end' : 'justify-between'}`}>
+              <div
+                class={`flex mt-5 pt-4 gap-2 ${isFirstStep() ? 'justify-end' : 'justify-between'}`}
+              >
                 <Show when={!isFirstStep()}>
-                  <Button type="button" variant="outline" onClick={handlePrevious} disabled={isSubmitting()}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handlePrevious}
+                    disabled={isSubmitting()}
+                  >
                     <Icon icon={ChevronLeft} class="w-4 h-4 mr-1" />
                     Kembali
                   </Button>
@@ -96,7 +97,15 @@ export function RegisterForm() {
                   <Show
                     when={isSubmitting()}
                     fallback={
-                      <Show when={isLastStep()} fallback={<><span>Lanjut</span><Icon icon={ChevronRight} class="w-4 h-4 ml-1" /></>}>
+                      <Show
+                        when={isLastStep()}
+                        fallback={
+                          <>
+                            <span>Lanjut</span>
+                            <Icon icon={ChevronRight} class="w-4 h-4 ml-1" />
+                          </>
+                        }
+                      >
                         Submit data
                       </Show>
                     }

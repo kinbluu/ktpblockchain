@@ -1,4 +1,4 @@
-import { For, Show, } from 'solid-js';
+import { For, Show } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { useLocation } from '@solidjs/router';
 import { Activity, Home, Settings, Shield, User } from 'lucide';
@@ -22,7 +22,12 @@ import { Icon } from '@/lib/icon';
 const menuItems = [
   { id: 'dashboard', label: 'Dashboard', icon: Home, to: '/dashboard' },
   { id: 'profile', label: 'Profil Saya', icon: User, to: '/dashboard/profile' },
-  { id: 'pantau-aktivitas', label: 'Pantauan Aktivitas', icon: Activity, to: '/dashboard/activity-monitoring' },
+  {
+    id: 'pantau-aktivitas',
+    label: 'Pantauan Aktivitas',
+    icon: Activity,
+    to: '/dashboard/activity-monitoring',
+  },
   { id: 'settings', label: 'Pengaturan', icon: Settings, to: '/dashboard/settings' },
 ];
 

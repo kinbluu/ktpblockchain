@@ -6,7 +6,11 @@ export function RadioGroup(
 ) {
   return <div data-slot="radio-group" class={cn('grid gap-3', props.class)} />;
 }
-export function RadioGroupItem(props: { class?: string; checked?: boolean; onCheckedChange?: (b: boolean) => void }) {
+export function RadioGroupItem(props: {
+  class?: string;
+  checked?: boolean;
+  onCheckedChange?: (b: boolean) => void;
+}) {
   return (
     <button
       type="button"

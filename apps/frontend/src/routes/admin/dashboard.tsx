@@ -1,4 +1,4 @@
-import { Show, createEffect, } from 'solid-js';
+import { Show, createEffect } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { useNavigate } from '@solidjs/router';
 import { SidebarAdmin } from '@/features/dashboard/admin/components/sidebar-admin';
@@ -24,7 +24,9 @@ export default function AdminDashboardLayout(props: { children?: JSX.Element }) 
           <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
             <div>
               <h1 class="text-3xl font-bold tracking-tight text-slate-900">Dashboard Verifikasi</h1>
-              <p class="text-muted-foreground">Portal Admin Dukcapil - Validasi Identitas On-Chain</p>
+              <p class="text-muted-foreground">
+                Portal Admin Dukcapil - Validasi Identitas On-Chain
+              </p>
             </div>
           </div>
           {props.children}

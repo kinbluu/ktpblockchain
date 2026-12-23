@@ -245,9 +245,7 @@
         {
           "inputs": [],
           "name": "actionType",
-          "outputs": [
-            { "internalType": "string", "name": "", "type": "string" }
-          ],
+          "outputs": [{ "internalType": "string", "name": "", "type": "string" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -275,9 +273,7 @@
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "bytes32", "name": "", "type": "bytes32" }
-          ],
+          "inputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
           "name": "dataPermisson",
           "outputs": [
             {
@@ -308,18 +304,14 @@
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "uint256", "name": "_id", "type": "uint256" }
-          ],
+          "inputs": [{ "internalType": "uint256", "name": "_id", "type": "uint256" }],
           "name": "deleteHash",
           "outputs": [],
           "stateMutability": "nonpayable",
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "uint256", "name": "_id", "type": "uint256" }
-          ],
+          "inputs": [{ "internalType": "uint256", "name": "_id", "type": "uint256" }],
           "name": "getHash",
           "outputs": [
             { "internalType": "string", "name": "hash", "type": "string" },
@@ -336,9 +328,7 @@
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "uint256", "name": "_id", "type": "uint256" }
-          ],
+          "inputs": [{ "internalType": "uint256", "name": "_id", "type": "uint256" }],
           "name": "getHashInfo",
           "outputs": [
             { "internalType": "address", "name": "owner", "type": "address" },
@@ -356,18 +346,14 @@
         {
           "inputs": [],
           "name": "getMyRequests",
-          "outputs": [
-            { "internalType": "bytes32[]", "name": "", "type": "bytes32[]" }
-          ],
+          "outputs": [{ "internalType": "bytes32[]", "name": "", "type": "bytes32[]" }],
           "stateMutability": "view",
           "type": "function"
         },
         {
           "inputs": [],
           "name": "getPendingApprovals",
-          "outputs": [
-            { "internalType": "bytes32[]", "name": "", "type": "bytes32[]" }
-          ],
+          "outputs": [{ "internalType": "bytes32[]", "name": "", "type": "bytes32[]" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -409,13 +395,9 @@
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "address", "name": "_owner", "type": "address" }
-          ],
+          "inputs": [{ "internalType": "address", "name": "_owner", "type": "address" }],
           "name": "getUserRecords",
-          "outputs": [
-            { "internalType": "uint256[]", "name": "", "type": "uint256[]" }
-          ],
+          "outputs": [{ "internalType": "uint256[]", "name": "", "type": "uint256[]" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -439,9 +421,7 @@
           "type": "function"
         },
         {
-          "inputs": [
-            { "internalType": "uint256", "name": "", "type": "uint256" }
-          ],
+          "inputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
           "name": "hashRecords",
           "outputs": [
             { "internalType": "string", "name": "hash", "type": "string" },
@@ -460,9 +440,7 @@
         {
           "inputs": [],
           "name": "nextId",
-          "outputs": [
-            { "internalType": "uint256", "name": "", "type": "uint256" }
-          ],
+          "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -505,9 +483,7 @@
             { "internalType": "string", "name": "_metadata", "type": "string" }
           ],
           "name": "storeHash",
-          "outputs": [
-            { "internalType": "uint256", "name": "", "type": "uint256" }
-          ],
+          "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
           "stateMutability": "nonpayable",
           "type": "function"
         },
@@ -532,9 +508,7 @@
             { "internalType": "uint256", "name": "", "type": "uint256" }
           ],
           "name": "userPermissionApprovals",
-          "outputs": [
-            { "internalType": "bytes32", "name": "", "type": "bytes32" }
-          ],
+          "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -544,9 +518,7 @@
             { "internalType": "uint256", "name": "", "type": "uint256" }
           ],
           "name": "userPermissionRequests",
-          "outputs": [
-            { "internalType": "bytes32", "name": "", "type": "bytes32" }
-          ],
+          "outputs": [{ "internalType": "bytes32", "name": "", "type": "bytes32" }],
           "stateMutability": "view",
           "type": "function"
         },
@@ -556,9 +528,7 @@
             { "internalType": "uint256", "name": "", "type": "uint256" }
           ],
           "name": "userRecords",
-          "outputs": [
-            { "internalType": "uint256", "name": "", "type": "uint256" }
-          ],
+          "outputs": [{ "internalType": "uint256", "name": "", "type": "uint256" }],
           "stateMutability": "view",
           "type": "function"
         },

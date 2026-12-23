@@ -29,22 +29,36 @@ async function authRequest<T>(path: string, init?: RequestInit): Promise<T> {
 export const authClient = {
   getSession: () => authRequest<AuthSession | null>('/get-session'),
   isUsernameAvailable: (username: string) =>
-    authRequest<{ available: boolean }>(`/is-username-available?username=${encodeURIComponent(username)}`),
+    authRequest<{ available: boolean }>(
+      `/is-username-available?username=${encodeURIComponent(username)}`,
+    ),
   signUp: {
     email: (data: { email: string; password: string; name: string; username: string }) =>
-      authRequest<{ user: AuthUser }>('/sign-up/email', { method: 'POST', body: JSON.stringify(data) }),
+      authRequest<{ user: AuthUser }>('/sign-up/email', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
   },
   signIn: {
     email: (data: { email: string; password: string }) =>
-      authRequest<{ user: AuthUser }>('/sign-in/email', { method: 'POST', body: JSON.stringify(data) }),
+      authRequest<{ user: AuthUser }>('/sign-in/email', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
     username: (data: { username: string; password: string }) =>
-      authRequest<{ user: AuthUser }>('/sign-in/username', { method: 'POST', body: JSON.stringify(data) }),
+      authRequest<{ user: AuthUser }>('/sign-in/username', {
+        method: 'POST',
+        body: JSON.stringify(data),
+      }),
   },
   signOut: () => authRequest<unknown>('/sign-out', { method: 'POST' }),
   updateUser: (data: { name?: string; image?: string }) =>
     authRequest<unknown>('/update-user', { method: 'POST', body: JSON.stringify(data) }),
-  changePassword: (data: { currentPassword: string; newPassword: string; revokeOtherSessions?: boolean }) =>
-    authRequest<unknown>('/change-password', { method: 'POST', body: JSON.stringify(data) }),
+  changePassword: (data: {
+    currentPassword: string;
+    newPassword: string;
+    revokeOtherSessions?: boolean;
+  }) => authRequest<unknown>('/change-password', { method: 'POST', body: JSON.stringify(data) }),
   listSessions: () => authRequest<SessionInfo[]>('/list-sessions'),
   revokeSession: (token: string) =>
     authRequest<unknown>('/revoke-session', { method: 'POST', body: JSON.stringify({ token }) }),
@@ -83,11 +97,7 @@ export function AuthProvider(props: ParentProps) {
     void refresh();
   });
 
-  return (
-    <AuthContext value={{ session, refresh, setSession }}>
-      {props.children}
-    </AuthContext>
-  );
+  return <AuthContext value={{ session, refresh, setSession }}>{props.children}</AuthContext>;
 }
 
 export function useAuth() {

@@ -1,4 +1,4 @@
-import { Show, createEffect, } from 'solid-js';
+import { Show, createEffect } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { useNavigate } from '@solidjs/router';
 import { HeaderUser } from '@/features/dashboard/user/components/header-user';

@@ -14,6 +14,6 @@ export const LoginSchema = z
     {
       message: "Provide a valid email or username",
       path: ["emailOrUsername"],
-    }
+    },
   );
 export type LoginSchema = z.infer<typeof LoginSchema>;

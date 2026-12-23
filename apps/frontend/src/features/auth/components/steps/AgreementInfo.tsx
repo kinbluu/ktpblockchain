@@ -45,10 +45,14 @@ export function AgreementInfoFields(props: { form: FormApi }) {
         </Card>
         <Card>
           <CardContent>
-            <CheckboxField form={props.form} name="data_consent" label="Persetujuan Penggunaan Data" />
+            <CheckboxField
+              form={props.form}
+              name="data_consent"
+              label="Persetujuan Penggunaan Data"
+            />
             <CardDescription class="text-sm text-gray-600 mt-1">
-              Saya menyetujui pengumpulan, penyimpanan, dan penggunaan data pribadi saya sesuai dengan
-              kebijakan privasi.
+              Saya menyetujui pengumpulan, penyimpanan, dan penggunaan data pribadi saya sesuai
+              dengan kebijakan privasi.
             </CardDescription>
             <Button
               type="button"
@@ -131,8 +135,8 @@ function PrivacyPolicyContent() {
       <div>
         <h6 class="font-semibold">1. Pengumpulan Data</h6>
         <p>
-          Kami mengumpulkan data pribadi Anda hanya untuk keperluan verifikasi identitas dan penyediaan
-          layanan.
+          Kami mengumpulkan data pribadi Anda hanya untuk keperluan verifikasi identitas dan
+          penyediaan layanan.
         </p>
       </div>
       <div>
@@ -146,15 +150,15 @@ function PrivacyPolicyContent() {
       <div>
         <h6 class="font-semibold">3. Penyimpanan Data</h6>
         <p>
-          Data disimpan secara aman dengan enkripsi dan teknologi blockchain. Dokumen asli disimpan di
-          IPFS dengan hash di blockchain.
+          Data disimpan secara aman dengan enkripsi dan teknologi blockchain. Dokumen asli disimpan
+          di IPFS dengan hash di blockchain.
         </p>
       </div>
       <div>
         <h6 class="font-semibold">4. Hak Anda</h6>
         <p>
-          Anda berhak mengakses, memperbaiki, dan mencabut persetujuan penggunaan data melalui dashboard
-          pribadi.
+          Anda berhak mengakses, memperbaiki, dan mencabut persetujuan penggunaan data melalui
+          dashboard pribadi.
         </p>
       </div>
     </div>

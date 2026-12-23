@@ -32,7 +32,12 @@ const mockSecurity: UserSecurity = {
 
 const mockServices: ConnectedService[] = [
   { service_type: 'bank', service_name: 'BCA', service_identifier: '****1234', is_connected: true },
-  { service_type: 'government', service_name: 'e-KTP Digital', service_identifier: '', is_connected: true },
+  {
+    service_type: 'government',
+    service_name: 'e-KTP Digital',
+    service_identifier: '',
+    is_connected: true,
+  },
 ];
 
 export default function Profile() {

@@ -29,7 +29,7 @@ export default function DatePickerField({
 
   const isInvalid = useMemo(
     () => field.state.meta.isTouched && !field.state.meta.isValid,
-    [field.state.meta.isTouched, field.state.meta.isValid]
+    [field.state.meta.isTouched, field.state.meta.isValid],
   );
 
   const errorMessage = error || field.state.meta.errors?.[0]?.message;
@@ -46,7 +46,7 @@ export default function DatePickerField({
 
   const [open, setOpen] = useState<boolean>(false);
   const [selectedDate, setSelectedDate] = useState<Date | undefined>(
-    parsedDate
+    parsedDate,
   );
 
   useEffect(() => {
@@ -89,12 +89,12 @@ export default function DatePickerField({
             aria-required={required}
             aria-describedby={cn(
               description && `${field.name}-description`,
-              (isInvalid || errorMessage) && `${field.name}-error`
+              (isInvalid || errorMessage) && `${field.name}-error`,
             )}
             data-empty={!selectedDate}
             className={cn(
               "data-[empty=true]:text-muted-foreground w-full justify-start text-left font-normal",
-              isInvalid && "border-destructive"
+              isInvalid && "border-destructive",
             )}
           >
             <CalendarIcon className="mr-2 h-4 w-4" />

@@ -11,7 +11,8 @@ export default function Register() {
   createEffect(
     () => auth.session(),
     (s) => {
-      if (s && isAuthenticated(s)) navigate(isAdmin(s.user.role) ? '/admin/dashboard' : '/dashboard');
+      if (s && isAuthenticated(s))
+        navigate(isAdmin(s.user.role) ? '/admin/dashboard' : '/dashboard');
     },
   );
 

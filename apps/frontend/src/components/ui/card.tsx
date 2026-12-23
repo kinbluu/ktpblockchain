@@ -9,7 +9,10 @@ export function Card(props: DivProps) {
   return (
     <div
       data-slot="card"
-      class={cn('bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm', props.class)}
+      class={cn(
+        'bg-card text-card-foreground flex flex-col gap-6 rounded-xl border py-6 shadow-sm',
+        props.class,
+      )}
       {...rest}
     />
   );
@@ -29,7 +32,9 @@ export function CardHeader(props: DivProps) {
 }
 export function CardTitle(props: DivProps) {
   const rest = omit(props, 'class');
-  return <div data-slot="card-title" class={cn('leading-none font-semibold', props.class)} {...rest} />;
+  return (
+    <div data-slot="card-title" class={cn('leading-none font-semibold', props.class)} {...rest} />
+  );
 }
 export function CardDescription(props: DivProps) {
   const rest = omit(props, 'class');

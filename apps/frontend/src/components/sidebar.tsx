@@ -1,10 +1,4 @@
-import {
-  Show,
-  createContext,
-  createSignal,
-  onSettled,
-  useContext,
-} from 'solid-js';
+import { Show, createContext, createSignal, onSettled, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { PanelLeft } from 'lucide';
 import { Button } from '@/components/ui/button';
@@ -75,7 +69,10 @@ export function Sidebar(props: { class?: string; children?: JSX.Element }) {
 
   return (
     <>
-      <div class="relative hidden md:block transition-[width] duration-300" style={{ width: width() }} />
+      <div
+        class="relative hidden md:block transition-[width] duration-300"
+        style={{ width: width() }}
+      />
       <div
         data-slot="sidebar"
         data-state={ctx.state()}
@@ -131,7 +128,10 @@ export function SidebarContent(props: { class?: string; children?: JSX.Element }
   return (
     <div
       data-slot="sidebar-content"
-      class={cn('flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden', props.class)}
+      class={cn(
+        'flex min-h-0 flex-1 flex-col gap-2 overflow-auto group-data-[collapsible=icon]:overflow-hidden',
+        props.class,
+      )}
     >
       {props.children}
     </div>
@@ -139,7 +139,10 @@ export function SidebarContent(props: { class?: string; children?: JSX.Element }
 }
 export function SidebarGroup(props: { class?: string; children?: JSX.Element }) {
   return (
-    <div data-slot="sidebar-group" class={cn('relative flex w-full min-w-0 flex-col p-2', props.class)}>
+    <div
+      data-slot="sidebar-group"
+      class={cn('relative flex w-full min-w-0 flex-col p-2', props.class)}
+    >
       {props.children}
     </div>
   );
@@ -188,12 +191,22 @@ export function SidebarMenuButton(props: {
     <Show
       when={props.href}
       fallback={
-        <button type="button" data-active={props.isActive} class={classes()} onClick={() => props.onClick?.()}>
+        <button
+          type="button"
+          data-active={props.isActive}
+          class={classes()}
+          onClick={() => props.onClick?.()}
+        >
           {props.children}
         </button>
       }
     >
-      <a href={props.href} data-active={props.isActive} class={classes()} onClick={() => props.onClick?.()}>
+      <a
+        href={props.href}
+        data-active={props.isActive}
+        class={classes()}
+        onClick={() => props.onClick?.()}
+      >
         {props.children}
       </a>
     </Show>

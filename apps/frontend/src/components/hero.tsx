@@ -24,7 +24,13 @@ export function Hero() {
           </div>
 
           <div class="flex justify-center">
-            <img src={heroIllustration} width={400} height={400} alt="E KTP" class="max-w-full h-auto" />
+            <img
+              src={heroIllustration}
+              width={400}
+              height={400}
+              alt="E KTP"
+              class="max-w-full h-auto"
+            />
           </div>
         </div>
       </div>

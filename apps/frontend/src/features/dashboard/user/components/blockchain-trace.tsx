@@ -54,7 +54,9 @@ export function BlockchainTraceTool() {
           ...requestsLog.map((log) => toItem(log, 'CONSENT', 'Permintaan Data')),
           ...approveLogs.map((log) => toItem(log, 'CONSENT', 'Persetujuan Data')),
         ];
-        setTransactions(formattedLogs.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime()));
+        setTransactions(
+          formattedLogs.sort((a, b) => b.timestamp.getTime() - a.timestamp.getTime()),
+        );
       } catch {
         /* node unreachable: keep an empty trace */
       }
@@ -73,9 +75,15 @@ export function BlockchainTraceTool() {
         tx.actor.toLowerCase().includes(searchQuery().toLowerCase()),
     ),
   );
-  const dataSharingLogs = createMemo(() => searchedTransactions().filter((t) => t.category === 'STORE'));
-  const consentLogs = createMemo(() => searchedTransactions().filter((t) => t.category === 'CONSENT'));
-  const verifyLogs = createMemo(() => searchedTransactions().filter((t) => t.category === 'VERIFY'));
+  const dataSharingLogs = createMemo(() =>
+    searchedTransactions().filter((t) => t.category === 'STORE'),
+  );
+  const consentLogs = createMemo(() =>
+    searchedTransactions().filter((t) => t.category === 'CONSENT'),
+  );
+  const verifyLogs = createMemo(() =>
+    searchedTransactions().filter((t) => t.category === 'VERIFY'),
+  );
 
   const handleClickDetail = (tx: TxItem) => setSelectedTransaction(tx);
   const handleCloseModal = () => setSelectedTransaction(null);
@@ -89,7 +97,9 @@ export function BlockchainTraceTool() {
               <Icon icon={Shield} class="h-5 w-5" />
               Pelacak Blockchain
             </CardTitle>
-            <CardDescription>Lacak semua aktivitas blockchain Anda dengan privasi terjamin</CardDescription>
+            <CardDescription>
+              Lacak semua aktivitas blockchain Anda dengan privasi terjamin
+            </CardDescription>
           </div>
           <Button
             variant={privacyMode() ? 'default' : 'outline'}
@@ -106,7 +116,10 @@ export function BlockchainTraceTool() {
       <CardContent class="space-y-4">
         <div class="flex gap-2">
           <div class="flex-1 relative">
-            <Icon icon={Search} class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500" />
+            <Icon
+              icon={Search}
+              class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500"
+            />
             <Input
               placeholder="Cari transaksi atau hash..."
               value={searchQuery()}
@@ -124,7 +137,8 @@ export function BlockchainTraceTool() {
           <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
             <p class="text-sm text-blue-800 flex items-center gap-2">
               <Icon icon={Shield} class="h-4 w-4" />
-              <strong>Mode Privasi Aktif:</strong> Informasi sensitif disembunyikan untuk melindungi identitas Anda
+              <strong>Mode Privasi Aktif:</strong> Informasi sensitif disembunyikan untuk melindungi
+              identitas Anda
             </p>
           </div>
         </Show>
@@ -145,16 +159,32 @@ export function BlockchainTraceTool() {
               </div>
             </Show>
             <TabsContent value="ALL" class="space-y-3">
-              <TransactionList data={searchedTransactions()} privacy={privacyMode()} onDetail={handleClickDetail} />
+              <TransactionList
+                data={searchedTransactions()}
+                privacy={privacyMode()}
+                onDetail={handleClickDetail}
+              />
             </TabsContent>
             <TabsContent value="STORE">
-              <TransactionList data={dataSharingLogs()} privacy={privacyMode()} onDetail={handleClickDetail} />
+              <TransactionList
+                data={dataSharingLogs()}
+                privacy={privacyMode()}
+                onDetail={handleClickDetail}
+              />
             </TabsContent>
             <TabsContent value="CONSENT">
-              <TransactionList data={consentLogs()} privacy={privacyMode()} onDetail={handleClickDetail} />
+              <TransactionList
+                data={consentLogs()}
+                privacy={privacyMode()}
+                onDetail={handleClickDetail}
+              />
             </TabsContent>
             <TabsContent value="VERIFY">
-              <TransactionList data={verifyLogs()} privacy={privacyMode()} onDetail={handleClickDetail} />
+              <TransactionList
+                data={verifyLogs()}
+                privacy={privacyMode()}
+                onDetail={handleClickDetail}
+              />
             </TabsContent>
           </TabsContents>
         </Tabs>

@@ -29,7 +29,7 @@ export function ProfileSection() {
       file,
       crypto.randomUUID(),
       128,
-      "png"
+      "png",
     );
     let image: string | undefined | null = await fileToBase64(resizeFile);
 

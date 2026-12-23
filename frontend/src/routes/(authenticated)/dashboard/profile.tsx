@@ -59,7 +59,7 @@ function RouteComponent() {
 
   const mockSecurity: UserSecurity = {
     password_updated_at: new Date(
-      Date.now() - 5 * 24 * 60 * 60 * 1000
+      Date.now() - 5 * 24 * 60 * 60 * 1000,
     ).toISOString(),
     two_factor_enabled: true,
     biometric_enabled: true,

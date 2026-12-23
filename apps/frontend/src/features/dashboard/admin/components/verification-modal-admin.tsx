@@ -1,5 +1,12 @@
 import { Show, createSignal } from 'solid-js';
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from '@/components/ui/dialog';
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogFooter,
+  DialogDescription,
+} from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 import { Label } from '@/components/ui/label';
 import { Separator } from '@/components/ui/separator';
@@ -20,8 +27,16 @@ export function VerificationModal(props: {
   const handleApprove = async () => {
     setIsProcessing(true);
     try {
-      const { ipfsCid, ipfsUrl, generateHash, txHash, contractRecordId, blockNumber, metadata, blockchainDate } =
-        await createBlockchainKtpRecord(props.data);
+      const {
+        ipfsCid,
+        ipfsUrl,
+        generateHash,
+        txHash,
+        contractRecordId,
+        blockNumber,
+        metadata,
+        blockchainDate,
+      } = await createBlockchainKtpRecord(props.data);
       if (!contractRecordId) throw new Error('Contract Record ID tidak ada');
       const inserted = await createBlockchainRecord({
         personalId: props.id,
@@ -96,7 +111,12 @@ export function VerificationModal(props: {
           <Button variant="outline" onClick={props.onClose} disabled={isProcessing()}>
             Batal
           </Button>
-          <Button variant="destructive" onClick={handleReject} disabled={isProcessing()} class="min-w-[150px]">
+          <Button
+            variant="destructive"
+            onClick={handleReject}
+            disabled={isProcessing()}
+            class="min-w-[150px]"
+          >
             Tolak Permohonan
           </Button>
           <Button

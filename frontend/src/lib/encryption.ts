@@ -7,7 +7,7 @@ export const generateHashBlockchain = (cid: string): string => {
 export const verifyHashBlockchain = (
   cid: string,
   hash_blockchain: string,
-  timestamp: string
+  timestamp: string,
 ): boolean => {
   const dataToHash = `${cid}:${timestamp}`;
   const hash = createHash("sha256").update(dataToHash).digest("hex");

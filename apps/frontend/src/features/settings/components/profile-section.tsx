@@ -78,7 +78,11 @@ export function ProfileSection() {
         <div class="relative group">
           <div class="w-20 h-20 rounded-full bg-gray-100 flex items-center justify-center border-2 border-white shadow-sm overflow-hidden">
             {user()?.image ? (
-              <img src={user()!.image!} alt="Avatar" class="w-full h-full rounded-full object-cover" />
+              <img
+                src={user()!.image!}
+                alt="Avatar"
+                class="w-full h-full rounded-full object-cover"
+              />
             ) : (
               <Icon icon={User} class="w-8 h-8 text-gray-400" />
             )}
@@ -147,7 +151,9 @@ export function ProfileSection() {
               value={user()?.email || ''}
               class="w-full max-w-md px-2 py-2 border border-gray-300 rounded-md bg-gray-50 text-gray-500 cursor-not-allowed sm:text-sm"
             />
-            <FieldDescription class="text-xs text-gray-500 mt-1">Email tidak dapat diubah.</FieldDescription>
+            <FieldDescription class="text-xs text-gray-500 mt-1">
+              Email tidak dapat diubah.
+            </FieldDescription>
           </Field>
         </FieldSet>
       </div>

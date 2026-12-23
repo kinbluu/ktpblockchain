@@ -38,7 +38,10 @@ export function SessionSection() {
   };
 
   return (
-    <SettingsCard title="Active Sessions" description="Manage devices where you're currently logged in.">
+    <SettingsCard
+      title="Active Sessions"
+      description="Manage devices where you're currently logged in."
+    >
       <div class="space-y-4">
         <Show
           when={!isLoading()}
@@ -73,7 +76,8 @@ export function SessionSection() {
                           </Show>
                         </div>
                         <p class="text-xs text-gray-500">
-                          {session.ipAddress || 'Unknown IP'} • {new Date(session.createdAt).toLocaleDateString()}
+                          {session.ipAddress || 'Unknown IP'} •{' '}
+                          {new Date(session.createdAt).toLocaleDateString()}
                         </p>
                       </div>
                     </div>

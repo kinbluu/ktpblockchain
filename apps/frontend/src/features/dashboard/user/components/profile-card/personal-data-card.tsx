@@ -6,9 +6,14 @@ import type { PersonalInfoSchema } from '@/features/auth/types/register-schema';
 export function PersonalDataCard(props: { profile: PersonalInfoSchema }) {
   const [showNIK, setShowNIK] = createSignal(false);
 
-  const maskNIK = (nik: string) => (showNIK() ? nik : `${nik.slice(0, 4)}${'*'.repeat(8)}${nik.slice(-4)}`);
+  const maskNIK = (nik: string) =>
+    showNIK() ? nik : `${nik.slice(0, 4)}${'*'.repeat(8)}${nik.slice(-4)}`;
   const formatDate = (dateString: string) =>
-    new Date(dateString).toLocaleDateString('id-ID', { year: 'numeric', month: 'long', day: 'numeric' });
+    new Date(dateString).toLocaleDateString('id-ID', {
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+    });
 
   return (
     <div class="bg-white rounded-xl shadow-sm border border-gray-200 p-6">

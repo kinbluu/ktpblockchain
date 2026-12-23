@@ -11,7 +11,8 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
   const [copied, setCopied] = createSignal(false);
   const isTouchDevice = typeof window !== 'undefined' && 'ontouchstart' in window;
 
-  const sliceText = (text: string, max = 100) => (text && text.length > max ? `${text.slice(0, max)}...` : text);
+  const sliceText = (text: string, max = 100) =>
+    text && text.length > max ? `${text.slice(0, max)}...` : text;
 
   const handleClick = () => {
     if (isTouchDevice) setIsFlipped(!isFlipped());
@@ -54,18 +55,24 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
           <div class="flex justify-between items-center gap-5">
             <div class="flex items-center gap-2">
               <Icon icon={ShieldCheck} class="w-5 h-5 text-yellow-400" />
-              <span class="font-bold tracking-wider text-sm opacity-90 text-white">ID DIGITAL INDONESIA</span>
+              <span class="font-bold tracking-wider text-sm opacity-90 text-white">
+                ID DIGITAL INDONESIA
+              </span>
             </div>
             <div class="w-10 h-8 bg-gradient-to-tr from-yellow-200 to-yellow-600 rounded-md border border-yellow-700/50 shadow-inner opacity-90" />
           </div>
 
           <div class="space-y-4 mt-2">
             <div>
-              <p class="text-[10px] uppercase opacity-70 tracking-widest text-white/80">Nama Lengkap</p>
+              <p class="text-[10px] uppercase opacity-70 tracking-widest text-white/80">
+                Nama Lengkap
+              </p>
               <h3 class="text-lg font-bold font-mono truncate text-white/80">{props.doc.name}</h3>
             </div>
             <div>
-              <p class="text-[10px] uppercase opacity-70 tracking-widest text-white/80">Nomor Identitas</p>
+              <p class="text-[10px] uppercase opacity-70 tracking-widest text-white/80">
+                Nomor Identitas
+              </p>
               <p class="text-xl font-mono tracking-wider text-white drop-shadow-sm">
                 {props.doc.number.replace(/(\d{4})(?=\d)/g, '$1')}
               </p>
@@ -73,7 +80,10 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
           </div>
 
           <div class="flex justify-between items-center gap-4">
-            <Badge variant="secondary" class="bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm gap-1">
+            <Badge
+              variant="secondary"
+              class="bg-white/20 hover:bg-white/30 text-white border-0 backdrop-blur-sm gap-1"
+            >
               <Icon icon={Fingerprint} class="w-3 h-3" />
               On-Chain
             </Badge>
@@ -122,7 +132,9 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
               <div class="space-y-1">
                 <p class="text-[10px] uppercase text-slate-500">Contract Hash</p>
                 <div class="flex items-center gap-2 bg-slate-800/50 p-1.5 rounded border border-slate-700">
-                  <code class="text-[10px] font-mono truncate">{sliceText(props.doc.hash, 10)}</code>
+                  <code class="text-[10px] font-mono truncate">
+                    {sliceText(props.doc.hash, 10)}
+                  </code>
                   <button
                     type="button"
                     onClick={(e: MouseEvent) => {

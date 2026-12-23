@@ -132,11 +132,11 @@ export function DataAccessActivity() {
       eventName: "DataRequested",
       onLogs: (newLogs) => {
         const newFormatedLogs = newLogs.map((l) =>
-          formatLog(l as Log, "request")
+          formatLog(l as Log, "request"),
         );
         setLogs((prev) => {
           const newUnique = newFormatedLogs.filter(
-            (log) => !prev.some((l) => l.id === log.id)
+            (log) => !prev.some((l) => l.id === log.id),
           );
           return [...prev, ...newUnique];
         });
@@ -148,11 +148,11 @@ export function DataAccessActivity() {
       eventName: "DataApproved",
       onLogs: (newLogs) => {
         const newFormatedLogs = newLogs.map((l) =>
-          formatLog(l as Log, "approve")
+          formatLog(l as Log, "approve"),
         );
         setLogs((prev) => {
           const newUnique = newFormatedLogs.filter(
-            (log) => !prev.some((l) => l.id === log.id)
+            (log) => !prev.some((l) => l.id === log.id),
           );
           return [...prev, ...newUnique];
         });
@@ -164,11 +164,11 @@ export function DataAccessActivity() {
       eventName: "DataRejected",
       onLogs: (newLogs) => {
         const newFormatedLogs = newLogs.map((l) =>
-          formatLog(l as Log, "reject")
+          formatLog(l as Log, "reject"),
         );
         setLogs((prev) => {
           const newUnique = newFormatedLogs.filter(
-            (log) => !prev.some((l) => l.id === log.id)
+            (log) => !prev.some((l) => l.id === log.id),
           );
           return [...prev, ...newUnique];
         });
@@ -180,11 +180,11 @@ export function DataAccessActivity() {
       eventName: "DataStored",
       onLogs: (newLogs) => {
         const newFormatedLogs = newLogs.map((l) =>
-          formatLog(l as Log, "store")
+          formatLog(l as Log, "store"),
         );
         setLogs((prev) => {
           const newUnique = newFormatedLogs.filter(
-            (log) => !prev.some((l) => l.id === log.id)
+            (log) => !prev.some((l) => l.id === log.id),
           );
           return [...prev, ...newUnique];
         });

@@ -2,7 +2,7 @@ export async function resizeAndCropImage(
   file: File,
   name: string,
   size: number,
-  extension: string
+  extension: string,
 ): Promise<File> {
   const image = await loadImage(file);
   const canvas = document.createElement("canvas");

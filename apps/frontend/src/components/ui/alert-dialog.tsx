@@ -33,7 +33,11 @@ export function AlertDialogContent(props: { class?: string; children?: JSX.Eleme
   return <div class={cn('grid gap-4', props.class)}>{props.children}</div>;
 }
 export function AlertDialogHeader(props: { class?: string; children?: JSX.Element }) {
-  return <div class={cn('flex flex-col gap-2 text-center sm:text-left', props.class)}>{props.children}</div>;
+  return (
+    <div class={cn('flex flex-col gap-2 text-center sm:text-left', props.class)}>
+      {props.children}
+    </div>
+  );
 }
 export function AlertDialogFooter(props: { class?: string; children?: JSX.Element }) {
   return (
@@ -43,21 +47,48 @@ export function AlertDialogFooter(props: { class?: string; children?: JSX.Elemen
   );
 }
 export function AlertDialogTitle(props: { class?: string; children?: JSX.Element }) {
-  return <div data-slot="alert-dialog-title" class={cn('text-lg font-semibold', props.class)}>{props.children}</div>;
+  return (
+    <div data-slot="alert-dialog-title" class={cn('text-lg font-semibold', props.class)}>
+      {props.children}
+    </div>
+  );
 }
 export function AlertDialogDescription(props: { class?: string; children?: JSX.Element }) {
-  return <div data-slot="alert-dialog-description" class={cn('text-muted-foreground text-sm', props.class)}>{props.children}</div>;
-}
-export function AlertDialogCancel(props: { class?: string; children?: JSX.Element; onClick?: () => void }) {
   return (
-    <button type="button" class={cn(buttonVariants({ variant: 'outline' }), props.class)} onClick={() => props.onClick?.()}>
+    <div
+      data-slot="alert-dialog-description"
+      class={cn('text-muted-foreground text-sm', props.class)}
+    >
+      {props.children}
+    </div>
+  );
+}
+export function AlertDialogCancel(props: {
+  class?: string;
+  children?: JSX.Element;
+  onClick?: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      class={cn(buttonVariants({ variant: 'outline' }), props.class)}
+      onClick={() => props.onClick?.()}
+    >
       {props.children}
     </button>
   );
 }
-export function AlertDialogAction(props: { class?: string; children?: JSX.Element; onClick?: () => void }) {
+export function AlertDialogAction(props: {
+  class?: string;
+  children?: JSX.Element;
+  onClick?: () => void;
+}) {
   return (
-    <button type="button" class={cn(buttonVariants(), props.class)} onClick={() => props.onClick?.()}>
+    <button
+      type="button"
+      class={cn(buttonVariants(), props.class)}
+      onClick={() => props.onClick?.()}
+    >
       {props.children}
     </button>
   );

@@ -31,7 +31,10 @@ export function Checkbox(props: {
       )}
     >
       <Show when={props.checked}>
-        <span data-slot="checkbox-indicator" class="grid place-content-center text-current transition-none">
+        <span
+          data-slot="checkbox-indicator"
+          class="grid place-content-center text-current transition-none"
+        >
           <Icon icon={Check} class="size-3.5" />
         </span>
       </Show>

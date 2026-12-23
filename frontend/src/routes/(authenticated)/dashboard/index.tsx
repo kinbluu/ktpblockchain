@@ -31,7 +31,7 @@ function RouteComponent() {
   const [consents, setConsents] = useState<ActiveConsent[]>(mockupConsenst);
   const [alertOpen, setAlertOpen] = useState<boolean>(false);
   const [selectedConsentId, setSelectedConsentId] = useState<string | null>(
-    null
+    null,
   );
 
   const { data: data_ktp } = useSuspenseQuery({
@@ -66,8 +66,8 @@ function RouteComponent() {
       prev.map((consent) =>
         consent.id === selectedConsentId
           ? { ...consent, status: "revoked" }
-          : consent
-      )
+          : consent,
+      ),
     );
 
     setSelectedConsentId(null);

@@ -25,8 +25,8 @@ export function DeleteConsenst(props: {
             <strong>{props.consentOrganization || 'organisasi ini'}</strong>?
             <br />
             <br />
-            Setelah persetujuan dicabut, organisasi ini tidak akan lagi dapat mengakses data KTP Anda.
-            Tindakan ini akan tercatat di blockchain dan dapat dilihat di riwayat akses.
+            Setelah persetujuan dicabut, organisasi ini tidak akan lagi dapat mengakses data KTP
+            Anda. Tindakan ini akan tercatat di blockchain dan dapat dilihat di riwayat akses.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>

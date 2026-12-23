@@ -10,7 +10,10 @@ import {
   TableHeader,
   TableRow,
 } from '@/components/ui/table';
-import { StatsCardAdmin, StatusBadgeAdmin } from '@/features/dashboard/admin/components/stats-card-admin';
+import {
+  StatsCardAdmin,
+  StatusBadgeAdmin,
+} from '@/features/dashboard/admin/components/stats-card-admin';
 import { VerificationModal } from '@/features/dashboard/admin/components/verification-modal-admin';
 import { CircleCheck as CheckCircle, Clock, Loader2, RefreshCcw, Users } from 'lucide';
 import { Icon } from '@/lib/icon';
@@ -133,7 +136,10 @@ export default function AdminDashboardIndex() {
                           when={row.status === 'PENDING'}
                           fallback={<span class="text-xs text-muted-foreground">Selesai</span>}
                         >
-                          <Button size="sm" onClick={() => setSelectedRegistrant({ data: row, id: row.id })}>
+                          <Button
+                            size="sm"
+                            onClick={() => setSelectedRegistrant({ data: row, id: row.id })}
+                          >
                             Tinjau Data
                           </Button>
                         </Show>

@@ -7,7 +7,7 @@ export const FileSchema = z
   .refine((file) => file.size <= 2 * 1024 * 1024, "File maksimal 2MB")
   .refine(
     (file) => ["image/jpeg", "image/jpg", "image/png"].includes(file.type),
-    "Hanya format JPEG, JPG, atau PNG yang diperbolehkan"
+    "Hanya format JPEG, JPG, atau PNG yang diperbolehkan",
   );
 
 export const AccountInfoSchema = z
@@ -18,7 +18,7 @@ export const AccountInfoSchema = z
       .max(20, "Username cannot exceed 20 characters")
       .regex(
         /^[a-zA-Z0-9_]+$/,
-        "Username can only contain letters, numbers, and underscores"
+        "Username can only contain letters, numbers, and underscores",
       ),
     email: z
       .email({ pattern: z.regexes.email, message: "Email tidak valid" })
@@ -103,7 +103,7 @@ export const DocumentUploadSchema = z
         file.name.toLowerCase().includes("front"),
       {
         error: "Upload foto KTP depan",
-      }
+      },
     ),
 
     ktp_back: FileSchema.optional().refine(
@@ -113,7 +113,7 @@ export const DocumentUploadSchema = z
         file.name.toLowerCase().includes("back"),
       {
         error: "Upload foto KTP belakang",
-      }
+      },
     ),
 
     selfie_with_ktp: FileSchema.refine(
@@ -122,7 +122,7 @@ export const DocumentUploadSchema = z
         file.name.toLowerCase().includes("foto"),
       {
         error: "Upload selfie dengan KTP",
-      }
+      },
     ),
   })
   .refine(
@@ -135,7 +135,7 @@ export const DocumentUploadSchema = z
     {
       message: "Selfie dan KTP harus file yang berbeda",
       path: ["selfie_with_ktp"],
-    }
+    },
   );
 
 export const AgreementSchema = z.object({

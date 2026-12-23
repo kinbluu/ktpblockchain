@@ -13,7 +13,9 @@ export function AvatarImage(props: { class?: string; src?: string; alt?: string 
 }
 export function AvatarFallback(props: { class?: string; children?: JSX.Element }) {
   return (
-    <span class={cn('bg-muted flex size-full items-center justify-center rounded-full', props.class)}>
+    <span
+      class={cn('bg-muted flex size-full items-center justify-center rounded-full', props.class)}
+    >
       {props.children}
     </span>
   );

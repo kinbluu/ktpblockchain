@@ -1,4 +1,4 @@
-import { Show, createContext, createEffect, createSignal, useContext, } from 'solid-js';
+import { Show, createContext, createEffect, createSignal, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { Portal } from '@solidjs/web';
 import { X } from 'lucide';
@@ -42,7 +42,11 @@ export function DialogContent(props: {
   return (
     <Show when={ctx.open()}>
       <Portal>
-        <div data-slot="dialog-overlay" class="fixed inset-0 z-50 bg-black/50" onClick={() => ctx.setOpen(false)} />
+        <div
+          data-slot="dialog-overlay"
+          class="fixed inset-0 z-50 bg-black/50"
+          onClick={() => ctx.setOpen(false)}
+        />
         <div
           role="dialog"
           aria-modal="true"
@@ -71,7 +75,11 @@ export function DialogContent(props: {
 }
 
 export function DialogHeader(props: { class?: string; children?: JSX.Element }) {
-  return <div class={cn('flex flex-col gap-2 text-center sm:text-left', props.class)}>{props.children}</div>;
+  return (
+    <div class={cn('flex flex-col gap-2 text-center sm:text-left', props.class)}>
+      {props.children}
+    </div>
+  );
 }
 export function DialogFooter(props: { class?: string; children?: JSX.Element }) {
   return (
@@ -81,8 +89,16 @@ export function DialogFooter(props: { class?: string; children?: JSX.Element }) 
   );
 }
 export function DialogTitle(props: { class?: string; children?: JSX.Element }) {
-  return <div data-slot="dialog-title" class={cn('text-lg leading-none font-semibold', props.class)}>{props.children}</div>;
+  return (
+    <div data-slot="dialog-title" class={cn('text-lg leading-none font-semibold', props.class)}>
+      {props.children}
+    </div>
+  );
 }
 export function DialogDescription(props: { class?: string; children?: JSX.Element }) {
-  return <div data-slot="dialog-description" class={cn('text-muted-foreground text-sm', props.class)}>{props.children}</div>;
+  return (
+    <div data-slot="dialog-description" class={cn('text-muted-foreground text-sm', props.class)}>
+      {props.children}
+    </div>
+  );
 }

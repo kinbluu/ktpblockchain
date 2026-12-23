@@ -22,7 +22,7 @@ export const createKtpRecord = createServerFn()
     z.object({
       userId: z.string(),
       ...PersonalInfoSchema.shape,
-    })
+    }),
   )
   .handler(async ({ data }) => {
     const {
@@ -136,7 +136,7 @@ export const createBlockchainKtpRecord = createServerFn()
     if (!contractRecordId) {
       console.error("Logs ditemukan:", receipt.logs);
       throw new Error(
-        `Gagal menemukan ID. Pastikan ABI mengandung 'event HashStored'. Tx: ${txHash}`
+        `Gagal menemukan ID. Pastikan ABI mengandung 'event HashStored'. Tx: ${txHash}`,
       );
     }
 
@@ -163,7 +163,7 @@ export const createBlockchainRecord = createServerFn()
       generateHash: z.string(),
       blockchainDate: z.date(),
       metadata: MetadataSchema,
-    })
+    }),
   )
   .handler(async ({ data }) => {
     const {

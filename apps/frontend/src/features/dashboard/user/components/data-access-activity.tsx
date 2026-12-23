@@ -52,9 +52,7 @@ export function DataAccessActivity() {
       hash: log.transactionHash || '0x',
       title: args.actionType || (type === 'request' ? 'Permintaan Data' : 'Persetujuan Data'),
       actor: args.requester || args.owner || 'Alamat tidak dikenali',
-      details: args.purpose
-        ? `Tujuan: ${args.purpose}`
-        : `Record ID: ${args.recordId?.toString()}`,
+      details: args.purpose ? `Tujuan: ${args.purpose}` : `Record ID: ${args.recordId?.toString()}`,
       timestamp: time,
       type,
     };
@@ -156,7 +154,9 @@ export function DataAccessActivity() {
               <Icon icon={Activity} class="h-5 w-5 text-indigo-500" />
               Jejak Akses Data
             </CardTitle>
-            <CardDescription>Transparansi aktivitas permintaan dan persetujuan data E-KTP.</CardDescription>
+            <CardDescription>
+              Transparansi aktivitas permintaan dan persetujuan data E-KTP.
+            </CardDescription>
           </div>
           <div
             class={`flex items-center gap-2 px-2 py-1 rounded text-xs font-mono ${isConnected() ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
@@ -169,7 +169,9 @@ export function DataAccessActivity() {
       <CardContent class="flex-1 p-0">
         <ScrollArea class="h-[400px] px-6 pb-4">
           <Show when={isLoading()}>
-            <div class="py-8 text-center text-sm text-muted-foreground">Memuat riwayat blockchain...</div>
+            <div class="py-8 text-center text-sm text-muted-foreground">
+              Memuat riwayat blockchain...
+            </div>
           </Show>
 
           <Show when={!isLoading() && logs().length === 0}>

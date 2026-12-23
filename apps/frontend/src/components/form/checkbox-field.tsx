@@ -1,5 +1,11 @@
 import { Show } from 'solid-js';
-import { Field, FieldContent, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
+import {
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+} from '@/components/ui/field';
 import { Checkbox } from '@/components/ui/checkbox';
 import { cn } from '@/lib/utils';
 import type { FormApi } from './form';
@@ -37,7 +43,9 @@ export function CheckboxField(props: {
             </Show>
           </FieldLabel>
           <Show when={props.description}>
-            <FieldDescription id={`${props.name}-description`}>{props.description}</FieldDescription>
+            <FieldDescription id={`${props.name}-description`}>
+              {props.description}
+            </FieldDescription>
           </Show>
         </FieldContent>
       </div>

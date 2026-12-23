@@ -47,13 +47,18 @@ export async function createBlockchainKtpRecord(data: unknown) {
 }
 
 export async function createBlockchainRecord(data: Record<string, unknown>) {
-  return z
-    .array(IdSchema)
-    .parse(await apiFetch<unknown>('/api/ktp/blockchain/records', { method: 'POST', body: JSON.stringify(data) }));
+  return z.array(IdSchema).parse(
+    await apiFetch<unknown>('/api/ktp/blockchain/records', {
+      method: 'POST',
+      body: JSON.stringify(data),
+    }),
+  );
 }
 
 export async function getKtpRecord(userId: string): Promise<KtpRecord> {
-  return KtpRecordSchema.parse(await apiFetch<unknown>(`/api/ktp/personal/${encodeURIComponent(userId)}`));
+  return KtpRecordSchema.parse(
+    await apiFetch<unknown>(`/api/ktp/personal/${encodeURIComponent(userId)}`),
+  );
 }
 
 export async function getAllDataKtp(): Promise<KtpRecord[]> {

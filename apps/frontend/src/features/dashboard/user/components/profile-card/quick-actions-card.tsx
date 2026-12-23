@@ -23,11 +23,7 @@ export function QuickActionsCard() {
         <div class="space-y-2">
           <For each={actions}>
             {(action) => (
-              <Button
-                variant="outline"
-                class="w-full flex items-center space-x-3"
-                href={action.to}
-              >
+              <Button variant="outline" class="w-full flex items-center space-x-3" href={action.to}>
                 <Icon icon={action.icon} class="w-4 h-4 text-blue-600" />
                 {action.label}
               </Button>

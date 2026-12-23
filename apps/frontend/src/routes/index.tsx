@@ -12,10 +12,7 @@ import { useAuth, isAdmin } from '@/lib/auth';
 function UserAction() {
   const auth = useAuth();
   return (
-    <Show
-      when={auth.session() !== undefined}
-      fallback={<div class="py-6">Loading user...</div>}
-    >
+    <Show when={auth.session() !== undefined} fallback={<div class="py-6">Loading user...</div>}>
       <Show
         when={auth.session()}
         fallback={

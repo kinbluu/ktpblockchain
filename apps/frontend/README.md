@@ -1,6 +1,6 @@
 ## Solid `basic` template
 
-`bare` plus the app floors most projects want: `@solidjs/router` with file-system routes, per-page titles via `@solidjs/meta`, and a `vitest` test suite.
+`bare` plus the app floors most projects want: `@solidjs/router` with file-system routes, per-page titles via `@solidjs/meta`, and `bun test` for plain TypeScript tests.
 
 **Deployment contract:** still zero server dependencies — `vite build` emits a purely static site; deploy `dist/client` to any static host. There is no server and no `start` script: on platforms that build and then run `npm start` in a Node container (Firebase App Hosting, most buildpacks), pick the static product instead (on Firebase, that is Hosting), or flip on SSR (below) to get a real server.
 
@@ -27,7 +27,7 @@ Every route is code-split automatically; navigating loads only that page's modul
 
 ## Testing
 
-`vitest` runs component tests in jsdom via `@solidjs/testing-library` — add `*.test.tsx` files next to what they test. See `src/components/Counter.test.tsx` for the pattern; note Solid 2.0 batches DOM updates, so tests call `flush()` after firing events before asserting on the DOM.
+`bun test` runs `*.test.ts` files. Bun has no Solid JSX compiler plugin, so component `.test.tsx` files that need the Vite/Solid transform are not supported by `bun test`.
 
 ## Usage
 

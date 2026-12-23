@@ -11,7 +11,7 @@ import abi from "../../artifacts/HashStorage.json";
 
 export const getAccount = () => {
   return privateKeyToAccount(
-    "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d"
+    "0x59c6995e998f97a5a0044966f0945389dc9e86dae88c7a8412f4603b6b78690d",
   );
 };
 export const publicClient = createPublicClient({

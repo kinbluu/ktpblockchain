@@ -8,7 +8,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { FileText } from "lucide-react";
 
 export const Route = createFileRoute(
-  "/(authenticated)/dashboard/dokument-wallet"
+  "/(authenticated)/dashboard/dokument-wallet",
 )({
   component: RouteComponent,
 });
@@ -17,7 +17,7 @@ function RouteComponent() {
   const { user } = Route.useRouteContext();
 
   const { data: ktpRecordUserId } = useSuspenseQuery(
-    ktpQueries.getDataKtp(user?.user.id ?? "")
+    ktpQueries.getDataKtp(user?.user.id ?? ""),
   );
 
   let colorTheme = "from-slate-600 to-slate-900";

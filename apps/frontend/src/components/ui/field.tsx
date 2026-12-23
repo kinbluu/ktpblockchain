@@ -7,7 +7,12 @@ import { Separator } from './separator';
 
 type DivProps = JSX.HTMLAttributes<HTMLDivElement> & { class?: string; children?: JSX.Element };
 
-export function FieldSet(props: JSX.FieldsetHTMLAttributes<HTMLFieldSetElement> & { class?: string; children?: JSX.Element }) {
+export function FieldSet(
+  props: JSX.FieldsetHTMLAttributes<HTMLFieldSetElement> & {
+    class?: string;
+    children?: JSX.Element;
+  },
+) {
   const rest = omit(props, 'class');
   return (
     <fieldset
@@ -22,7 +27,11 @@ export function FieldSet(props: JSX.FieldsetHTMLAttributes<HTMLFieldSetElement> 
   );
 }
 export function FieldLegend(
-  props: JSX.HTMLAttributes<HTMLLegendElement> & { class?: string; children?: JSX.Element; variant?: 'legend' | 'label' },
+  props: JSX.HTMLAttributes<HTMLLegendElement> & {
+    class?: string;
+    children?: JSX.Element;
+    variant?: 'legend' | 'label';
+  },
 ) {
   const rest = omit(props, 'class', 'variant');
   return (
@@ -89,7 +98,9 @@ export function FieldContent(props: DivProps) {
     />
   );
 }
-export function FieldLabel(props: JSX.LabelHTMLAttributes<HTMLLabelElement> & { class?: string; children?: JSX.Element }) {
+export function FieldLabel(
+  props: JSX.LabelHTMLAttributes<HTMLLabelElement> & { class?: string; children?: JSX.Element },
+) {
   const rest = omit(props, 'class');
   return (
     <Label
@@ -174,11 +185,14 @@ export function FieldError(props: DivProps & { errors?: Array<{ message?: string
 }
 function Messages(props: { list: string[] }) {
   return (
-    <Show when={props.list.length === 1} fallback={
-      <ul class="ml-4 flex list-disc flex-col gap-1">
-        <For each={props.list}>{(m) => <li>{m}</li>}</For>
-      </ul>
-    }>
+    <Show
+      when={props.list.length === 1}
+      fallback={
+        <ul class="ml-4 flex list-disc flex-col gap-1">
+          <For each={props.list}>{(m) => <li>{m}</li>}</For>
+        </ul>
+      }
+    >
       {props.list[0]}
     </Show>
   );

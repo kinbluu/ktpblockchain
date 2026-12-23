@@ -1,4 +1,4 @@
-import { Show, createContext, createSignal, useContext, } from 'solid-js';
+import { Show, createContext, createSignal, useContext } from 'solid-js';
 import type { JSX } from '@solidjs/web';
 import { cn } from '@/lib/utils';
 
@@ -42,7 +42,12 @@ export function TabsList(props: { class?: string; children?: JSX.Element }) {
   );
 }
 
-export function TabsTrigger(props: { value: string; disabled?: boolean; class?: string; children?: JSX.Element }) {
+export function TabsTrigger(props: {
+  value: string;
+  disabled?: boolean;
+  class?: string;
+  children?: JSX.Element;
+}) {
   const ctx = useContext(TabsContext);
   return (
     <button

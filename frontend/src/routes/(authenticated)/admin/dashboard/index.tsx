@@ -48,7 +48,7 @@ function RouteComponent() {
   const handleVerificationComplete = (
     id: string,
     newStatus: "VERIFIED" | "REJECTED" | "SUSPENDED",
-    txHash?: string
+    txHash?: string,
   ) => {
     setSelectedRegistrant(null);
     refetch();
@@ -115,7 +115,7 @@ function RouteComponent() {
                   <TableRow key={row.id} className="hover:bg-slate-50">
                     <TableCell className="font-mono text-xs">
                       {new Date(
-                        row.createdAt || "2024-01-01"
+                        row.createdAt || "2024-01-01",
                       ).toLocaleString() || "-"}
                     </TableCell>
                     <TableCell className="font-medium">{row.nik}</TableCell>

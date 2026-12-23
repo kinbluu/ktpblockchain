@@ -66,7 +66,7 @@ export function RegisterForm() {
       updateFormData,
       submitForm,
       goToNextStep,
-    ]
+    ],
   );
 
   const form = useAppForm({

@@ -22,21 +22,22 @@ export function StepsIndicator(props: { currentStep: number; steps: Steps[] }) {
                         : 'bg-gray-200 text-gray-600'
                   }`}
                 >
-                  <Show
-                    when={isCompleted()}
-                    fallback={<Icon icon={step.icon} class="w-5 h-5" />}
-                  >
+                  <Show when={isCompleted()} fallback={<Icon icon={step.icon} class="w-5 h-5" />}>
                     <Icon icon={Check} class="w-5 h-5" />
                   </Show>
                 </div>
                 <div class="text-center mt-2">
-                  <span class={`font-semibold text-sm ${isCurrent() ? 'text-blue-600' : 'text-gray-500'}`}>
+                  <span
+                    class={`font-semibold text-sm ${isCurrent() ? 'text-blue-600' : 'text-gray-500'}`}
+                  >
                     {step.name}
                   </span>
                 </div>
               </div>
               <Show when={i() < props.steps.length - 1}>
-                <div class={`flex-1 h-0.5 mx-2 transition-colors ${isCompleted() ? 'bg-green-500' : 'bg-gray-200'}`} />
+                <div
+                  class={`flex-1 h-0.5 mx-2 transition-colors ${isCompleted() ? 'bg-green-500' : 'bg-gray-200'}`}
+                />
               </Show>
             </div>
           );

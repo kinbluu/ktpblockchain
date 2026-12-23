@@ -13,7 +13,7 @@ import { AlertCircleIcon } from "lucide-react";
 
 export const AgreementInfoFields = withForm({
   defaultValues: {} as Partial<AllFormSchema>,
-  render: ({ form }) => {
+  render: function AgreementInfoFieldsRender({ form }) {
     const [showTerms, setShowTerms] = useState(false);
     const [showPrivacy, setShowPrivacy] = useState(false);
     return (

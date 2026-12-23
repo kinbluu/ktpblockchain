@@ -55,7 +55,7 @@ export function DetailTransaction({
                   tx.rawEvent,
                   (key, value) =>
                     typeof value === "bigint" ? value.toString() : value,
-                  2
+                  2,
                 )}
               </pre>
             </div>

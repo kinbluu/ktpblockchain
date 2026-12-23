@@ -34,7 +34,7 @@ export function BlockchainTraceTool() {
   const [isModalOpen, setIsModalOpen] = useState<boolean>(false);
   const [activeTab, setActiveTab] = useState<TxType>("ALL");
   const [selectedTransaction, setSelectedTransaction] = useState<TxItem | null>(
-    null
+    null,
   );
 
   const [isConnected, setIsConnected] = useState<boolean>(false);
@@ -101,8 +101,8 @@ export function BlockchainTraceTool() {
       });
       setTransactions(
         formattedLogs.sort(
-          (a, b) => b.timestamp.getTime() - a.timestamp.getTime()
-        )
+          (a, b) => b.timestamp.getTime() - a.timestamp.getTime(),
+        ),
       );
     };
     fetchData();
@@ -112,17 +112,17 @@ export function BlockchainTraceTool() {
     (tx) =>
       tx.hash.toLowerCase().includes(searchQuery.toLowerCase()) ||
       tx.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      tx.actor.toLowerCase().includes(searchQuery.toLowerCase())
+      tx.actor.toLowerCase().includes(searchQuery.toLowerCase()),
   );
 
   const dataSharingLogs = searchedTransactions.filter(
-    (t) => t.category === "STORE"
+    (t) => t.category === "STORE",
   );
   const consentLogs = searchedTransactions.filter(
-    (t) => t.category === "CONSENT"
+    (t) => t.category === "CONSENT",
   );
   const verifyLogs = searchedTransactions.filter(
-    (t) => t.category === "VERIFY"
+    (t) => t.category === "VERIFY",
   );
 
   const filteredTx = transactions.filter((tx) => {

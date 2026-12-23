@@ -33,7 +33,9 @@ export function Features() {
             {(feature) => (
               <Card class="border-0 shadow-card hover:shadow-soft transition-all duration-300 hover:-translate-y-1">
                 <CardContent class="p-8 text-center space-y-4">
-                  <div class={`w-16 h-16 mx-auto rounded-2xl ${feature.color} flex items-center justify-center`}>
+                  <div
+                    class={`w-16 h-16 mx-auto rounded-2xl ${feature.color} flex items-center justify-center`}
+                  >
                     <Icon icon={feature.icon} class="w-8 h-8 text-primary" />
                   </div>
                   <h3 class="text-xl font-bold text-foreground">{feature.title}</h3>

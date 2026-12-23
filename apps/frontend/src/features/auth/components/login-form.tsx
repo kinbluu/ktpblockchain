@@ -32,7 +32,15 @@ export function LoginForm(props: { redirectUrl?: string }) {
   const handleSubmit = async (e: Event) => {
     e.preventDefault();
     if (pending()) return;
-    if (!form.validate({ safeParse: (v: unknown) => z.object({ UsernameOrEmail: z.string().min(1), password: z.string().min(1) }).safeParse(v) })) return;
+    if (
+      !form.validate({
+        safeParse: (v: unknown) =>
+          z
+            .object({ UsernameOrEmail: z.string().min(1), password: z.string().min(1) })
+            .safeParse(v),
+      })
+    )
+      return;
     setPending(true);
     try {
       const user = await login(form.values() as unknown as LoginSchema);

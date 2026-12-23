@@ -22,9 +22,16 @@ const getExpiryStatus = (expiresAt: string | null) => {
 };
 
 const formatDate = (dateString: string) =>
-  new Date(dateString).toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+  new Date(dateString).toLocaleDateString('id-ID', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+  });
 
-export function ActiveConsentsUser(props: { consents: ActiveConsent[]; onRevoke: (id: string) => void }) {
+export function ActiveConsentsUser(props: {
+  consents: ActiveConsent[];
+  onRevoke: (id: string) => void;
+}) {
   const activeConsents = () => props.consents.filter((c) => c.status === 'active');
 
   return (
@@ -65,7 +72,9 @@ export function ActiveConsentsUser(props: { consents: ActiveConsent[]; onRevoke:
                             <Icon icon={Building2} class="w-6 h-6 text-blue-600" />
                           </div>
                           <div class="flex-1 min-w-0">
-                            <h4 class="text-base font-semibold text-slate-900 truncate">{consent.organization}</h4>
+                            <h4 class="text-base font-semibold text-slate-900 truncate">
+                              {consent.organization}
+                            </h4>
                             <p class="text-sm text-slate-500">{consent.organization_type}</p>
                           </div>
                         </div>
@@ -82,7 +91,9 @@ export function ActiveConsentsUser(props: { consents: ActiveConsent[]; onRevoke:
 
                       <div class="space-y-3 ml-15">
                         <div>
-                          <p class="text-xs text-slate-500 mb-2 font-medium">Data yang dibagikan:</p>
+                          <p class="text-xs text-slate-500 mb-2 font-medium">
+                            Data yang dibagikan:
+                          </p>
                           <div class="flex flex-wrap gap-2">
                             <For each={consent.data_shared}>
                               {(data) => (
@@ -121,7 +132,8 @@ export function ActiveConsentsUser(props: { consents: ActiveConsent[]; onRevoke:
             <AlertDescription>
               <strong class="block mb-1 text-yellow-800">Catatan Penting:</strong>
               <span class="text-xs text-yellow-800">
-                Anda dapat mencabut persetujuan kapan saja. Pencabutan akan menghentikan akses pihak ketiga.
+                Anda dapat mencabut persetujuan kapan saja. Pencabutan akan menghentikan akses pihak
+                ketiga.
               </span>
             </AlertDescription>
           </Alert>

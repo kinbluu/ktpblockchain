@@ -17,9 +17,7 @@ export function Icon(props: { icon: IconNode; class?: string }) {
       class={props.class}
       aria-hidden="true"
     >
-      <For each={props.icon}>
-        {(node) => <Dynamic component={node[0]} {...node[1]} />}
-      </For>
+      <For each={props.icon}>{(node) => <Dynamic component={node[0]} {...node[1]} />}</For>
     </svg>
   );
 }

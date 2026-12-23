@@ -4,11 +4,10 @@ import { Textarea } from "../ui/textarea";
 import { forwardRef, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
-export interface TextareaFieldProps
-  extends Omit<
-    React.ComponentPropsWithoutRef<"textarea">,
-    "value" | "onChange" | "onBlur" | "name" | "id"
-  > {
+export interface TextareaFieldProps extends Omit<
+  React.ComponentPropsWithoutRef<"textarea">,
+  "value" | "onChange" | "onBlur" | "name" | "id"
+> {
   label: string;
   description?: string;
   required?: boolean;
@@ -31,13 +30,13 @@ const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(
       rows,
       ...props
     },
-    ref
+    ref,
   ) => {
     const field = useFieldContext<string>();
 
     const isInvalid = useMemo(
       () => field.state.meta.isTouched && !field.state.meta.isValid,
-      [field.state.meta.isTouched, field.state.meta.isValid]
+      [field.state.meta.isTouched, field.state.meta.isValid],
     );
 
     const errorMessage = error || field.state.meta.errors?.[0]?.message;
@@ -80,7 +79,7 @@ const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(
           aria-required={required}
           aria-describedby={cn(
             description && `${field.name}-description`,
-            (isInvalid || errorMessage) && `${field.name}-error`
+            (isInvalid || errorMessage) && `${field.name}-error`,
           )}
           autoComplete={props.autoComplete ?? "off"}
           rows={rows}
@@ -101,7 +100,7 @@ const TextareaField = forwardRef<HTMLTextAreaElement, TextareaFieldProps>(
         )}
       </Field>
     );
-  }
+  },
 );
 
 TextareaField.displayName = "TextareaField";

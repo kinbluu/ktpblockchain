@@ -10,7 +10,9 @@ export const publicClient = createPublicClient({
 });
 
 // The generated artifact has no exported type; viem needs the contract ABI shape.
-export const storageContractAbi = abi['contracts']['src/HashStorage.sol:HashStorage']['abi'] as unknown as Abi;
+export const storageContractAbi = abi['contracts']['src/HashStorage.sol:HashStorage'][
+  'abi'
+] as unknown as Abi;
 
-export const STORAGE_CONTRACT_ADDRESS = ((import.meta.env.VITE_HASH_STORAGE_ADDRESS as string | undefined) ??
-  '0x8464135c8F25Da09e49BC8782676a84730C318bC') as Hex;
+export const STORAGE_CONTRACT_ADDRESS = ((import.meta.env.VITE_HASH_STORAGE_ADDRESS as
+  string | undefined) ?? '0x8464135c8F25Da09e49BC8782676a84730C318bC') as Hex;

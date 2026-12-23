@@ -32,7 +32,7 @@ export const admin = mysqlTable(
   (table) => [
     uniqueIndex("admin_user_idx").on(table.userId),
     uniqueIndex("admin_username_idx").on(table.username),
-  ]
+  ],
 );
 
 export const thirdPartyVerifier = mysqlTable(
@@ -56,7 +56,7 @@ export const thirdPartyVerifier = mysqlTable(
     uniqueIndex("verifier_wallet_idx").on(table.walletAddress),
     uniqueIndex("verifier_apikey_idx").on(table.apiKey),
     index("verifier_company_idx").on(table.companyName),
-  ]
+  ],
 );
 
 export const verificationRequest = mysqlTable(
@@ -74,7 +74,7 @@ export const verificationRequest = mysqlTable(
     selfieUrl: varchar("selfie_url", { length: 500 }).notNull(),
     ocrData: json("ocr_data"),
     status: mysqlEnum("status", ["PENDING", "APPROVED", "REJECTED"]).default(
-      "PENDING"
+      "PENDING",
     ),
     rejectionReason: text("rejection_reason"),
     verifiedAt: timestamp("verified_at"),
@@ -84,7 +84,7 @@ export const verificationRequest = mysqlTable(
     index("vr_user_idx").on(table.userId),
     index("vr_admin_idx").on(table.adminId),
     index("vr_status_idx").on(table.status),
-  ]
+  ],
 );
 export const dataAccessRequest = mysqlTable(
   "data_access_request",
@@ -114,7 +114,7 @@ export const dataAccessRequest = mysqlTable(
     index("dar_user_idx").on(table.userId),
     index("dar_verifier_idx").on(table.verifierId),
     index("dar_status_idx").on(table.status),
-  ]
+  ],
 );
 
 export const accessLog = mysqlTable(
@@ -138,7 +138,7 @@ export const accessLog = mysqlTable(
     index("al_user_idx").on(table.userId),
     index("al_verifier_idx").on(table.verifierId),
     index("al_timestamp_idx").on(table.accessTimestamp),
-  ]
+  ],
 );
 export const qrSession = mysqlTable(
   "qr_session",
@@ -150,7 +150,7 @@ export const qrSession = mysqlTable(
     qrToken: varchar("qr_token", { length: 128 }).unique().notNull(),
     verifierId: varchar("verifier_id", { length: 255 }).references(
       () => verificationRequest.id,
-      { onDelete: "cascade" }
+      { onDelete: "cascade" },
     ),
     requestedFields: json("requested_fields").notNull(),
     status: mysqlEnum("status", [
@@ -167,7 +167,7 @@ export const qrSession = mysqlTable(
     uniqueIndex("qr_token_idx").on(table.qrToken),
     index("qr_user_idx").on(table.userId),
     index("qr_status_idx").on(table.status),
-  ]
+  ],
 );
 
 export const systemAuditTrail = mysqlTable(
@@ -183,7 +183,7 @@ export const systemAuditTrail = mysqlTable(
       .references(() => admin.id, { onDelete: "cascade" }),
     verifierId: varchar("verifier_id", { length: 255 }).references(
       () => verificationRequest.id,
-      { onDelete: "cascade" }
+      { onDelete: "cascade" },
     ),
     description: text("description").notNull(),
     ipAddress: varchar("ip_address", { length: 45 }),
@@ -195,7 +195,7 @@ export const systemAuditTrail = mysqlTable(
     index("audit_action_idx").on(table.actionType),
     index("audit_user_idx").on(table.userId),
     index("audit_created_idx").on(table.createdAt),
-  ]
+  ],
 );
 
 export const userRelations = relations(user, ({ one, many }) => ({
@@ -230,7 +230,7 @@ export const thirdPartyVerifierRelations = relations(
     accessLogs: many(accessLog),
     qrSessions: many(qrSession),
     auditTrails: many(systemAuditTrail),
-  })
+  }),
 );
 
 export const verificationRequestRelations = relations(
@@ -244,7 +244,7 @@ export const verificationRequestRelations = relations(
       fields: [verificationRequest.adminId],
       references: [admin.id],
     }),
-  })
+  }),
 );
 
 export const dataAccessRequestRelations = relations(
@@ -259,7 +259,7 @@ export const dataAccessRequestRelations = relations(
       references: [thirdPartyVerifier.id],
     }),
     accessLogs: many(accessLog),
-  })
+  }),
 );
 
 export const accessLogRelations = relations(accessLog, ({ one }) => ({
@@ -297,7 +297,7 @@ export const systemAuditTrailRelations = relations(
       fields: [systemAuditTrail.verifierId],
       references: [thirdPartyVerifier.id],
     }),
-  })
+  }),
 );
 
 export const ktpBlockchainTables = {

@@ -15,7 +15,9 @@ export function Toaster() {
     <div class="pointer-events-none fixed top-4 left-1/2 z-[100] flex w-full max-w-sm -translate-x-1/2 flex-col gap-2 px-4">
       <For each={toasts()}>
         {(t) => (
-          <div class={`pointer-events-auto flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg ${styles[t.kind]}`}>
+          <div
+            class={`pointer-events-auto flex items-center gap-2 rounded-lg border px-4 py-3 text-sm shadow-lg ${styles[t.kind]}`}
+          >
             <Show when={t.kind === 'success'}>
               <Icon icon={CircleCheck} class="size-4 shrink-0" />
             </Show>

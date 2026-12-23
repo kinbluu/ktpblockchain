@@ -3,7 +3,7 @@ import { lazy } from "react";
 
 const TextField = lazy(() => import("@/components/form/text-field"));
 const DatePickerField = lazy(
-  () => import("@/components/form/datepicker-field")
+  () => import("@/components/form/datepicker-field"),
 );
 const SelectField = lazy(() => import("@/components/form/select-field"));
 const TextareaField = lazy(() => import("@/components/form/textarea-field"));

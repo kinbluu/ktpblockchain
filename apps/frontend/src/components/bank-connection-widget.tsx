@@ -1,5 +1,12 @@
 import { Show } from 'solid-js';
-import { Building2, ArrowRight, CircleCheck as CheckCircle2, AlertTriangle, ShieldCheck, ChevronRight } from 'lucide';
+import {
+  Building2,
+  ArrowRight,
+  CircleCheck as CheckCircle2,
+  AlertTriangle,
+  ShieldCheck,
+  ChevronRight,
+} from 'lucide';
 import { Icon } from '@/lib/icon';
 
 type ConnectionStatus = 'disconnected' | 'connected' | 'incomplete';
@@ -63,7 +70,9 @@ export function BankConnectionWidget(props: {
                 </div>
               </div>
               <div>
-                <p class="text-[10px] text-gray-500 uppercase tracking-wide font-medium">Linked Account</p>
+                <p class="text-[10px] text-gray-500 uppercase tracking-wide font-medium">
+                  Linked Account
+                </p>
                 <h3 class="text-sm font-bold text-gray-900">{bankName()}</h3>
               </div>
             </div>

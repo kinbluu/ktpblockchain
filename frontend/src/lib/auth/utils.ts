@@ -1,5 +1,5 @@
 export function getDashboardPathByRole(
-  role: string | null | undefined
+  role: string | null | undefined,
 ): string {
   const normalizedRole = role?.toLowerCase()?.trim();
 
@@ -16,7 +16,7 @@ export function isAdmin(role: string | null | undefined): boolean {
 }
 
 export function isAuthenticated(
-  user: { user: { id: string } } | null | undefined
+  user: { user: { id: string } } | null | undefined,
 ): boolean {
   return !!user?.user?.id;
 }

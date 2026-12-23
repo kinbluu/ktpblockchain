@@ -1,6 +1,6 @@
-import z from "zod";
+import z from 'zod';
 
-export type TxType = "ALL" | "STORE" | "CONSENT" | "VERIFY";
+export type TxType = 'ALL' | 'STORE' | 'CONSENT' | 'VERIFY';
 
 export type TxItem = {
   hash: string;

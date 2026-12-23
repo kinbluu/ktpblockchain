@@ -2,7 +2,10 @@ import type { JSX } from '@solidjs/web';
 import { omit } from 'solid-js';
 import { cn } from '@/lib/utils';
 
-type TProps<T extends HTMLElement = HTMLElement> = JSX.HTMLAttributes<T> & { class?: string; children?: JSX.Element };
+type TProps<T extends HTMLElement = HTMLElement> = JSX.HTMLAttributes<T> & {
+  class?: string;
+  children?: JSX.Element;
+};
 
 export function Table(props: TProps<HTMLTableElement>) {
   const rest = omit(props, 'class');
@@ -19,11 +22,7 @@ export function TableHeader(props: TProps<HTMLTableSectionElement>) {
 export function TableBody(props: TProps<HTMLTableSectionElement>) {
   const rest = omit(props, 'class');
   return (
-    <tbody
-      data-slot="table-body"
-      class={cn('[&_tr:last-child]:border-0', props.class)}
-      {...rest}
-    />
+    <tbody data-slot="table-body" class={cn('[&_tr:last-child]:border-0', props.class)} {...rest} />
   );
 }
 export function TableFooter(props: TProps<HTMLTableSectionElement>) {
@@ -41,12 +40,17 @@ export function TableRow(props: TProps<HTMLTableRowElement>) {
   return (
     <tr
       data-slot="table-row"
-      class={cn('hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors', props.class)}
+      class={cn(
+        'hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors',
+        props.class,
+      )}
       {...rest}
     />
   );
 }
-export function TableHead(props: JSX.ThHTMLAttributes<HTMLTableCellElement> & { class?: string; children?: JSX.Element }) {
+export function TableHead(
+  props: JSX.ThHTMLAttributes<HTMLTableCellElement> & { class?: string; children?: JSX.Element },
+) {
   const rest = omit(props, 'class');
   return (
     <th
@@ -59,7 +63,9 @@ export function TableHead(props: JSX.ThHTMLAttributes<HTMLTableCellElement> & { 
     />
   );
 }
-export function TableCell(props: JSX.TdHTMLAttributes<HTMLTableCellElement> & { class?: string; children?: JSX.Element }) {
+export function TableCell(
+  props: JSX.TdHTMLAttributes<HTMLTableCellElement> & { class?: string; children?: JSX.Element },
+) {
   const rest = omit(props, 'class');
   return (
     <td
@@ -75,6 +81,10 @@ export function TableCell(props: JSX.TdHTMLAttributes<HTMLTableCellElement> & { 
 export function TableCaption(props: TProps<HTMLTableCaptionElement>) {
   const rest = omit(props, 'class');
   return (
-    <caption data-slot="table-caption" class={cn('text-muted-foreground mt-4 text-sm', props.class)} {...rest} />
+    <caption
+      data-slot="table-caption"
+      class={cn('text-muted-foreground mt-4 text-sm', props.class)}
+      {...rest}
+    />
   );
 }

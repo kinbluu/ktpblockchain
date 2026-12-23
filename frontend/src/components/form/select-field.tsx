@@ -33,13 +33,13 @@ const SelectField = forwardRef<HTMLButtonElement, SelectFieldProps>(
       disabled,
       placeholder,
     },
-    ref
+    ref,
   ) => {
     const field = useFieldContext<string>();
 
     const isInvalid = useMemo(
       () => field.state.meta.isTouched && !field.state.meta.isValid,
-      [field.state.meta.isTouched, field.state.meta.isValid]
+      [field.state.meta.isTouched, field.state.meta.isValid],
     );
 
     const errorMessage = error || field.state.meta.errors?.[0]?.message;
@@ -77,7 +77,7 @@ const SelectField = forwardRef<HTMLButtonElement, SelectFieldProps>(
             aria-required={required}
             aria-describedby={cn(
               description && `${field.name}-description`,
-              (isInvalid || errorMessage) && `${field.name}-error`
+              (isInvalid || errorMessage) && `${field.name}-error`,
             )}
             className={cn(isInvalid && "border-destructive")}
           >
@@ -106,7 +106,7 @@ const SelectField = forwardRef<HTMLButtonElement, SelectFieldProps>(
         )}
       </Field>
     );
-  }
+  },
 );
 
 SelectField.displayName = "SelectField";

@@ -9,11 +9,10 @@ import { useFieldContext } from "@/hooks/form";
 import { forwardRef, useMemo } from "react";
 import { cn } from "@/lib/utils";
 
-export interface TextFieldProps
-  extends Omit<
-    React.ComponentPropsWithoutRef<"input">,
-    "value" | "onChange" | "onBlur" | "name" | "id"
-  > {
+export interface TextFieldProps extends Omit<
+  React.ComponentPropsWithoutRef<"input">,
+  "value" | "onChange" | "onBlur" | "name" | "id"
+> {
   label: string;
   description?: string;
   required?: boolean;
@@ -38,13 +37,13 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
       onChange,
       ...props
     },
-    ref
+    ref,
   ) => {
     const field = useFieldContext<string>();
 
     const isInvalid = useMemo(
       () => field.state.meta.isTouched && !field.state.meta.isValid,
-      [field.state.meta.isTouched, field.state.meta.isValid]
+      [field.state.meta.isTouched, field.state.meta.isValid],
     );
 
     const errorMessage = error || field.state.meta.errors?.[0]?.message;
@@ -88,7 +87,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
           aria-required={required}
           aria-describedby={cn(
             description && `${field.name}-description`,
-            (isInvalid || errorMessage) && `${field.name}-error`
+            (isInvalid || errorMessage) && `${field.name}-error`,
           )}
           autoComplete={props.autoComplete ?? "off"}
           className={cn(isInvalid && "border-destructive", className)}
@@ -108,7 +107,7 @@ const TextField = forwardRef<HTMLInputElement, TextFieldProps>(
         )}
       </Field>
     );
-  }
+  },
 );
 
 TextField.displayName = "TextField";

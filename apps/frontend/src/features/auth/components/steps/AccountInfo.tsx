@@ -36,7 +36,13 @@ export function AccountInfoFields(props: { form: FormApi }) {
           onBlur={() => void checkUsername()}
         />
         <TextField form={props.form} name="email" label="Email" placeholder="Email" />
-        <TextField form={props.form} name="password" label="Password" placeholder="Password" type="password" />
+        <TextField
+          form={props.form}
+          name="password"
+          label="Password"
+          placeholder="Password"
+          type="password"
+        />
         <TextField
           form={props.form}
           name="confirm_password"

@@ -2,7 +2,7 @@ import { DataAccessActivity } from "@/features/dashboard/user/components/data-ac
 import { createFileRoute } from "@tanstack/react-router";
 
 export const Route = createFileRoute(
-  "/(authenticated)/dashboard/activity-monitoring"
+  "/(authenticated)/dashboard/activity-monitoring",
 )({
   component: RouteComponent,
 });

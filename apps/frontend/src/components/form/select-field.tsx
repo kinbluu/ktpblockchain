@@ -46,7 +46,9 @@ export function SelectField(props: {
             error() && 'border-destructive',
           )}
         >
-          <span class="line-clamp-1 flex items-center gap-2">{selected()?.label ?? placeholder()}</span>
+          <span class="line-clamp-1 flex items-center gap-2">
+            {selected()?.label ?? placeholder()}
+          </span>
           <Icon icon={ChevronDown} class="size-4 opacity-50" />
         </button>
         <Show when={open()}>
@@ -63,7 +65,9 @@ export function SelectField(props: {
                 >
                   {item.label}
                   <Show when={item.value === value()}>
-                    <span class="absolute right-2 flex size-3.5 items-center justify-center">✓</span>
+                    <span class="absolute right-2 flex size-3.5 items-center justify-center">
+                      ✓
+                    </span>
                   </Show>
                 </button>
               )}

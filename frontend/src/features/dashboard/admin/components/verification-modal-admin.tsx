@@ -25,7 +25,7 @@ interface ModalProps {
   onComplete: (
     id: string,
     status: "VERIFIED" | "REJECTED",
-    txHash?: string
+    txHash?: string,
   ) => void;
 }
 

@@ -51,7 +51,9 @@ export function AddressCard(props: { address: PersonalInfoSchema }) {
           </div>
 
           <div class="pt-4 border-t border-gray-200">
-            <p class="text-xs text-gray-500 italic">Data yang digunakan untuk korespondensi resmi.</p>
+            <p class="text-xs text-gray-500 italic">
+              Data yang digunakan untuk korespondensi resmi.
+            </p>
           </div>
         </div>
 
@@ -63,9 +65,24 @@ export function AddressCard(props: { address: PersonalInfoSchema }) {
             </div>
             <div class="absolute inset-0 opacity-20">
               <svg class="w-full h-full" viewBox="0 0 100 100">
-                <path d="M 20 50 Q 40 20, 60 50 T 100 50" stroke="#94a3b8" stroke-width="0.5" fill="none" />
-                <path d="M 10 70 Q 30 60, 50 70 T 90 70" stroke="#94a3b8" stroke-width="0.5" fill="none" />
-                <path d="M 30 30 L 70 30 L 70 70 L 30 70 Z" stroke="#94a3b8" stroke-width="0.5" fill="none" />
+                <path
+                  d="M 20 50 Q 40 20, 60 50 T 100 50"
+                  stroke="#94a3b8"
+                  stroke-width="0.5"
+                  fill="none"
+                />
+                <path
+                  d="M 10 70 Q 30 60, 50 70 T 90 70"
+                  stroke="#94a3b8"
+                  stroke-width="0.5"
+                  fill="none"
+                />
+                <path
+                  d="M 30 30 L 70 30 L 70 70 L 30 70 Z"
+                  stroke="#94a3b8"
+                  stroke-width="0.5"
+                  fill="none"
+                />
               </svg>
             </div>
             <div class="absolute top-2 left-2 bg-white px-2 py-1 rounded shadow-sm">

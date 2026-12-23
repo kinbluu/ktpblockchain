@@ -2,21 +2,21 @@ export async function resizeAndCropImage(
   file: File,
   name: string,
   size: number,
-  extension: string
+  extension: string,
 ): Promise<File> {
   const image = await loadImage(file);
-  const canvas = document.createElement("canvas");
+  const canvas = document.createElement('canvas');
 
   canvas.width = canvas.height = size;
 
-  const ctx = canvas.getContext("2d");
+  const ctx = canvas.getContext('2d');
   const minEdge = Math.min(image.width, image.height);
   const x = (image.width - minEdge) / 2;
   const y = (image.height - minEdge) / 2;
 
   ctx?.drawImage(image, x, y, minEdge, minEdge, 0, 0, size, size);
   const resizedImageBlob = await new Promise<Blob | null>((resolve) => {
-    canvas.toBlob((blob) => resolve(blob), "image/" + extension);
+    canvas.toBlob((blob) => resolve(blob), 'image/' + extension);
   });
 
   return new File([resizedImageBlob as BlobPart], `${name}.${extension}`, {
