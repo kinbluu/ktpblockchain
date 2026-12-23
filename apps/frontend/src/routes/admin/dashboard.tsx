@@ -20,20 +20,15 @@ export default function AdminDashboardLayout(props: { children?: JSX.Element }) 
 
   return (
     <Show when={isAdmin(auth.session()?.user.role)}>
-      <div class="p-6 space-y-6 bg-slate-50/50 min-h-screen">
-        <SidebarAdmin>
-          <div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <SidebarTrigger class="md:hidden" />
-            <div>
-              <h1 class="text-3xl font-bold tracking-tight text-slate-900">Dashboard Verifikasi</h1>
-              <p class="text-muted-foreground">
-                Portal Admin Dukcapil - Validasi Identitas On-Chain
-              </p>
-            </div>
+      <SidebarAdmin>
+        <header class="sticky top-0 z-30 border-b bg-card">
+          <div class="mx-auto flex h-17 max-w-7xl items-center gap-3 px-4 sm:px-6 lg:px-8">
+            <SidebarTrigger class="-ml-3" />
+            <span class="border-l pl-4 text-sm font-semibold">Portal Admin Dukcapil</span>
           </div>
-          {props.children}
-        </SidebarAdmin>
-      </div>
+        </header>
+        <div class="mx-auto w-full max-w-7xl p-4 sm:p-6 lg:p-8">{props.children}</div>
+      </SidebarAdmin>
     </Show>
   );
 }

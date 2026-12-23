@@ -34,9 +34,10 @@ export default function DashboardIndex() {
   };
 
   return (
-    <div class="space-y-5">
-      <Title>Dashboard - E - KTP Blockchain</Title>
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2 sm:gap-6">
+    <div class="@container space-y-5 sm:space-y-6">
+      <Title>Dashboard - Digital ID Blockchain</Title>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Ringkasan identitas</h1>
+      <div class="grid grid-cols-2 gap-3 @4xl:grid-cols-4 sm:gap-4">
         <StatsCard
           title="Total Akses"
           value={accessLogs.length}
@@ -64,18 +65,12 @@ export default function DashboardIndex() {
           color="green"
         />
       </div>
-      <div class="grid grid-cols-1 gap-5">
-        <div class="md:col-span-2">
-          <ProfileCardUser personal_info={data_ktp()} user={user()} />
-        </div>
-        <div class="md:col-span-2">
-          <AccessHistoryUser logs={accessLogs} />
-        </div>
+      <div class="grid grid-cols-1 gap-5 @4xl:grid-cols-[2fr_3fr]">
+        <ProfileCardUser personal_info={data_ktp()} user={user()} />
+        <AccessHistoryUser logs={accessLogs} />
       </div>
-      <div class="grid grid-cols-1 gap-4">
-        <ActiveConsentsUser consents={consents()} onRevoke={setSelectedConsentId} />
-        <BlockchainTraceTool />
-      </div>
+      <ActiveConsentsUser consents={consents()} onRevoke={setSelectedConsentId} />
+      <BlockchainTraceTool />
 
       <DeleteConsenst
         isOpen={selectedConsentId() !== null}

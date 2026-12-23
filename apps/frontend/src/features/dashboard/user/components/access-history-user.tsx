@@ -62,8 +62,8 @@ const formatDate = (dateString: string) => {
 
 export function AccessHistoryUser(props: { logs: AccessLog[] }) {
   return (
-    <Card class="shadow-md border-slate-200">
-      <CardHeader>
+    <Card class="min-w-0 gap-3 shadow-xs">
+      <CardHeader class="block px-4 sm:px-6">
         <div class="flex items-start justify-between">
           <div>
             <CardTitle class="text-lg">Riwayat Akses</CardTitle>
@@ -74,14 +74,15 @@ export function AccessHistoryUser(props: { logs: AccessLog[] }) {
           <Button
             variant="ghost"
             size="sm"
-            class="text-blue-600 hover:text-blue-700 hover:bg-blue-50"
+            href="/dashboard/activity-monitoring"
+            class="text-primary hover:bg-blue-50"
           >
             Lihat Semua
           </Button>
         </div>
       </CardHeader>
 
-      <CardContent>
+      <CardContent class="px-4 sm:px-6">
         <div class="space-y-3">
           <ScrollArea class="h-75 rounded-md">
             <Show
@@ -95,20 +96,20 @@ export function AccessHistoryUser(props: { logs: AccessLog[] }) {
             >
               <For each={props.logs}>
                 {(log) => (
-                  <div class="border border-slate-200 rounded-lg p-4 hover:border-blue-200 hover:bg-blue-50/30 transition-all mb-3">
-                    <div class="flex items-start justify-between mb-3">
+                  <div class="border-b py-4 pr-2 last:border-0">
+                    <div class="mb-3 flex flex-wrap items-start justify-between gap-2">
                       <div class="flex items-start space-x-3 flex-1 min-w-0">
                         <div class="shrink-0 w-10 h-10 bg-slate-100 rounded-lg flex items-center justify-center">
                           <Icon icon={Building2} class="w-5 h-5 text-slate-600" />
                         </div>
                         <div class="flex-1 min-w-0">
-                          <h4 class="text-sm font-semibold text-slate-900 truncate">
+                          <h4 class="text-sm font-semibold wrap-anywhere">
                             {log.accessor_name}
                           </h4>
                           <p class="text-xs text-slate-500">{log.accessor_type}</p>
                         </div>
                       </div>
-                      <div class="flex items-center space-x-2 shrink-0">
+                      <div class="flex items-center space-x-2 shrink-0 max-sm:[&>svg]:hidden">
                         {getStatusIcon(log.status)}
                         <span
                           class={cn(
@@ -121,7 +122,7 @@ export function AccessHistoryUser(props: { logs: AccessLog[] }) {
                       </div>
                     </div>
 
-                    <div class="space-y-2 ml-13 text-xs">
+                    <div class="space-y-1.5 sm:ml-13 text-xs wrap-anywhere">
                       <div class="flex items-start gap-2">
                         <span class="text-slate-500 font-medium min-w-fit">Data diakses:</span>
                         <span class="font-medium text-slate-900">{log.data_accessed}</span>

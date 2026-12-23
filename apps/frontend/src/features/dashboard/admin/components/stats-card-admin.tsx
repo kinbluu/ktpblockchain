@@ -4,13 +4,13 @@ import { Card, CardContent } from '@/components/ui/card';
 
 export function StatsCardAdmin(props: { title: string; value: number; icon: JSX.Element }) {
   return (
-    <Card>
-      <CardContent class="p-6 flex items-center justify-between">
-        <div class="space-y-1">
-          <p class="text-sm font-medium text-muted-foreground">{props.title}</p>
-          <p class="text-2xl font-bold">{props.value}</p>
+    <Card class="py-4 shadow-xs @2xl:py-5">
+      <CardContent class="flex flex-1 flex-col gap-2 px-1 text-center @2xl:px-5 @2xl:text-left">
+        <div class="flex flex-col items-center justify-between gap-2 @2xl:flex-row-reverse">
+          <div class="grid size-9 shrink-0 place-items-center rounded-xl bg-slate-50 [&>svg]:size-5">{props.icon}</div>
+          <p class="text-xs font-medium text-muted-foreground @2xl:text-sm">{props.title}</p>
         </div>
-        <div class="p-3 bg-slate-100 rounded-full">{props.icon}</div>
+        <p class="mt-auto text-2xl font-bold tracking-tight tabular-nums @2xl:text-3xl">{props.value}</p>
       </CardContent>
     </Card>
   );
@@ -22,6 +22,12 @@ const styles: Record<string, string> = {
   REJECTED: 'bg-red-100 text-red-700 hover:bg-red-100',
 };
 
+const labels: Record<string, string> = {
+  PENDING: 'Menunggu',
+  VERIFIED: 'Terverifikasi',
+  REJECTED: 'Ditolak',
+};
+
 export function StatusBadgeAdmin(props: { status: string }) {
-  return <Badge class={styles[props.status] || ''}>{props.status}</Badge>;
+  return <Badge class={styles[props.status] || ''}>{labels[props.status] ?? props.status}</Badge>;
 }

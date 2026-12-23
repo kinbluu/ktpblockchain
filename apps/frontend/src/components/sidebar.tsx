@@ -63,7 +63,7 @@ export function Sidebar(props: { title: string; items: MenuItem[]; children?: JS
     <SidebarContext value={{ toggle, expanded: () => (mobile() ? mobileOpen() : !collapsed()) }}>
       <div
         class="flex min-h-svh w-full"
-        style={{ '--sidebar-width': collapsed() ? '3rem' : '16rem' }}
+        style={{ '--sidebar-width': collapsed() ? '4.5rem' : '15rem' }}
       >
         <div class="hidden shrink-0 transition-[width] duration-300 md:block md:w-(--sidebar-width)" />
         <Show when={mobileOpen()}>
@@ -78,13 +78,13 @@ export function Sidebar(props: { title: string; items: MenuItem[]; children?: JS
             mobileOpen() ? 'flex' : 'hidden',
           )}
         >
-          <div class="flex items-center gap-3 p-2">
-            <div class="flex size-8 shrink-0 items-center justify-center rounded-lg bg-primary">
+          <div class="flex h-17 items-center gap-3 border-b px-4">
+            <div class="flex size-10 shrink-0 items-center justify-center rounded-xl bg-primary">
               <Icon icon={Shield} class="size-6 text-white" />
             </div>
             <div class="min-w-0 flex-1 md:group-data-[collapsible=icon]:hidden">
-              <h1 class="truncate text-xl font-bold text-slate-900">{props.title}</h1>
-              <p class="truncate text-xs text-slate-500">Sistem Identitas</p>
+              <p class="truncate font-bold tracking-tight">{props.title}</p>
+              <p class="truncate text-xs text-muted-foreground">Digital ID Blockchain</p>
             </div>
             <button
               ref={(element) => {
@@ -98,11 +98,8 @@ export function Sidebar(props: { title: string; items: MenuItem[]; children?: JS
               <Icon icon={X} class="size-4" />
             </button>
           </div>
-          <nav class="min-h-0 flex-1 overflow-auto p-2 md:group-data-[collapsible=icon]:overflow-hidden">
-            <div class="text-sidebar-foreground/70 flex h-8 items-center px-2 text-xs font-medium transition-[margin,opacity] duration-300 ease-linear md:group-data-[collapsible=icon]:-mt-8 md:group-data-[collapsible=icon]:opacity-0">
-              Menu Item
-            </div>
-            <ul class="flex flex-col gap-1">
+          <nav aria-label="Menu utama" class="min-h-0 flex-1 overflow-auto px-3 py-6">
+            <ul class="flex flex-col gap-1.5">
               <For each={props.items}>
                 {(item) => (
                   <li>
@@ -110,10 +107,10 @@ export function Sidebar(props: { title: string; items: MenuItem[]; children?: JS
                       href={item.to}
                       aria-current={location.pathname === item.to ? 'page' : undefined}
                       title={item.label}
-                      class="flex h-8 w-full items-center gap-2 overflow-hidden rounded-md p-2 text-sm outline-hidden ring-sidebar-ring hover:bg-sidebar-accent hover:text-sidebar-accent-foreground focus-visible:ring-2 aria-[current=page]:bg-sidebar-accent aria-[current=page]:font-medium aria-[current=page]:text-sidebar-accent-foreground md:group-data-[collapsible=icon]:size-8"
+                      class="flex h-11 items-center gap-3 rounded-lg px-3 text-sm font-medium text-muted-foreground hover:bg-muted focus-visible:ring-2 aria-[current=page]:bg-primary/10 aria-[current=page]:font-semibold aria-[current=page]:text-primary md:group-data-[collapsible=icon]:justify-center"
                       onClick={closeMobile}
                     >
-                      <Icon icon={item.icon} class="size-4 shrink-0" />
+                      <Icon icon={item.icon} class="size-5 shrink-0" />
                       <span class="truncate md:group-data-[collapsible=icon]:sr-only">
                         {item.label}
                       </span>
@@ -123,13 +120,13 @@ export function Sidebar(props: { title: string; items: MenuItem[]; children?: JS
               </For>
             </ul>
           </nav>
-          <div class="p-2">
+          <div class="border-t p-3 md:group-data-[collapsible=icon]:p-5">
             <Show when={!mobile() || mobileOpen()}>
               <UserMenu onSelect={closeMobile} />
             </Show>
           </div>
         </aside>
-        <main inert={mobileOpen()} class="bg-background relative flex min-w-0 flex-1 flex-col">
+        <main inert={mobileOpen()} class="bg-slate-50 relative flex min-w-0 flex-1 flex-col">
           {props.children}
         </main>
       </div>
@@ -145,7 +142,7 @@ export function SidebarTrigger(props: { class?: string }) {
       variant="ghost"
       size="icon"
       aria-expanded={ctx.expanded() ? 'true' : 'false'}
-      class={cn('size-7', props.class)}
+      class={cn('size-11', props.class)}
       onClick={ctx.toggle}
     >
       <Icon icon={PanelLeft} />

@@ -35,8 +35,8 @@ export function ActiveConsentsUser(props: {
   const activeConsents = () => props.consents.filter((c) => c.status === 'active');
 
   return (
-    <Card class="shadow-md border-slate-200">
-      <CardHeader class="pb-4">
+    <Card class="gap-4 shadow-xs">
+      <CardHeader class="block px-4 sm:px-6">
         <div class="flex items-center justify-between">
           <div>
             <CardTitle class="text-lg">Persetujuan Aktif</CardTitle>
@@ -49,7 +49,7 @@ export function ActiveConsentsUser(props: {
         </div>
       </CardHeader>
 
-      <CardContent class="space-y-4">
+      <CardContent class="space-y-4 px-4 sm:px-6">
         <Show
           when={activeConsents().length > 0}
           fallback={
@@ -59,20 +59,20 @@ export function ActiveConsentsUser(props: {
             </div>
           }
         >
-          <ScrollArea class="h-100 rounded-md">
-            <div class="space-y-4">
+          <ScrollArea class="[&>div]:max-h-100">
+            <div class="grid grid-cols-1 gap-4 @4xl:grid-cols-2">
               <For each={activeConsents()}>
                 {(consent) => {
                   const expiryStatus = () => getExpiryStatus(consent.expires_at);
                   return (
-                    <div class="border border-slate-200 rounded-lg p-5 hover:border-blue-200 hover:shadow-sm transition-all">
+                    <div class="min-w-0 rounded-xl border p-3 sm:p-5">
                       <div class="flex items-start justify-between mb-4">
                         <div class="flex items-start space-x-3 flex-1 min-w-0">
                           <div class="shrink-0 w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
                             <Icon icon={Building2} class="w-6 h-6 text-blue-600" />
                           </div>
                           <div class="flex-1 min-w-0">
-                            <h4 class="text-base font-semibold text-slate-900 truncate">
+                            <h4 class="text-sm font-semibold wrap-anywhere sm:text-base">
                               {consent.organization}
                             </h4>
                             <p class="text-sm text-slate-500">{consent.organization_type}</p>
@@ -82,14 +82,15 @@ export function ActiveConsentsUser(props: {
                           onClick={() => props.onRevoke(consent.id)}
                           variant="ghost"
                           size="icon"
-                          class="shrink-0 text-slate-400 hover:text-red-600 hover:bg-red-50"
+                          class="shrink-0 text-muted-foreground hover:text-red-600 hover:bg-red-50"
+                          aria-label={'Cabut persetujuan ' + consent.organization}
                           title="Cabut persetujuan"
                         >
                           <Icon icon={X} class="w-5 h-5" />
                         </Button>
                       </div>
 
-                      <div class="space-y-3 ml-15">
+                      <div class="space-y-3">
                         <div>
                           <p class="text-xs text-slate-500 mb-2 font-medium">
                             Data yang dibagikan:
@@ -110,7 +111,7 @@ export function ActiveConsentsUser(props: {
                           <p class="text-sm text-slate-700">{consent.purpose}</p>
                         </div>
 
-                        <div class="flex items-center justify-between pt-3 border-t border-slate-100">
+                        <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t">
                           <div class="flex items-center space-x-2 text-xs text-slate-500">
                             <Icon icon={Calendar} class="w-4 h-4 shrink-0" />
                             <span>Diberikan: {formatDate(consent.granted_at)}</span>

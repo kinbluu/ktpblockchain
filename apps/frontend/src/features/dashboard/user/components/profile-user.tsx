@@ -3,19 +3,26 @@ import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Separator } from '@/components/ui/separator';
-import { User as UserIcon, MapPin, Phone, Mail } from 'lucide';
+import { User as UserIcon, MapPin, Map, Mail } from 'lucide';
 import { Icon } from '@/lib/icon';
 import type { ProfileCardProps } from '../types/user-types';
 
 export function ProfileCardUser(props: ProfileCardProps) {
   const info = () => props.personal_info;
   const status = () => String(info()?.status ?? '').toLowerCase();
-  const statusLabel = () => (status() ? status().charAt(0).toUpperCase() + status().slice(1) : '');
+  const statusLabel = () => {
+    switch (status()) {
+      case 'verified': return 'Terverifikasi';
+      case 'pending': return 'Menunggu';
+      case 'rejected': return 'Ditolak';
+      default: return info()?.status || 'Status belum tersedia';
+    }
+  };
 
   return (
-    <Card class="shadow-md border-slate-200">
-      <CardHeader class="pb-4">
-        <div class="flex items-start justify-between">
+    <Card class="min-w-0 gap-4 shadow-xs">
+      <CardHeader class="block px-4 sm:px-6">
+        <div class="flex items-center justify-between gap-2">
           <CardTitle class="text-lg">Profil Pengguna</CardTitle>
           <Button
             variant="ghost"
@@ -23,17 +30,17 @@ export function ProfileCardUser(props: ProfileCardProps) {
             class="text-primary hover:text-primary hover:bg-blue-50"
             href="/dashboard/edit-profile"
           >
-            Edit Profile
+            Edit profil
           </Button>
         </div>
       </CardHeader>
 
-      <CardContent>
-        <div class="flex items-center space-x-4 mb-6 pb-6">
-          <div class="shrink-0 w-20 h-20 bg-primary rounded-full flex items-center justify-center overflow-hidden shadow-md">
+      <CardContent class="px-4 sm:px-6">
+        <div class="mb-5 flex items-center gap-4">
+          <div class="grid size-14 shrink-0 place-items-center overflow-hidden rounded-full bg-primary/10">
             <Show
               when={props.user?.image}
-              fallback={<Icon icon={UserIcon} class="w-10 h-10 text-white" />}
+              fallback={<Icon icon={UserIcon} class="size-7 text-primary" />}
             >
               <img
                 src={props.user?.image ?? ''}
@@ -43,20 +50,19 @@ export function ProfileCardUser(props: ProfileCardProps) {
             </Show>
           </div>
           <div class="flex-1 min-w-0">
-            <h4 class="text-xl font-bold text-slate-900">
+            <h4 class="mb-1 wrap-anywhere text-lg font-semibold">
               {props.user?.name || info()?.nama_lengkap || 'User'}
             </h4>
             <p class="text-sm text-slate-500">
-              Status:{' '}
               <Badge
                 class={
                   status() === 'verified'
-                    ? 'bg-green-500 text-white'
+                    ? 'bg-green-100 text-green-700'
                     : status() === 'pending'
-                      ? 'bg-yellow-500 text-white'
+                      ? 'bg-orange-100 text-orange-700'
                       : status() === 'rejected'
-                        ? 'bg-red-500 text-white'
-                        : 'bg-gray-500 text-white'
+                        ? 'bg-red-100 text-red-700'
+                        : 'bg-muted text-muted-foreground'
                 }
                 variant="default"
               >
@@ -79,7 +85,7 @@ export function ProfileCardUser(props: ProfileCardProps) {
             </div>
           </div>
           <div class="flex items-start space-x-3">
-            <Icon icon={Phone} class="shrink-0 w-5 h-5 text-slate-400 mt-0.5" />
+            <Icon icon={Map} class="shrink-0 w-5 h-5 text-slate-400 mt-0.5" />
             <div class="flex-1 min-w-0">
               <p class="text-xs text-slate-500 mb-1">Provinsi</p>
               <p class="text-sm font-medium text-slate-900">

@@ -4,7 +4,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Icon } from '@/lib/icon';
 
 const colorClasses = {
-  blue: 'bg-primary-50 text-blue-600',
+  blue: 'bg-blue-50 text-blue-700',
   green: 'bg-green-50 text-green-600',
   yellow: 'bg-yellow-50 text-yellow-600',
   purple: 'bg-purple-50 text-purple-600',
@@ -19,26 +19,21 @@ export default function StatsCard(props: {
   color?: 'blue' | 'green' | 'yellow' | 'purple';
 }) {
   return (
-    <Card class="shadow-md border-slate-200 hover:shadow-lg transition-all duration-300">
-      <CardContent>
-        <div class="flex items-start justify-between">
-          <div class="flex-1 min-w-0">
-            <p class="text-sm text-slate-500 mb-1 font-medium">{props.title}</p>
-            <p class="text-3xl font-bold text-slate-900">{props.value}</p>
-            {props.trend && (
-              <p
-                class={cn(
-                  'text-sm mt-2 font-semibold',
-                  props.trendUp ? 'text-green-600' : 'text-red-600',
-                )}
-              >
-                {props.trendUp ? '↑' : '↓'} {props.trend}
-              </p>
-            )}
+    <Card class="py-4 shadow-xs sm:py-5">
+      <CardContent class="flex flex-1 flex-col gap-2 px-3 sm:px-5">
+        <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <p class="text-xs font-medium text-muted-foreground @max-xs:min-h-8 sm:text-sm">{props.title}</p>
+          <div class={cn('order-first grid size-9 shrink-0 place-items-center rounded-xl sm:order-last', colorClasses[props.color ?? 'blue'])}>
+            <Icon icon={props.icon} class="size-5" />
           </div>
-          <div class={cn('p-3 rounded-lg shrink-0', colorClasses[props.color ?? 'blue'])}>
-            <Icon icon={props.icon} class="w-6 h-6" />
-          </div>
+        </div>
+        <div class="flex flex-wrap items-center gap-x-3">
+          <p class="text-2xl font-bold tracking-tight tabular-nums sm:text-3xl">{props.value}</p>
+          {props.trend && (
+            <p class={cn('text-xs font-medium', props.trendUp ? 'text-green-700' : 'text-red-700')}>
+              {props.trendUp ? '↑' : '↓'} {props.trend}
+            </p>
+          )}
         </div>
       </CardContent>
     </Card>

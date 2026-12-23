@@ -65,7 +65,7 @@ export function VerificationModal(props: {
 
   return (
     <Dialog open={props.isOpen} onOpenChange={props.onClose}>
-      <DialogContent class="max-w-4xl">
+      <DialogContent class="max-h-[90svh] max-w-4xl overflow-y-auto p-4 wrap-anywhere sm:p-6">
         <DialogHeader>
           <DialogTitle>Tinjau Data Pendaftar</DialogTitle>
           <DialogDescription>
@@ -98,9 +98,8 @@ export function VerificationModal(props: {
             <h4 class="font-semibold flex items-center gap-2 text-sm text-slate-500 uppercase tracking-wider">
               <Icon icon={ShieldAlert} class="h-4 w-4" /> Lampiran Dokumen
             </h4>
-            <div class="border-2 border-dashed rounded-lg h-[250px] flex flex-col items-center justify-center bg-slate-50 text-muted-foreground">
-              <p class="text-sm">Preview Dokumen (Foto/Scan)</p>
-              <p class="text-xs font-mono mt-2 bg-slate-200 px-2 py-1 rounded" />
+            <div class="flex min-h-28 items-center justify-center rounded-lg border border-dashed bg-slate-50 p-4 text-center text-muted-foreground md:min-h-60">
+              <p class="text-sm">Pratinjau dokumen belum tersedia.</p>
             </div>
           </div>
         </div>

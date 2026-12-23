@@ -89,11 +89,11 @@ export function BlockchainTraceTool() {
   const handleCloseModal = () => setSelectedTransaction(null);
 
   return (
-    <Card class="w-full">
-      <CardHeader>
-        <div class="flex items-center justify-between">
+    <Card class="w-full shadow-xs">
+      <CardHeader class="block px-4 sm:px-6">
+        <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <CardTitle class="flex items-center gap-2">
+            <CardTitle class="mb-1 flex items-center gap-2 text-lg">
               <Icon icon={Shield} class="h-5 w-5" />
               Pelacak Blockchain
             </CardTitle>
@@ -113,9 +113,9 @@ export function BlockchainTraceTool() {
         </div>
       </CardHeader>
 
-      <CardContent class="space-y-4">
-        <div class="flex gap-2">
-          <div class="flex-1 relative">
+      <CardContent class="space-y-4 px-4 sm:px-6">
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="relative min-w-48 flex-1">
             <Icon
               icon={Search}
               class="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-500"
@@ -135,8 +135,8 @@ export function BlockchainTraceTool() {
 
         <Show when={privacyMode()}>
           <div class="bg-blue-50 border border-blue-200 rounded-lg p-3">
-            <p class="text-sm text-blue-800 flex items-center gap-2">
-              <Icon icon={Shield} class="h-4 w-4" />
+            <p class="text-sm text-blue-800">
+              <Icon icon={Shield} class="mr-1 inline size-4" />
               <strong>Mode Privasi Aktif:</strong> Informasi sensitif disembunyikan untuk melindungi
               identitas Anda
             </p>
@@ -144,7 +144,7 @@ export function BlockchainTraceTool() {
         </Show>
 
         <Tabs defaultValue="ALL" class="@container w-full">
-          <TabsList class="grid h-auto w-full grid-cols-2 auto-rows-[30px] @xl:grid-cols-4">
+          <TabsList class="grid h-auto w-full grid-cols-2 auto-rows-[40px] @xl:grid-cols-4 [&>button]:whitespace-normal [&>button]:text-xs">
             <TabsTrigger value="ALL">Semua</TabsTrigger>
             <TabsTrigger value="STORE">Penyimpanan Data</TabsTrigger>
             <TabsTrigger value="CONSENT">Persetujuan</TabsTrigger>
@@ -191,7 +191,7 @@ export function BlockchainTraceTool() {
 
         <DetailTransaction tx={selectedTransaction()} onClose={handleCloseModal} />
 
-        <Card class="bg-gray-50">
+        <Card class="bg-slate-50 py-0 shadow-none">
           <CardContent class="p-4">
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div>

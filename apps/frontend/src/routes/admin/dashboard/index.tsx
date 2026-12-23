@@ -71,11 +71,12 @@ export default function AdminDashboardIndex() {
   };
 
   return (
-    <div class="p-6 space-y-6 bg-slate-50/50 min-h-screen">
-      <Title>Dashboard Verifikasi - E - KTP Blockchain</Title>
-      <div class="grid gap-4 md:grid-cols-3">
+    <div class="@container space-y-5 sm:space-y-6">
+      <Title>Verifikasi e-KTP - Digital ID Blockchain</Title>
+      <h1 class="text-2xl font-bold tracking-tight sm:text-3xl">Verifikasi e-KTP</h1>
+      <div class="grid grid-cols-3 gap-2 sm:gap-4">
         <StatsCardAdmin
-          title="Antrian Pending"
+          title="Menunggu"
           value={stats().pending}
           icon={<Icon icon={Clock} class="text-orange-500" />}
         />
@@ -85,31 +86,31 @@ export default function AdminDashboardIndex() {
           icon={<Icon icon={CheckCircle} class="text-green-500" />}
         />
         <StatsCardAdmin
-          title="Total Pendaftar"
+          title="Total pendaftar"
           value={stats().total}
           icon={<Icon icon={Users} class="text-blue-500" />}
         />
       </div>
-      <Card>
-        <CardHeader class="flex flex-row items-center justify-between pb-2">
-          <CardTitle class="text-lg font-medium">Daftar Permohonan E-KTP</CardTitle>
-          <Button animated variant="outline" onClick={() => void refetch()} disabled={isLoading()}>
-            <Icon icon={RefreshCcw} class={['w-4 h-4 mr-2', isLoading() ? 'animate-spin' : '']} />
-            Refresh Data
+      <Card class="gap-0 py-0 shadow-xs">
+        <CardHeader class="flex items-center justify-between gap-2 p-4 sm:px-6">
+          <CardTitle class="text-lg">Daftar permohonan</CardTitle>
+          <Button variant="outline" class="h-10 bg-card" onClick={() => void refetch()} disabled={isLoading()}>
+            <Icon icon={RefreshCcw} class={isLoading() ? 'motion-safe:animate-spin' : ''} />
+            <span class="max-sm:sr-only">Muat ulang</span>
           </Button>
         </CardHeader>
-        <CardContent>
-          <Table>
-            <TableHeader>
+        <CardContent class="border-t px-0">
+          <Table class="@max-3xl:block">
+            <TableHeader class="bg-slate-50 @max-3xl:sr-only">
               <TableRow>
-                <TableHead>Waktu Submit</TableHead>
+                <TableHead class="pl-6">Waktu pengajuan</TableHead>
                 <TableHead>NIK</TableHead>
                 <TableHead>Nama Lengkap</TableHead>
                 <TableHead>Status</TableHead>
-                <TableHead class="text-right">Aksi</TableHead>
+                <TableHead class="pr-6 text-right">Aksi</TableHead>
               </TableRow>
             </TableHeader>
-            <TableBody>
+            <TableBody class="@max-3xl:block @max-3xl:[&_td[colspan]]:block @max-3xl:[&_tr:has(td[colspan])]:block">
               <Show when={isLoading()}>
                 <TableRow>
                   <TableCell colspan={5} class="h-24 text-center">
@@ -122,26 +123,27 @@ export default function AdminDashboardIndex() {
               <Show when={!isLoading()}>
                 <For each={registrants()}>
                   {(row) => (
-                    <TableRow class="hover:bg-slate-50">
-                      <TableCell class="font-mono text-xs">
-                        {new Date(row.createdAt || '2024-01-01').toLocaleString() || '-'}
+                    <TableRow class="@max-3xl:grid @max-3xl:grid-cols-[1fr_auto] @max-3xl:items-center @max-3xl:gap-2 @max-3xl:p-4 @max-3xl:[&>td]:p-0">
+                      <TableCell class="py-4 pl-6 text-xs text-muted-foreground tabular-nums @max-3xl:col-start-1 @max-3xl:row-start-3 @max-3xl:whitespace-normal">
+                        {row.createdAt ? new Date(row.createdAt).toLocaleString('id-ID', { dateStyle: 'medium', timeStyle: 'short' }) : '—'}
                       </TableCell>
-                      <TableCell class="font-medium">{row.nik}</TableCell>
-                      <TableCell>{row.nama_lengkap}</TableCell>
-                      <TableCell>
+                      <TableCell class="tabular-nums @max-3xl:col-span-2 @max-3xl:row-start-2 @max-3xl:text-xs">
+                        <span class="@3xl:hidden">NIK </span>{row.nik}
+                      </TableCell>
+                      <TableCell class="font-semibold whitespace-normal wrap-anywhere @max-3xl:col-start-1 @max-3xl:row-start-1">{row.nama_lengkap}</TableCell>
+                      <TableCell class="@max-3xl:col-start-2 @max-3xl:row-start-1 @max-3xl:text-right">
                         <StatusBadgeAdmin status={row.status ?? ''} />
                       </TableCell>
-                      <TableCell class="text-right">
+                      <TableCell class="pr-6 text-right @max-3xl:col-start-2 @max-3xl:row-start-3">
                         <Show
                           when={row.status === 'PENDING'}
                           fallback={<span class="text-xs text-muted-foreground">Selesai</span>}
                         >
                           <Button
-                            animated
-                            size="sm"
+                            class="h-10 @3xl:h-9"
                             onClick={() => setSelectedRegistrant({ data: row, id: row.id })}
                           >
-                            Tinjau Data
+                            Tinjau
                           </Button>
                         </Show>
                       </TableCell>
