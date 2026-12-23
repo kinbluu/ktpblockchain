@@ -1,4 +1,4 @@
-import { Show } from 'solid-js';
+import { Show, createMemo } from 'solid-js';
 import { Title } from '@solidjs/meta';
 import { Button } from '@/components/ui/button';
 import { IdentityDocumentCard } from '@/features/dashboard/user/components/document/identity-card-document';
@@ -14,7 +14,7 @@ export default function DokumentWallet() {
   const user = () => auth.session()?.user;
   const ktpRecord = createKtpData(() => user()?.id);
 
-  const documents = (): DocumentData | undefined => {
+  const document = createMemo((): DocumentData | undefined => {
     const record = ktpRecord();
     if (!record) return undefined;
     let raw: unknown = record.metadata ?? {};
@@ -41,7 +41,7 @@ export default function DokumentWallet() {
       number: metadata.nik || '---',
       color: colorTheme,
     };
-  };
+  });
 
   return (
     <div class="space-y-6">
@@ -53,11 +53,11 @@ export default function DokumentWallet() {
             Dokumen resmi Anda yang tersimpan aman di jaringan Blockchain.
           </p>
         </div>
-        <Button>+ Tambah Dokumen</Button>
+        <Button animated>+ Tambah Dokumen</Button>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
-        <Show when={documents()}>{(doc) => <IdentityDocumentCard doc={doc()} />}</Show>
+        <Show when={document()}>{(doc) => <IdentityDocumentCard doc={doc()} />}</Show>
         <div class="border-2 border-dashed border-slate-200 rounded-xl flex flex-col items-center justify-center h-[240px] text-slate-400 hover:border-slate-400 hover:bg-slate-50 transition-all cursor-pointer group">
           <div class="p-4 rounded-full bg-slate-100 group-hover:scale-110 transition-transform mb-3">
             <Icon icon={FileText} class="w-6 h-6" />

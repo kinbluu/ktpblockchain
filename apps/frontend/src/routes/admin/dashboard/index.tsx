@@ -93,8 +93,8 @@ export default function AdminDashboardIndex() {
       <Card>
         <CardHeader class="flex flex-row items-center justify-between pb-2">
           <CardTitle class="text-lg font-medium">Daftar Permohonan E-KTP</CardTitle>
-          <Button variant="outline" onClick={() => void refetch()} disabled={isLoading()}>
-            <Icon icon={RefreshCcw} class={`w-4 h-4 mr-2 ${isLoading() ? 'animate-spin' : ''}`} />
+          <Button animated variant="outline" onClick={() => void refetch()} disabled={isLoading()}>
+            <Icon icon={RefreshCcw} class={['w-4 h-4 mr-2', isLoading() ? 'animate-spin' : '']} />
             Refresh Data
           </Button>
         </CardHeader>
@@ -137,6 +137,7 @@ export default function AdminDashboardIndex() {
                           fallback={<span class="text-xs text-muted-foreground">Selesai</span>}
                         >
                           <Button
+                            animated
                             size="sm"
                             onClick={() => setSelectedRegistrant({ data: row, id: row.id })}
                           >

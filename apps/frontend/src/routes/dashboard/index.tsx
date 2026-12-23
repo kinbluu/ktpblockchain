@@ -19,15 +19,9 @@ export default function DashboardIndex() {
 
   const accessLogs: AccessLog[] = mockupAccessLog;
   const [consents, setConsents] = createSignal<ActiveConsent[]>(mockupConsenst);
-  const [alertOpen, setAlertOpen] = createSignal(false);
   const [selectedConsentId, setSelectedConsentId] = createSignal<string | null>(null);
 
   const data_ktp = createKtpData(() => user()?.id);
-
-  const handleRevokeConsent = (id: string) => {
-    setSelectedConsentId(id);
-    setAlertOpen(true);
-  };
 
   const handleConfirmRevoke = () => {
     const id = selectedConsentId();
@@ -79,13 +73,13 @@ export default function DashboardIndex() {
         </div>
       </div>
       <div class="grid grid-cols-1 gap-4">
-        <ActiveConsentsUser consents={consents()} onRevoke={handleRevokeConsent} />
+        <ActiveConsentsUser consents={consents()} onRevoke={setSelectedConsentId} />
         <BlockchainTraceTool />
       </div>
 
       <DeleteConsenst
-        isOpen={alertOpen()}
-        setIsOpen={setAlertOpen}
+        isOpen={selectedConsentId() !== null}
+        onClose={() => setSelectedConsentId(null)}
         consentOrganization={consents().find((c) => c.id === selectedConsentId())?.organization}
         onConfirm={handleConfirmRevoke}
       />

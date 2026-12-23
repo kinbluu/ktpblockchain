@@ -143,8 +143,8 @@ export function BlockchainTraceTool() {
           </div>
         </Show>
 
-        <Tabs defaultValue="ALL" class="w-full">
-          <TabsList class="grid w-full grid-cols-4">
+        <Tabs defaultValue="ALL" class="@container w-full">
+          <TabsList class="grid h-auto w-full grid-cols-2 auto-rows-[30px] @xl:grid-cols-4">
             <TabsTrigger value="ALL">Semua</TabsTrigger>
             <TabsTrigger value="STORE">Penyimpanan Data</TabsTrigger>
             <TabsTrigger value="CONSENT">Persetujuan</TabsTrigger>

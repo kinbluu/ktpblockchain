@@ -65,6 +65,7 @@ export function ProfileSection() {
       description="Ubah informasi profile anda."
       footer={
         <Button
+          animated
           onClick={handleUpdateProfile}
           disabled={isLoading()}
           class="text-white px-4 py-2 rounded-md text-sm font-medium disabled:opacity-50"
@@ -130,7 +131,9 @@ export function ProfileSection() {
           </div>
           <p class="text-[10px] text-gray-500">JPG, GIF or PNG. Max size of 2MB.</p>
           <input
-            ref={fileInputRef}
+            ref={(element) => {
+              fileInputRef = element;
+            }}
             type="file"
             accept="image/*"
             class="hidden"

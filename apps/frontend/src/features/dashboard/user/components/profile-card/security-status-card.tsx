@@ -68,15 +68,16 @@ export function SecurityStatusCard(props: { security: UserSecurity }) {
           {(check) => (
             <div class="flex items-start space-x-3">
               <div
-                class={`w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5 ${
-                  check.checked ? 'bg-emerald-100' : 'bg-gray-100'
-                }`}
+                class={[
+                  'w-5 h-5 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5',
+                  check.checked ? 'bg-emerald-100' : 'bg-gray-100',
+                ]}
               >
                 <Show when={check.checked}>
                   <Icon icon={Check} class="w-3 h-3 text-emerald-600" />
                 </Show>
               </div>
-              <p class={`text-sm ${check.checked ? 'text-gray-900' : 'text-gray-500'}`}>
+              <p class={['text-sm', check.checked ? 'text-gray-900' : 'text-gray-500']}>
                 {check.label}
               </p>
             </div>

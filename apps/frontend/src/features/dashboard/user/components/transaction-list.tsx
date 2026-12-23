@@ -56,6 +56,7 @@ export function TransactionList(props: {
                   })}
                 </div>
                 <Button
+                  animated
                   size="sm"
                   variant="outline"
                   class="h-8 text-xs"

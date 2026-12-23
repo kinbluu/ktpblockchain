@@ -1,5 +1,6 @@
 import { Show } from 'solid-js';
 import { Calendar as CalendarIcon } from 'lucide';
+import { buttonVariants } from '@/components/ui/button';
 import { Field, FieldDescription, FieldError, FieldLabel } from '@/components/ui/field';
 import { cn } from '@/lib/utils';
 import { Icon } from '@/lib/icon';
@@ -26,18 +27,17 @@ export function DatePickerField(props: {
           <span class="text-destructive ml-1">*</span>
         </Show>
       </FieldLabel>
-      <div class="relative">
-        <div
-          aria-hidden="true"
-          class={cn(
-            'border-input dark:bg-input/30 border bg-transparent shadow-xs flex h-9 w-full items-center justify-start gap-2 rounded-md px-4 py-2 text-left text-sm font-normal transition-[color,box-shadow]',
-            !value() && 'text-muted-foreground',
-            error() && 'border-destructive',
-          )}
-        >
-          <Icon icon={CalendarIcon} class="mr-2 h-4 w-4" />
-          {value() ? value() : <span>{props.placeholder ?? 'Pilih Tanggal'}</span>}
-        </div>
+      <div
+        class={cn(
+          buttonVariants({ variant: 'outline' }),
+          'relative w-full justify-start text-left font-normal has-focus-visible:border-ring has-focus-visible:ring-ring/50 has-focus-visible:ring-[3px]',
+          !value() && 'text-muted-foreground',
+          error() &&
+            'border-destructive has-focus-visible:ring-destructive/20 dark:has-focus-visible:ring-destructive/40',
+          props.disabled && 'pointer-events-none opacity-50',
+        )}
+      >
+        <Icon icon={CalendarIcon} class="mr-2 size-4" />
         <input
           id={props.name}
           name={props.name}
@@ -45,10 +45,20 @@ export function DatePickerField(props: {
           value={value()}
           disabled={props.disabled}
           aria-invalid={error() ? 'true' : 'false'}
+          aria-required={props.required ? 'true' : undefined}
+          aria-describedby={
+            cn(
+              props.description && `${props.name}-description`,
+              error() && `${props.name}-error`,
+            ) || undefined
+          }
           onInput={(e) => props.form.setValue(props.name, e.currentTarget.value)}
           onBlur={() => props.form.blur(props.name)}
-          class="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          class="peer absolute inset-0 h-full w-full cursor-pointer bg-transparent pl-11 pr-3 opacity-0 outline-none focus-visible:opacity-100 focus-visible:text-foreground [&::-webkit-calendar-picker-indicator]:absolute [&::-webkit-calendar-picker-indicator]:inset-0 [&::-webkit-calendar-picker-indicator]:h-full [&::-webkit-calendar-picker-indicator]:w-full [&::-webkit-calendar-picker-indicator]:cursor-pointer [&::-webkit-calendar-picker-indicator]:opacity-0"
         />
+        <span aria-hidden="true" class="peer-focus-visible:invisible">
+          {value() || props.placeholder || 'Pilih Tanggal'}
+        </span>
       </div>
       <Show when={props.description}>
         <FieldDescription id={`${props.name}-description`}>{props.description}</FieldDescription>

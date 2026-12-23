@@ -90,7 +90,7 @@ export function SessionSection() {
                     >
                       <Icon
                         icon={isRevoking() === session.id ? Loader2 : Trash2}
-                        class={`w-4 h-4 ${isRevoking() === session.id ? 'animate-spin' : ''}`}
+                        class={['w-4 h-4', isRevoking() === session.id ? 'animate-spin' : '']}
                       />
                     </button>
                   </div>

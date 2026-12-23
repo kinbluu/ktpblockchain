@@ -108,10 +108,11 @@ export function VerificationModal(props: {
         <Separator />
 
         <DialogFooter class="flex justify-between gap-4 sm:gap-0 sm:justify-between">
-          <Button variant="outline" onClick={props.onClose} disabled={isProcessing()}>
+          <Button animated variant="outline" onClick={props.onClose} disabled={isProcessing()}>
             Batal
           </Button>
           <Button
+            animated
             variant="destructive"
             onClick={handleReject}
             disabled={isProcessing()}
@@ -120,6 +121,7 @@ export function VerificationModal(props: {
             Tolak Permohonan
           </Button>
           <Button
+            animated
             onClick={handleApprove}
             disabled={isProcessing()}
             class="bg-blue-600 hover:bg-blue-700 min-w-[150px]"

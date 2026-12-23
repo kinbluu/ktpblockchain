@@ -75,7 +75,7 @@ export function RegisterForm() {
               </Switch>
 
               <div
-                class={`flex mt-5 pt-4 gap-2 ${isFirstStep() ? 'justify-end' : 'justify-between'}`}
+                class={['flex mt-5 pt-4 gap-2', isFirstStep() ? 'justify-end' : 'justify-between']}
               >
                 <Show when={!isFirstStep()}>
                   <Button

@@ -1,7 +1,6 @@
 import { Show } from 'solid-js';
 import { Title } from '@solidjs/meta';
-import { RippleButton } from '@/components/ui/button';
-import { Button } from '@/components/ui/button';
+import { Button, RippleButton } from '@/components/ui/button';
 import { Features } from '@/components/features';
 import { Footer } from '@/components/footer';
 import { Header } from '@/components/header';
@@ -29,7 +28,6 @@ function UserAction() {
         {(session) => (
           <div class="flex items-center gap-2">
             <Button
-              type="button"
               class="mb-2"
               href={isAdmin(session().user.role) ? '/admin/dashboard' : '/dashboard'}
             >

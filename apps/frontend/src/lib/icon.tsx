@@ -1,8 +1,8 @@
 import { For } from 'solid-js';
-import { Dynamic } from '@solidjs/web';
+import { Dynamic, type JSX } from '@solidjs/web';
 import type { IconNode } from 'lucide';
 
-export function Icon(props: { icon: IconNode; class?: string }) {
+export function Icon(props: { icon: IconNode; class?: JSX.ClassValue }) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"

@@ -159,7 +159,10 @@ export function DataAccessActivity() {
             </CardDescription>
           </div>
           <div
-            class={`flex items-center gap-2 px-2 py-1 rounded text-xs font-mono ${isConnected() ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700'}`}
+            class={[
+              'flex items-center gap-2 px-2 py-1 rounded text-xs font-mono',
+              isConnected() ? 'bg-green-100 text-green-700' : 'bg-red-100 text-red-700',
+            ]}
           >
             <Icon icon={Wifi} class="h-3 w-3" />
             <span>{isConnected() ? 'CONNECTED' : 'DISCONNECTED'}</span>
@@ -184,15 +187,16 @@ export function DataAccessActivity() {
               <div class="flex items-center justify-between p-4 border rounded-lg bg-card animate-in slide-in-from-top-2 fade-in duration-500 mt-5">
                 <div class="flex items-center gap-4">
                   <div
-                    class={`p-2 rounded-full ${
+                    class={[
+                      'p-2 rounded-full',
                       log.type === 'request'
                         ? 'bg-orange-100 text-orange-600'
                         : log.type === 'approve'
                           ? 'bg-green-100 text-green-600'
                           : log.type === 'reject'
                             ? 'bg-red-100 text-red-600'
-                            : 'bg-blue-100 text-blue-600'
-                    }`}
+                            : 'bg-blue-100 text-blue-600',
+                    ]}
                   >
                     <Icon
                       icon={

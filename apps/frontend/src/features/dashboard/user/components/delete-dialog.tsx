@@ -11,12 +11,12 @@ import {
 
 export function DeleteConsenst(props: {
   isOpen: boolean;
-  setIsOpen: (open: boolean) => void;
+  onClose: () => void;
   consentOrganization?: string;
   onConfirm: () => void;
 }) {
   return (
-    <AlertDialog open={props.isOpen} onOpenChange={props.setIsOpen}>
+    <AlertDialog open={props.isOpen} onOpenChange={props.onClose}>
       <AlertDialogContent>
         <AlertDialogHeader>
           <AlertDialogTitle>Cabut Persetujuan Akses Data?</AlertDialogTitle>
@@ -30,12 +30,9 @@ export function DeleteConsenst(props: {
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel onClick={() => props.setIsOpen(false)}>Batal</AlertDialogCancel>
+          <AlertDialogCancel onClick={props.onClose}>Batal</AlertDialogCancel>
           <AlertDialogAction
-            onClick={() => {
-              props.onConfirm();
-              props.setIsOpen(false);
-            }}
+            onClick={props.onConfirm}
             class="bg-destructive hover:bg-destructive/90"
           >
             Ya, Cabut Persetujuan

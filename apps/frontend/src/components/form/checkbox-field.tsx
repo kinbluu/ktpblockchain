@@ -27,11 +27,18 @@ export function CheckboxField(props: {
       <div class="flex items-start gap-2">
         <Checkbox
           id={props.name}
+          name={props.name}
           checked={checked()}
           onCheckedChange={(c) => props.form.setValue(props.name, c)}
           onBlur={() => props.form.blur(props.name)}
           disabled={props.disabled}
           aria-invalid={error() ? 'true' : 'false'}
+          aria-describedby={
+            cn(
+              props.description && `${props.name}-description`,
+              error() && `${props.name}-error`,
+            ) || undefined
+          }
           aria-required={props.required ? 'true' : undefined}
           class={cn(error() && 'border-destructive')}
         />

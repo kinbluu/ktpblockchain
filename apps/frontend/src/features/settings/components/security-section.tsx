@@ -40,6 +40,7 @@ export function SecuritySection() {
       description="Kelola kata sandi dan preferensi keamanan Anda."
       footer={
         <Button
+          animated
           onClick={handleChangePassword}
           disabled={isLoading()}
           class="text-white px-4 py-2 rounded-md text-sm font-medium disabled:opacity-50 flex items-center gap-2"

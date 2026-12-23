@@ -1,4 +1,4 @@
-import { createSignal } from 'solid-js';
+import { createSignal, onCleanup } from 'solid-js';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Fingerprint, QrCode, Share2, ShieldCheck, Copy, Check } from 'lucide';
@@ -9,46 +9,45 @@ import type { DocumentData } from '../../types/blockchain-user';
 export function IdentityDocumentCard(props: { doc: DocumentData }) {
   const [isFlipped, setIsFlipped] = createSignal(false);
   const [copied, setCopied] = createSignal(false);
-  const isTouchDevice = typeof window !== 'undefined' && 'ontouchstart' in window;
+  let copyTimer: number | undefined;
+  onCleanup(() => clearTimeout(copyTimer));
 
-  const sliceText = (text: string, max = 100) =>
-    text && text.length > max ? `${text.slice(0, max)}...` : text;
-
-  const handleClick = () => {
-    if (isTouchDevice) setIsFlipped(!isFlipped());
-  };
-  const handleMouseEnter = () => {
-    if (!isTouchDevice) setIsFlipped(true);
-  };
-  const handleMouseLeave = () => {
-    if (!isTouchDevice) setIsFlipped(false);
-  };
   const copyHash = async () => {
     try {
-      await navigator.clipboard.writeText(props.doc.hash ?? '');
+      await navigator.clipboard.writeText(props.doc.hash);
       setCopied(true);
       toast.success('Hash disalin');
-      setTimeout(() => setCopied(false), 1500);
+      clearTimeout(copyTimer);
+      copyTimer = window.setTimeout(() => setCopied(false), 1500);
     } catch {
       toast.error('Gagal menyalin hash');
     }
   };
 
   return (
-    <div class="relative group" style={{ perspective: '1000px' }}>
+    <div
+      class="relative h-[240px] rounded-md shadow-lg perspective-[1000px]"
+      onPointerEnter={(event) => event.pointerType === 'mouse' && setIsFlipped(true)}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && setIsFlipped(false)}
+      onClick={(event) => {
+        if (
+          event.target instanceof Element &&
+          !event.target.closest('button') &&
+          window.matchMedia('(hover: none)').matches
+        ) {
+          setIsFlipped((value) => !value);
+        }
+      }}
+    >
       <div
-        class="relative overflow-hidden border-0 shadow-lg transition-all duration-500 h-[240px]"
-        onClick={handleClick}
-        onMouseEnter={handleMouseEnter}
-        onMouseLeave={handleMouseLeave}
+        class={[
+          'relative h-full transform-3d motion-safe:transition-transform duration-500 ease-out',
+          { 'rotate-y-180': isFlipped() },
+        ]}
       >
         <div
-          class={`absolute bg-gradient-to-br ${props.doc.color} inset-0 rounded-md px-4 py-6 flex flex-col items-center justify-center text-center transition-transform duration-500`}
-          style={{
-            'transform-style': 'preserve-3d',
-            'backface-visibility': 'hidden',
-            transform: isFlipped() ? 'rotateY(180deg)' : 'rotateY(0deg)',
-          }}
+          inert={isFlipped()}
+          class={`absolute bg-linear-to-br ${props.doc.color} inset-0 overflow-hidden backface-hidden rounded-md px-4 py-6 flex flex-col items-center justify-center text-center`}
         >
           <div class="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-1/2 translate-x-1/2 blur-2xl pointer-events-none" />
 
@@ -62,7 +61,7 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
             <div class="w-10 h-8 bg-gradient-to-tr from-yellow-200 to-yellow-600 rounded-md border border-yellow-700/50 shadow-inner opacity-90" />
           </div>
 
-          <div class="space-y-4 mt-2">
+          <div class="max-w-full space-y-4 mt-2">
             <div>
               <p class="text-[10px] uppercase opacity-70 tracking-widest text-white/80">
                 Nama Lengkap
@@ -74,7 +73,7 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
                 Nomor Identitas
               </p>
               <p class="text-xl font-mono tracking-wider text-white drop-shadow-sm">
-                {props.doc.number.replace(/(\d{4})(?=\d)/g, '$1')}
+                {props.doc.number}
               </p>
             </div>
           </div>
@@ -88,13 +87,11 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
               On-Chain
             </Badge>
             <Button
+              animated
               variant="ghost"
               size="sm"
               class="text-white hover:bg-white/20 hover:text-white text-xs h-8"
-              onClick={(e: MouseEvent) => {
-                e.stopPropagation();
-                setIsFlipped(true);
-              }}
+              onClick={() => setIsFlipped(true)}
             >
               Lihat Detail &rarr;
             </Button>
@@ -102,23 +99,18 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
         </div>
 
         <div
-          class="absolute inset-0 rounded-md border-2 border-foreground/20 p-3 flex flex-col justify-between items-center bg-slate-900 text-slate-50 transition-transform duration-500"
-          style={{
-            'transform-style': 'preserve-3d',
-            'backface-visibility': 'hidden',
-            transform: isFlipped() ? 'rotateY(360deg)' : 'rotateY(180deg)',
-          }}
+          inert={!isFlipped()}
+          class="absolute inset-0 rotate-y-180 backface-hidden rounded-md border-2 border-foreground/20 p-3 flex flex-col justify-between items-center bg-slate-900 text-slate-50"
         >
           <div class="flex justify-between items-center mb-4 border-b border-slate-700 pb-2 w-full">
             <span class="text-sm font-medium text-slate-400">Metadata Blockchain</span>
             <Button
+              animated
               variant="ghost"
               size="sm"
               class="h-6 w-6 p-0 hover:bg-slate-800 text-slate-400"
-              onClick={(e: MouseEvent) => {
-                e.stopPropagation();
-                setIsFlipped(false);
-              }}
+              aria-label="Kembali ke depan kartu"
+              onClick={() => setIsFlipped(false)}
             >
               &times;
             </Button>
@@ -133,14 +125,15 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
                 <p class="text-[10px] uppercase text-slate-500">Contract Hash</p>
                 <div class="flex items-center gap-2 bg-slate-800/50 p-1.5 rounded border border-slate-700">
                   <code class="text-[10px] font-mono truncate">
-                    {sliceText(props.doc.hash, 10)}
+                    {props.doc.hash.length > 10
+                      ? `${props.doc.hash.slice(0, 10)}...`
+                      : props.doc.hash}
                   </code>
                   <button
                     type="button"
-                    onClick={(e: MouseEvent) => {
-                      e.stopPropagation();
-                      void copyHash();
-                    }}
+                    aria-label="Salin hash"
+                    disabled={!props.doc.hash}
+                    onClick={copyHash}
                     class="hover:bg-slate-700 rounded p-1"
                   >
                     <Icon icon={copied() ? Check : Copy} class="w-3 h-3" />
@@ -152,6 +145,7 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
 
           <div class="mt-auto pt-4 grid grid-cols-2 gap-2 w-full">
             <Button
+              animated
               variant="outline"
               size="sm"
               class="text-slate-900 border-slate-700 hover:bg-slate-800 hover:text-white text-xs w-full"
@@ -159,7 +153,7 @@ export function IdentityDocumentCard(props: { doc: DocumentData }) {
               <Icon icon={Share2} class="w-3 h-3 mr-2" />
               Share Akses
             </Button>
-            <Button size="sm" class="bg-blue-600 hover:bg-blue-700 text-xs w-full">
+            <Button animated size="sm" class="bg-blue-600 hover:bg-blue-700 text-xs w-full">
               <Icon icon={ShieldCheck} class="w-3 h-3 mr-2" />
               Verifikasi
             </Button>

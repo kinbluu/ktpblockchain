@@ -227,3 +227,73 @@ body {
     opacity: 0;
   }
 }
+
+html:has(dialog:modal) {
+  overflow: hidden;
+}
+
+dialog[data-slot]::backdrop {
+  background: rgb(0 0 0 / 50%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  dialog[data-slot] {
+    --dialog-transform: perspective(500px) rotateX(-20deg) scale(0.8);
+    --dialog-blur: blur(4px);
+    transition:
+      opacity 200ms ease-in-out,
+      filter 200ms ease-in-out,
+      transform 200ms ease-in,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  dialog[data-slot='alert-dialog-content'] {
+    --dialog-transform: scale(0.95);
+    --dialog-blur: none;
+  }
+
+  dialog[data-slot='dialog-content'][open] {
+    transition-duration: 200ms, 200ms, 500ms, 200ms, 200ms;
+    transition-timing-function: ease-in-out, ease-in-out, cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  dialog[data-slot]::backdrop {
+    transition:
+      opacity 200ms ease-in-out,
+      filter 200ms ease-in-out,
+      display 200ms allow-discrete,
+      overlay 200ms allow-discrete;
+  }
+
+  dialog[data-slot]:not([open]),
+  dialog[data-slot]:not([open])::backdrop {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  dialog[data-slot]:not([open]) {
+    transform: var(--dialog-transform);
+    filter: var(--dialog-blur);
+  }
+
+  dialog[data-slot='dialog-content']:not([open])::backdrop {
+    filter: blur(4px);
+  }
+
+  @starting-style {
+    dialog[data-slot][open] {
+      opacity: 0;
+      transform: var(--dialog-transform);
+      filter: var(--dialog-blur);
+    }
+
+    dialog[data-slot][open]::backdrop {
+      opacity: 0;
+    }
+
+    dialog[data-slot='dialog-content'][open]::backdrop {
+      filter: blur(4px);
+    }
+  }
+}

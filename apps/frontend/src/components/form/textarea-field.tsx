@@ -37,6 +37,10 @@ export function TextareaField(props: {
         disabled={props.disabled}
         readonly={props.readOnly}
         aria-invalid={error() ? 'true' : 'false'}
+        aria-describedby={
+          cn(props.description && `${props.name}-description`, error() && `${props.name}-error`) ||
+          undefined
+        }
         aria-required={props.required ? 'true' : undefined}
         autocomplete="off"
         class={cn(error() && 'border-destructive', props.className)}
