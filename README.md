@@ -46,7 +46,8 @@ KTP Blockchain adalah aplikasi full-stack yang mengintegrasikan smart contracts 
 
 ```
 ktpblockchain/
-├── frontend/               # Frontend application
+├── apps/frontend/          # SolidJS, workspace Bun utama
+├── frontend/               # Aplikasi React lama untuk Docker Compose
 │   ├── src/
 │   │   ├── components/    # React components
 │   │   ├── lib/          # Utilities & helpers
@@ -143,7 +144,19 @@ docker-compose down -v
 
 Untuk development tanpa Docker:
 
-### Frontend Development
+### Frontend SolidJS
+
+Jalankan dari root repositori. Atur `VITE_API_URL` di `apps/frontend/.env` sesuai alamat backend.
+
+```bash
+bun install --frozen-lockfile
+cp -n apps/frontend/.env.example apps/frontend/.env
+bun run dev
+```
+
+Perintah `bun run build`, `bun run check`, `bun run lint`, dan `bun run fmt` juga mengarah ke `apps/frontend`.
+
+### Aplikasi React lama
 
 ```bash
 cd frontend
@@ -207,11 +220,12 @@ Frontend hanya akan start setelah:
 
 ## 🧪 Testing
 
-### Frontend Tests
+### Pemeriksaan frontend SolidJS
 
 ```bash
-cd frontend
-bun test
+bun run check
+bun run lint
+bun run build
 ```
 
 ### Smart Contract Tests

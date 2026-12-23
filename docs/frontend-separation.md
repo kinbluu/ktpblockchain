@@ -1,6 +1,6 @@
 # Memisahkan Frontend dari Backend
 
-Repo ini sekarang Bun workspace (`package.json` root, `workspaces: ["frontend"]`, satu `bun.lock` di root).
+Workspace Bun di root memakai `apps/frontend` (SolidJS). Aplikasi React lama di `frontend/` memakai `frontend/bun.lock` sendiri.
 Dokumen ini langkah memisahkan `frontend/` menjadi app client saja setelah backend berdiri
 (kontrak HTTP backend: `docs/backend-contract.md`). Path relatif terhadap `frontend/` kecuali disebut lain.
 
@@ -115,7 +115,7 @@ dari env frontend — semuanya milik backend.
 
 - `vite.config.ts`: `optimizeDeps.exclude`/`ssr.noExternal` untuk `better-auth` dan
   `build.rollupOptions.external` bisa disederhanakan; coba hapus lalu build ulang.
-- `frontend/Dockerfile`: context workspace root (`COPY package.json bun.lock` + `frontend/package.json`),
+- `frontend/Dockerfile` memakai konteks root dan menyalin `frontend/package.json` serta `frontend/bun.lock`,
   `.dockerignore` root membuang `node_modules`, `dist`, dan semua `.env*`; build memakai `bun load-contracts.js`
   dan `bun --bun run build` (image `oven/bun` tanpa Node), runner tidak menyalin `.env*` (env dari compose).
   Saat split: buang `COPY src`, `drizzle.config.ts` dari runner (tidak ada DB), buang step

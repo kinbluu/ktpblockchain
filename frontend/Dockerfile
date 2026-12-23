@@ -1,9 +1,7 @@
 FROM oven/bun:1 AS deps
 WORKDIR /app
 
-# Workspace install: root lockfile + workspace manifests
-COPY package.json bun.lock ./
-COPY frontend/package.json ./frontend/package.json
+COPY frontend/package.json frontend/bun.lock ./
 
 RUN bun install --frozen-lockfile
 
@@ -11,7 +9,8 @@ FROM oven/bun:1 AS builder
 WORKDIR /app
 
 COPY --from=deps /app/node_modules ./node_modules
-COPY . .
+COPY frontend ./frontend
+COPY contracts ./contracts
 
 ENV NODE_ENV=production
 
@@ -23,7 +22,6 @@ WORKDIR /app/frontend
 
 ENV NODE_ENV=production
 
-# Workspace deps are hoisted to /app/node_modules; resolved upward from /app/frontend
 COPY --from=builder /app/node_modules /app/node_modules
 
 # Copy built files
