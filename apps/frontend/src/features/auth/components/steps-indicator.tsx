@@ -5,17 +5,17 @@ import { Icon } from '@/lib/icon';
 
 export function StepsIndicator(props: { currentStep: number; steps: Steps[] }) {
   return (
-    <div class="flex items-center justify-between mb-8">
+    <div class="flex">
       <For each={props.steps}>
         {(step, i) => {
           const isCompleted = () => i() < props.currentStep;
           const isCurrent = () => i() === props.currentStep;
           return (
-            <div class="flex items-center flex-1">
+            <div class="relative flex min-w-0 flex-1" aria-current={isCurrent() ? 'step' : undefined}>
               <div class="flex flex-col items-center flex-1">
                 <div
                   class={[
-                    'w-12 h-12 rounded-full flex items-center justify-center text-lg font-semibold duration-300 shadow-lg transition-colors',
+                    'size-10 rounded-full flex items-center justify-center transition-colors',
                     isCompleted()
                       ? 'bg-green-500 text-white'
                       : isCurrent()
@@ -30,7 +30,7 @@ export function StepsIndicator(props: { currentStep: number; steps: Steps[] }) {
                 <div class="text-center mt-2">
                   <span
                     class={[
-                      'font-semibold text-sm',
+                      'font-semibold text-xs sm:text-sm',
                       isCurrent() ? 'text-blue-600' : 'text-gray-500',
                     ]}
                   >
@@ -41,7 +41,7 @@ export function StepsIndicator(props: { currentStep: number; steps: Steps[] }) {
               <Show when={i() < props.steps.length - 1}>
                 <div
                   class={[
-                    'flex-1 h-0.5 mx-2 transition-colors',
+                    'absolute top-5 left-[calc(50%+1.5rem)] w-[calc(100%-3rem)] h-0.5 transition-colors',
                     isCompleted() ? 'bg-green-500' : 'bg-gray-200',
                   ]}
                 />

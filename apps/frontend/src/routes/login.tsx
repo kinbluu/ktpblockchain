@@ -26,28 +26,25 @@ export default function Login() {
   );
 
   return (
-    <div class="min-h-screen min-w-screen flex justify-center align-middle items-center">
-      <Title>Login - E - KTP Blockchain</Title>
-      <Card class="w-full max-w-md">
-        <CardHeader class="space-y-1">
-          <CardTitle class="text-2xl font-bold text-center">Login</CardTitle>
-          <CardDescription class="text-center">Login kedalam akun anda</CardDescription>
+    <div class="auth-page">
+      <Title>Masuk - Digital ID Blockchain</Title>
+      <Card class="w-full max-w-md shadow-lg sm:p-8">
+        <CardHeader class="text-center sm:px-0">
+          <CardTitle class="text-2xl font-bold tracking-tight">Masuk</CardTitle>
+          <CardDescription>Masuk ke akun Digital ID Anda</CardDescription>
         </CardHeader>
-        <CardContent>
+        <CardContent class="sm:px-0">
           <LoginForm redirectUrl="/dashboard" />
         </CardContent>
-        <CardFooter class="flex-col gap-2">
-          <Button type="submit" class="w-full" form="loginForm">
-            Login
+        <CardFooter class="sm:px-0">
+          <Button type="submit" class="h-11 w-full" form="loginForm">
+            Masuk
           </Button>
         </CardFooter>
-        <div class="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-          <span class="bg-background text-muted-foreground relative z-10 px-2">Or</span>
-        </div>
-        <div class="text-sm text-center">
+        <div class="border-t pt-5 text-sm text-center text-muted-foreground">
           Belum punya akun?{' '}
-          <a href="/register" class="underline underline-offset-4 text-primary">
-            Daftar disini
+          <a href="/register" class="font-semibold hover:underline underline-offset-4 text-primary">
+            Daftar
           </a>
         </div>
       </Card>

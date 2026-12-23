@@ -1,4 +1,4 @@
-import { Show, Switch, Match, createMemo, createSignal } from 'solid-js';
+import { Show, Switch, Match, createSignal } from 'solid-js';
 import { useNavigate } from '@solidjs/router';
 import { Card, CardContent, CardHeader } from '@/components/ui/card';
 import { StepsIndicator } from './steps-indicator';
@@ -22,7 +22,6 @@ export function RegisterForm() {
   const isFirstStep = () => currentStep() === 0;
   const isLastStep = () => currentStep() === steps.length - 1;
   const currentSchema = () => stepSchemas[currentStep()]!;
-  const canSubmit = createMemo(() => currentSchema().safeParse(form.values()).success);
 
   const handleSubmit = async (e: Event) => {
     e.preventDefault();
@@ -54,9 +53,9 @@ export function RegisterForm() {
   };
 
   return (
-    <div class="min-h-screen flex items-center justify-center bg-background p-4">
+    <div class="auth-page">
       <div class="w-full max-w-lg">
-        <Card class="rounded-3xl shadow-xl">
+        <Card class="shadow-lg sm:py-8 sm:px-2">
           <CardHeader>
             <StepsIndicator currentStep={currentStep()} steps={steps} />
           </CardHeader>
@@ -74,13 +73,12 @@ export function RegisterForm() {
                 </Match>
               </Switch>
 
-              <div
-                class={['flex mt-5 pt-4 gap-2', isFirstStep() ? 'justify-end' : 'justify-between']}
-              >
+              <div class="mt-6 flex justify-between gap-2">
                 <Show when={!isFirstStep()}>
                   <Button
                     type="button"
                     variant="outline"
+                    class="h-11"
                     onClick={handlePrevious}
                     disabled={isSubmitting()}
                   >
@@ -92,7 +90,7 @@ export function RegisterForm() {
                 <Button
                   type="submit"
                   disabled={isSubmitting()}
-                  variant={canSubmit() ? 'default' : 'destructive'}
+                  class={isFirstStep() ? 'h-11 w-full' : 'h-11'}
                 >
                   <Show
                     when={isSubmitting()}
@@ -106,7 +104,7 @@ export function RegisterForm() {
                           </>
                         }
                       >
-                        Submit data
+                        Kirim data
                       </Show>
                     }
                   >
@@ -116,16 +114,10 @@ export function RegisterForm() {
               </div>
             </form>
           </CardContent>
-          <div class="after:border-border relative text-center text-sm after:absolute after:inset-0 after:top-1/2 after:z-0 after:flex after:items-center after:border-t">
-            <span class="bg-background text-muted-foreground relative z-10 px-2">Atau</span>
-          </div>
-          <div class="text-sm text-center pb-4">
+          <div class="mx-6 border-t pt-5 text-sm text-center text-muted-foreground">
             Sudah punya akun?{' '}
-            <a
-              href="/login"
-              class="underline underline-offset-4 text-primary hover:text-primary/80 transition-colors"
-            >
-              Login disini
+            <a href="/login" class="font-semibold hover:underline underline-offset-4 text-primary">
+              Masuk
             </a>
           </div>
         </Card>

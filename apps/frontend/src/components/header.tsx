@@ -4,15 +4,13 @@ import ShimmerText from './shimmer-text';
 
 export function Header(props: { children?: JSX.Element }) {
   return (
-    <header class="fixed top-0 left-0 right-0 z-50 bg-background/80 backdrop-blur-md border-b border-border">
-      <div class="container mx-auto px-6 py-4">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center justify-center">
-            <img src={logoPng} alt="Logo E-KTP" width={90} height={90} class="h-[90px] w-[90px]" />
-            <ShimmerText text="Digital ID Blockchain" class="text-xl uppercase" />
-          </div>
-          {props.children}
-        </div>
+    <header class="border-b bg-card">
+      <div class="page-width flex min-h-18 items-center justify-between gap-2 sm:min-h-20">
+        <a href="/" class="flex items-center gap-2 tracking-tight">
+          <img src={logoPng} alt="" class="size-8 object-cover scale-150 sm:size-10" />
+          <ShimmerText text="Digital ID Blockchain" class="max-w-24 text-sm leading-tight sm:max-w-none sm:text-lg" />
+        </a>
+        {props.children}
       </div>
     </header>
   );

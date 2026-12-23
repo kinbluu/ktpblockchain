@@ -12,18 +12,18 @@
   --card-foreground: oklch(0.2563 0.0262 265.3312);
   --popover: oklch(1.0000 0 0);
   --popover-foreground: oklch(0.2563 0.0262 265.3312);
-  --primary: oklch(0.6231 0.1880 259.8145);
+  --primary: #205bd5;
   --primary-foreground: oklch(1.0000 0 0);
   --secondary: oklch(0.9636 0.0086 264.5219);
   --secondary-foreground: oklch(0.5510 0.0234 264.3637);
   --muted: oklch(0.9636 0.0086 264.5219);
-  --muted-foreground: oklch(0.5510 0.0234 264.3637);
+  --muted-foreground: #52627a;
   --accent: oklch(0.9624 0.0134 240.9530);
   --accent-foreground: oklch(0.6231 0.1880 259.8145);
   --destructive: oklch(0.6368 0.2078 25.3313);
   --destructive-foreground: oklch(1.0000 0 0);
   --border: oklch(0.9280 0.0060 264.5310);
-  --input: oklch(0.9850 0 0);
+  --input: #c5cfdf;
   --ring: oklch(0.6231 0.1880 259.8145);
   --chart-1: oklch(0.6231 0.1880 259.8145);
   --chart-2: oklch(0.8790 0.1534 91.6054);
@@ -38,7 +38,7 @@
   --sidebar-accent-foreground: oklch(0.6231 0.1880 259.8145);
   --sidebar-border: oklch(0.9250 0.0132 251.5641);
   --sidebar-ring: oklch(0.6231 0.1880 259.8145);
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
@@ -72,7 +72,7 @@
   --card-foreground: oklch(0.9250 0.0132 251.5641);
   --popover: oklch(0.3023 0.0325 267.1127);
   --popover-foreground: oklch(0.9250 0.0132 251.5641);
-  --primary: oklch(0.6231 0.1880 259.8145);
+  --primary: #205bd5;
   --primary-foreground: oklch(1.0000 0 0);
   --secondary: oklch(0.3729 0.0306 259.7328);
   --secondary-foreground: oklch(0.7457 0.0304 254.7208);
@@ -98,7 +98,7 @@
   --sidebar-accent-foreground: oklch(0.6231 0.1880 259.8145);
   --sidebar-border: oklch(0.3729 0.0306 259.7328);
   --sidebar-ring: oklch(0.6231 0.1880 259.8145);
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
@@ -158,7 +158,7 @@
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
 
-  --font-sans: ui-sans-serif, system-ui, sans-serif;
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
   --font-mono:
     ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
     monospace;
@@ -195,8 +195,18 @@
   --color-shadow-color: var(--shadow-color);
 }
 
-body {
-  letter-spacing: var(--tracking-normal);
+@layer components {
+  .page-width {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .auth-page {
+    @apply flex min-h-svh items-center justify-center bg-accent/60 px-4 py-8;
+  }
+
+  .auth-page :is(input:not([type='checkbox'], [type='radio']), select) {
+    min-height: 2.75rem;
+  }
 }
 
 @layer base {

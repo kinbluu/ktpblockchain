@@ -2,20 +2,15 @@ import logoIcon from '@/assets/logo.png';
 
 export function Footer() {
   return (
-    <footer class="py-12 px-6 border-t border-border">
-      <div class="container mx-auto">
-        <div class="flex flex-col md:flex-row items-center justify-between gap-6">
-          <div class="flex items-center gap-3">
-            <img src={logoIcon} alt="Logo E-KTP" width={90} height={90} class="h-[90px] w-[90px]" />
-            <div>
-              <h3 class="font-bold text-foreground">Digital ID</h3>
-              <p class="text-sm text-muted-foreground">Blockchain</p>
-            </div>
-          </div>
-          <p class="text-muted-foreground text-sm">
-            © 2024 Digital KTP Blockchain. Semua hak cipta dilindungi.
-          </p>
+    <footer class="border-t">
+      <div class="page-width flex flex-col items-center justify-between gap-3 py-7 text-center md:flex-row">
+        <div class="flex items-center gap-2 font-bold tracking-tight">
+          <img src={logoIcon} alt="" class="size-8 object-cover scale-150" />
+          Digital ID Blockchain
         </div>
+        <p class="text-sm text-muted-foreground">
+          © 2024 Digital KTP Blockchain. Semua hak cipta dilindungi.
+        </p>
       </div>
     </footer>
   );

@@ -1,4 +1,4 @@
-import { For, Show } from 'solid-js';
+import { For } from 'solid-js';
 import { UserPlus, CircleCheck as CheckCircle, CreditCard } from 'lucide';
 import { Icon } from '@/lib/icon';
 
@@ -10,26 +10,21 @@ const steps = [
 
 export function HowItsWorks() {
   return (
-    <section class="py-20 px-6 bg-accent/30">
-      <div class="container mx-auto">
-        <h2 class="text-4xl font-bold text-center text-foreground mb-16">Cara Kerja</h2>
-        <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-4 max-w-4xl mx-auto">
+    <section class="bg-accent/50 py-12 md:py-16">
+      <div class="page-width">
+        <h2 class="text-3xl font-bold text-center tracking-tight">Cara Kerja</h2>
+        <ol class="relative mx-auto mt-9 grid max-w-3xl grid-cols-3 before:absolute before:inset-x-1/6 before:top-7 before:border-t before:border-dashed before:border-primary/40">
           <For each={steps}>
-            {(step, index) => (
-              <div class="flex items-center gap-4">
-                <div class="flex flex-col items-center">
-                  <div class="w-24 h-24 rounded-full bg-primary flex items-center justify-center shadow-soft">
-                    <Icon icon={step.icon} class="w-12 h-12 text-primary-foreground" />
-                  </div>
-                  <p class="mt-4 text-xl font-bold text-foreground">{step.title}</p>
+            {(step) => (
+              <li class="relative flex flex-col items-center gap-3 text-sm font-semibold sm:text-base">
+                <div class="grid size-14 place-items-center rounded-full bg-primary text-primary-foreground">
+                  <Icon icon={step.icon} class="size-6" />
                 </div>
-                <Show when={index() < steps.length - 1}>
-                  <div class="hidden md:block w-16 h-0.5 bg-muted mx-4" />
-                </Show>
-              </div>
+                {step.title}
+              </li>
             )}
           </For>
-        </div>
+        </ol>
       </div>
     </section>
   );

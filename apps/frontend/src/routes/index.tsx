@@ -11,15 +11,15 @@ import { useAuth, isAdmin } from '@/lib/auth';
 function UserAction() {
   const auth = useAuth();
   return (
-    <Show when={auth.session() !== undefined} fallback={<div class="py-6">Loading user...</div>}>
+    <Show when={auth.session() !== undefined}>
       <Show
         when={auth.session()}
         fallback={
-          <nav class="hidden md:flex items-center gap-8">
-            <RippleButton variant="link" class="rounded-full" href="/login">
+          <nav class="flex items-center gap-1 sm:gap-3">
+            <RippleButton variant="link" class="h-11 px-2 text-foreground sm:px-4" href="/login">
               Masuk
             </RippleButton>
-            <RippleButton variant="default" class="rounded-full" href="/register">
+            <RippleButton variant="default" class="h-11 rounded-full px-4 sm:px-6" href="/register">
               Daftar
             </RippleButton>
           </nav>
@@ -28,10 +28,10 @@ function UserAction() {
         {(session) => (
           <div class="flex items-center gap-2">
             <Button
-              class="mb-2"
+              class="h-11 rounded-full"
               href={isAdmin(session().user.role) ? '/admin/dashboard' : '/dashboard'}
             >
-              Back to Dashboard
+              Dashboard
             </Button>
           </div>
         )}
@@ -42,14 +42,16 @@ function UserAction() {
 
 export default function Index() {
   return (
-    <div class="min-h-screen">
+    <div class="min-h-screen bg-card">
       <Title>E - KTP Blockchain</Title>
       <Header>
         <UserAction />
       </Header>
-      <Hero />
-      <Features />
-      <HowItsWorks />
+      <main>
+        <Hero />
+        <Features />
+        <HowItsWorks />
+      </main>
       <Footer />
     </div>
   );
